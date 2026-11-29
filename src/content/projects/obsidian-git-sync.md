@@ -11,8 +11,8 @@ order: 6
 specimen: sync
 cover:
   image: project-assets/obsidian-git-sync-editorial.webp
-  alt: 一个蓝色文件夹穿过筛选开口，沿提交节点通向仓库，灰色文件夹留在本地的纸拼贴概念插画
-  altEn: A paper-collage concept illustration of a blue folder passing a filter and commit nodes toward a repository, while grey folders stay local
+  alt: 一个蓝色文件夹穿过筛选开口，沿提交节点通向仓库，灰色文件夹留在本地的纸拼贴
+  altEn: A paper collage of a blue folder passing a filter and commit nodes toward a repository, while grey folders stay local
 image: project-assets/obsidian-git-sync.png
 imageAlt: Obsidian Git Sync Skill 的公开 GitHub 仓库，包含 Windows 与 macOS 脚本、双语说明和 Skill 文件
 evidenceCaption: 公开 GitHub 仓库：Skill 文件、双平台脚本和 allowlist 同步方式都可以查看。

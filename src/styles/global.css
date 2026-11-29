@@ -118,7 +118,6 @@ html[data-language="en"] [data-language-hidden="en"] { display: none; }
 .catalogue-product p { max-width: 44ch; }
 .catalogue-product .media-note { margin-bottom: .9rem; }
 .project-cover img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; background: var(--soft); }
-.project-cover figcaption { margin-top: .65rem; color: var(--muted); font-size: .8rem; line-height: 1.5; }
 .open-source-feature { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(2rem,5vw,4rem); align-items: center; margin-bottom: 3rem; }
 .open-source-feature__copy h3 { margin: .9rem 0 1rem; font-size: clamp(1.8rem,3vw,2.4rem); }
 .open-source-feature__copy h3 a { text-decoration: none; }

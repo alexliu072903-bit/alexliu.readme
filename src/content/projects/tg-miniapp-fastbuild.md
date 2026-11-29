@@ -12,8 +12,8 @@ order: 5
 specimen: vibe
 cover:
   image: project-assets/tg-miniapp-fastbuild-editorial.webp
-  alt: 纸飞机沿三个已打勾的服务模块抵达手机的纸拼贴概念插画
-  altEn: A paper-collage concept illustration of a paper plane passing three checked service modules and reaching a phone
+  alt: 纸飞机沿三个已打勾的服务模块抵达手机的纸拼贴
+  altEn: A paper collage of a paper plane passing three checked service modules and reaching a phone
 illustration: project-assets/tg-miniapp-fastbuild-mechanism.zh.svg
 illustrationEn: project-assets/tg-miniapp-fastbuild-mechanism.en.svg
 illustrationAlt: Telegram Mini App Fastbuild 部署机制图：从 Bot、代码、三个 Railway 服务到 Webhook 和公开链接，每一步都有失败点与验证检查
