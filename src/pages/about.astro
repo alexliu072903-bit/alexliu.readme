@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="About — Alex Liu" pageClass="about-page">
+<BaseLayout title="About — Alex Liu" description="柳锦鸿（Alex Liu）的经历、教育、技能与联系方式。" descriptionEn="Experience, education, skills, and contact information for Jinhong (Alex) Liu." pageClass="about-page">
   <section class="about-profile">
-    <div class="about-profile__top" style={`--haze: url("${import.meta.env.BASE_URL}style-kit/haze-warm.svg")`}>
+    <div class="about-profile__top">
     <div>
     <p class="eyeline">About</p>
     <h1 class="display">柳锦鸿 Jinhong (Alex) Liu</h1>
@@ -14,15 +14,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <a href="https://github.com/Alex-Liu-airjelly" target="_blank" rel="noreferrer">AirJelly GitHub ↗</a>
       <a href="https://bonjour.bio/jobs-mapping/blog/ai-wayfinders-02" target="_blank" rel="noreferrer" data-i18n-en="Public profile by Bonjour! ↗">来自 Bonjour! 的公开报道 ↗</a>
     </div>
+    <a class="text-link" href={`${import.meta.env.BASE_URL}resume/alex-liu-chinese-resume.pdf`} data-i18n-href-en={`${import.meta.env.BASE_URL}resume/alex-liu-english-cv.pdf`} download><span data-i18n-en="Download CV">下载简历</span><span aria-hidden="true">↓</span></a>
     </div>
     <figure class="about-profile__portrait"><img src={`${import.meta.env.BASE_URL}profile/alex-portrait.jpg`} alt="柳锦鸿（Alex Liu）的照片" data-i18n-alt-en="Portrait of Alex Liu" width="520" height="520" loading="eager" /></figure>
     </div>
-    <div class="about-stills" aria-label="日常片段" data-i18n-aria-en="Everyday moments">
-      <figure class="about-stills__resting"><img src={`${import.meta.env.BASE_URL}profile/cat-resting.jpg`} alt="一只猫在桌边休息" data-i18n-alt-en="A cat resting beside a desk" loading="eager" /></figure>
-      <figure class="about-stills__close"><img src={`${import.meta.env.BASE_URL}profile/cat-intimate.jpg`} alt="一只猫侧躺着靠近镜头" data-i18n-alt-en="A cat lying close to the camera" loading="eager" /></figure>
-      <figure class="about-stills__portrait"><img src={`${import.meta.env.BASE_URL}profile/cat-window.jpg`} alt="一只猫隔着玻璃望向镜头" data-i18n-alt-en="A cat looking through a window" loading="eager" /></figure>
-      <figure class="about-stills__detail"><img src={`${import.meta.env.BASE_URL}profile/cat-detail.jpg`} alt="一只猫低头看向地面" data-i18n-alt-en="A cat looking down" loading="eager" /></figure>
-    </div>
+
   </section>
 
   <section class="about-resume" aria-labelledby="experience-heading">
@@ -71,6 +67,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <article class="about-entry about-entry--brief"><h3 data-i18n-en="Debate">辩论</h3><p data-i18n-en="Captain, SZTU Business School Debate Team (Sep 2024 - Sep 2025)">深圳技术大学商学院辩论队队长（2024.09 - 2025.09）</p></article>
         <article class="about-entry about-entry--brief"><h3 data-i18n-en="Languages">语言</h3><p data-i18n-en="Cantonese (native) · English (English-medium education)">粤语（母语）· 英语（全英文授课背景）</p></article>
       </div>
+    </div>
+  </section>
+<section class="about-moments section-space"><header class="section-head"><h2 data-i18n-en="Everyday moments">日常片段</h2></header>
+    <div class="about-stills" aria-label="日常片段" data-i18n-aria-en="Everyday moments">
+      <figure class="about-stills__resting"><img src={`${import.meta.env.BASE_URL}profile/cat-resting.jpg`} alt="一只猫在桌边休息" data-i18n-alt-en="A cat resting beside a desk" loading="lazy" /></figure>
+      <figure class="about-stills__close"><img src={`${import.meta.env.BASE_URL}profile/cat-intimate.jpg`} alt="一只猫侧躺着靠近镜头" data-i18n-alt-en="A cat lying close to the camera" loading="lazy" /></figure>
+      <figure class="about-stills__portrait"><img src={`${import.meta.env.BASE_URL}profile/cat-window.jpg`} alt="一只猫隔着玻璃望向镜头" data-i18n-alt-en="A cat looking through a window" loading="lazy" /></figure>
+      <figure class="about-stills__detail"><img src={`${import.meta.env.BASE_URL}profile/cat-detail.jpg`} alt="一只猫低头看向地面" data-i18n-alt-en="A cat looking down" loading="lazy" /></figure>
     </div>
   </section>
 </BaseLayout>

@@ -9,6 +9,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const entries = (await getCollection('writing', ({ data }) => !data.draft)).sort((a,b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+const nextEntry = entries[(entries.findIndex(item => item.id === entry.id) + 1) % entries.length];
 const kind = entry.data.kind === 'Forecast'
   ? { zh: '趋势推演', en: 'Forecast' }
   : { zh: '文章', en: 'Essay' };
@@ -16,7 +18,8 @@ const kind = entry.data.kind === 'Forecast'
 
 <BaseLayout title={`${entry.data.title} — Alex Liu`} titleEn={`${entry.data.titleEn ?? entry.data.title} — Alex Liu`} description={entry.data.description} descriptionEn={entry.data.descriptionEn ?? entry.data.description}>
   <article class="writing-article">
-    <header style={`--haze: url("${import.meta.env.BASE_URL}style-kit/haze-violet.svg")`} class:list={['writing-article__header', { 'writing-article__header--visual': entry.data.headerImage }]}>
+    <a class="back-link" href={`${import.meta.env.BASE_URL}writing/`} data-i18n-en="← All writing">← 全部文章</a>
+    <header class:list={['writing-article__header', { 'writing-article__header--visual': entry.data.headerImage }]}>
       <div class="writing-article__intro">
         <p class="eyeline" data-i18n-en={`${kind.en} · ${entry.data.publishedAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} · ${entry.data.readTime ?? 5} min read`}>{kind.zh} · {entry.data.publishedAt.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })} · {entry.data.readTime ?? 5} 分钟阅读</p>
         <h1 class="display" data-i18n-en={entry.data.titleEn}>{entry.data.title}</h1>
@@ -30,6 +33,6 @@ const kind = entry.data.kind === 'Forecast'
       )}
     </header>
     <div class="writing-prose"><Content /></div>
-    <a class="back-link" href={`${import.meta.env.BASE_URL}writing/`} data-i18n-en="Back to Writing">返回 Writing</a>
+    <nav class="detail-navigation" aria-label="文章导航" data-i18n-aria-en="Writing navigation"><a class="back-link" href={`${import.meta.env.BASE_URL}writing/`} data-i18n-en="← All writing">← 全部文章</a><a class="next-entry" href={`${import.meta.env.BASE_URL}writing/${nextEntry.id}/`}><span data-i18n-en="Next article">下一篇</span><strong data-i18n-en={`${nextEntry.data.titleEn} →`}>{nextEntry.data.title} →</strong></a></nav>
   </article>
 </BaseLayout>

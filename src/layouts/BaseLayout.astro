@@ -46,11 +46,11 @@ const navigation = [['Projects', 'projects/'], ['Writing', 'writing/'], ['About'
   </head>
   <body class={pageClass}>
     <a class="skip-link" href="#main-content" data-i18n-en="Skip to content">跳到主要内容</a>
-    <div class="top-rule" aria-hidden="true"><i></i><span></span></div>
+    <div class="top-rule" aria-hidden="true"><span></span></div>
     <header class="site-header">
       <a class="site-name" href={base}>Alex Liu</a>
       <nav aria-label="Primary navigation">
-        {navigation.map(([label, path]) => <a class:list={{ active: relativePath.startsWith(`/${path}`) }} href={`${base}${path}`}>{label}</a>)}
+        {navigation.map(([label, path]) => <a aria-current={relativePath.startsWith(`/${path}`) ? 'page' : undefined} href={`${base}${path}`}>{label}</a>)}
         <a href={`${base}resume/alex-liu-chinese-resume.pdf`} download data-i18n-en="CV ↗" data-i18n-href-en={`${base}resume/alex-liu-english-cv.pdf`}>简历 ↗</a>
         <button class="language-switch" type="button" data-language-toggle aria-label="Switch to English" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -66,7 +66,7 @@ const navigation = [['Projects', 'projects/'], ['Writing', 'writing/'], ['About'
     </main>
     <footer>
       <span>© {new Date().getFullYear()} Alex Liu</span>
-      <span class="footer-note" data-i18n-en="Built as an independent, portable archive.">一个独立、可迁移的个人档案。</span>
+      <div class="footer-links"><a href="mailto:alexliu072903@gmail.com">Email ↗</a><a href="https://github.com/alexliu072903-bit" target="_blank" rel="noreferrer">GitHub ↗</a><a href={`${base}rss.xml`}>RSS ↗</a></div>
     </footer>
     <script is:inline>
       document.documentElement.classList.add('has-js');
@@ -128,7 +128,7 @@ const navigation = [['Projects', 'projects/'], ['Writing', 'writing/'], ['About'
           languageToggle.setAttribute('aria-pressed', String(lang === 'en'));
           if (languageLabel) languageLabel.textContent = label;
         }
-        localStorage.setItem('alex-site-language', lang);
+        try { localStorage.setItem('alex-site-language', lang); } catch {}
         if (updateUrl) {
           const url = new URL(location.href);
           if (lang === 'en') url.searchParams.set('lang', 'en');
@@ -139,7 +139,9 @@ const navigation = [['Projects', 'projects/'], ['Writing', 'writing/'], ['About'
       const requestedLanguage = new URL(location.href).searchParams.get('lang');
       const browserLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || 'zh';
       const detectedLanguage = browserLanguage.toLowerCase().startsWith('zh') ? 'zh' : 'en';
-      setLanguage(requestedLanguage || localStorage.getItem('alex-site-language') || detectedLanguage, false);
+      let savedLanguage;
+      try { savedLanguage = localStorage.getItem('alex-site-language'); } catch {}
+      setLanguage(requestedLanguage || savedLanguage || detectedLanguage, false);
       languageToggle?.addEventListener('click', () => setLanguage(document.documentElement.lang === 'en' ? 'zh' : 'en'));
       const marker = document.querySelector('.top-rule span');
       const update = () => { const max = document.documentElement.scrollHeight - innerHeight; const progress = max > 0 ? scrollY / max : 0; if (marker) marker.style.transform = `scaleX(${progress})`; };

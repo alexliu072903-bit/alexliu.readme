@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+const status: Record<string, string> = { 'Public product': '公开产品', Historical: '历史项目', Experimental: '实验中', Available: '可使用' };
+const source: Record<string, string> = { 'Private source': '源码私有', 'Open source': '开源', 'Public repository': '公开仓库' };
+---
+<div class="project-status">
+  <span class:list={{ 'status-historical': project.data.status === 'Historical' }} data-i18n-en={project.data.status}>{status[project.data.status]}</span>
+  <span data-i18n-en={project.data.source}>{source[project.data.source]}</span>
+</div>

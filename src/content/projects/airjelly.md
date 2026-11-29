@@ -9,6 +9,15 @@ source: Private source
 draft: false
 order: 0
 specimen: cairn
+preview:
+  image: project-assets/airjelly-recall-demo.zh.webp
+  imageEn: project-assets/airjelly-recall-demo.en.webp
+  alt: AirJelly 官网的 Recall 界面演示，展示活动热力图、已连接的 Agent 和召回历史，使用示例数据
+  altEn: The AirJelly website's Recall interface example, showing an activity heatmap, connected Agents, and recall history with example data
+  caption: AirJelly 官网公开界面演示，使用示例数据。查看日期：2026 年 11 月 29 日。
+  captionEn: Public interface example from the AirJelly website, using example data. Viewed on November 29, 2026.
+  source: https://www.airjelly.ai/zh-hans
+  sourceEn: https://www.airjelly.ai
 image: project-assets/airjelly-site.png
 imageEn: project-assets/airjelly-site.en.png
 imageAlt: AirJelly 官网首屏，标题为“感知上下文的主动式智能体”，下方展示 Codex 调用 AirJelly 的界面

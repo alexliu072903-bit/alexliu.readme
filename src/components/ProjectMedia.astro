@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; diagram?: boolean; preview?: boolean; eager?: boolean; caption?: boolean; }
+const { project, diagram = false, preview = false, eager = false, caption = true } = Astro.props;
+const d = project.data;
+const isDiagram = diagram || !d.image;
+const selectedPreview = preview ? d.preview : undefined;
+const src = selectedPreview?.image ?? (isDiagram ? d.illustration : d.image);
+const srcEn = selectedPreview?.imageEn ?? (isDiagram ? d.illustrationEn : d.imageEn);
+const alt = selectedPreview?.alt ?? (isDiagram ? d.illustrationAlt : d.imageAlt);
+const altEn = selectedPreview?.altEn ?? (isDiagram ? d.en?.illustrationAlt : d.en?.imageAlt);
+const note = selectedPreview?.caption ?? (isDiagram ? d.illustrationCaption : d.evidenceCaption);
+const noteEn = selectedPreview?.captionEn ?? (isDiagram ? d.en?.illustrationCaption : d.en?.evidenceCaption);
+const base = import.meta.env.BASE_URL;
+---
+{src && <figure class:list={['project-media', { 'project-media--diagram': isDiagram }]}>
+  <img src={`${base}${src}`} data-i18n-src-en={srcEn ? `${base}${srcEn}` : undefined} alt={alt ?? d.title} data-i18n-alt-en={altEn} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  {caption && <figcaption><span data-i18n-en={noteEn ?? (isDiagram ? 'Explanatory mechanism illustration.' : undefined)}>{note ?? (isDiagram ? '机制说明图。' : '')}</span>{selectedPreview && <> <a href={selectedPreview.source} data-i18n-href-en={selectedPreview.sourceEn} target="_blank" rel="noreferrer"><span data-i18n-en="Website source ↗">官网来源 ↗</span></a></>}</figcaption>}
+</figure>}

@@ -6,21 +6,21 @@ colors:
   instrument-ink: "#151815"
   quiet-surface: "#f3f5f1"
   structural-line: "#d9ded7"
-  moss-signal: "#579260"
-  chance-vermilion: "#d95335"
+  moss-signal: "oklch(0.5 0.09 140)"
+  historical-brown: "oklch(0.44 0.065 55)"
   secondary-ink: "#596158"
 typography:
   display:
     fontFamily: "Bricolage Grotesque Variable, PingFang SC, sans-serif"
-    fontSize: "clamp(3rem, 8vw, 6rem)"
+    fontSize: "clamp(2.15rem, 4vw, 3.4rem)"
     fontWeight: 520
-    lineHeight: 0.96
+    lineHeight: 1.2
     letterSpacing: "-0.035em"
   headline:
     fontFamily: "Bricolage Grotesque Variable, PingFang SC, sans-serif"
-    fontSize: "clamp(2rem, 4vw, 4rem)"
+    fontSize: "clamp(1.55rem, 2.5vw, 2rem)"
     fontWeight: 500
-    lineHeight: 1.04
+    lineHeight: 1.2
     letterSpacing: "-0.025em"
   body:
     fontFamily: "Bricolage Grotesque Variable, PingFang SC, sans-serif"
@@ -61,7 +61,7 @@ components:
 
 **Creative North Star: "The Calibrated Frontier"**
 
-The site should feel like an instrument for navigating an open field: the space is expansive, but the marks are exact. White is used as a literal field rather than a warm lifestyle surface. Ink establishes certainty; moss green marks a verified path; vermilion appears only where chance, friction, or a changed direction matters.
+The site should feel like an instrument for navigating an open field: the space is expansive, but the marks are exact. White is used as a literal field rather than a warm lifestyle surface. Ink gives the reading order; moss green marks available work and links; a restrained brown identifies historical work.
 
 The design is calm without becoming an editorial template. Its distinctiveness comes from clear reading hierarchy, factual status, and real project artifacts rather than ornamental typography or decorative technology. The visual system should communicate judgment through evidence.
 
@@ -79,11 +79,11 @@ The palette is neutral and literal, interrupted by two infrequent signals.
 
 ### Primary
 
-- **Moss Signal** (`#579260`): verified paths, active states, and open-source links. It must occupy less than 10% of a page.
+- **Moss Signal** (`oklch(0.5 0.09 140)`): verified paths, active states, and open-source links. It must occupy less than 10% of a page.
 
 ### Secondary
 
-- **Chance Vermilion** (`#d95335`): changed direction, historical state, or a moment where chance altered the path. Never use it as a generic CTA color.
+- **Historical Brown** (`oklch(0.44 0.065 55)`): historical project status. It is never a generic CTA color.
 
 ### Neutral
 
@@ -93,7 +93,7 @@ The palette is neutral and literal, interrupted by two infrequent signals.
 - **Structural Line** (`#d9ded7`): rules and coordinate guides.
 - **Secondary Ink** (`#596158`): metadata and secondary copy, only where contrast remains sufficient.
 
-**The Two-Signal Rule.** Green means a path remains usable. Vermilion means the path changed. Neither color is decoration.
+**The Two-Signal Rule.** Green identifies available work; brown identifies historical work. Neither color is decoration. Small status text uses the darker implemented tokens to preserve contrast on white.
 
 ## Typography
 
@@ -104,8 +104,8 @@ The palette is neutral and literal, interrupted by two infrequent signals.
 
 ### Hierarchy
 
-- **Display** (520, `clamp(3rem, 8vw, 6rem)`, `0.96`): one principal thought per page.
-- **Headline** (500, `clamp(2rem, 4vw, 4rem)`, `1.04`): project titles and major transitions.
+- **Display** (550, `clamp(2.15rem, 4vw, 3.4rem)`, `1.2`): project and route titles. The homepage name is a compact `2.2rem`, followed immediately by the work.
+- **Headline** (550, `clamp(1.55rem, 2.5vw, 2rem)`, `1.2`): section titles and major transitions.
 - **Title** (520, `1.25rem`, `1.25`): specimen and journal headings.
 - **Body** (400, `1rem`, `1.75`): prose capped at `68ch`.
 - **Label** (520, `0.8125rem`, normal case): status, date, source visibility, and short controls.
@@ -114,7 +114,7 @@ The palette is neutral and literal, interrupted by two infrequent signals.
 
 ## Elevation
 
-The system is flat by default. Depth is created with overlap, clipping, tonal surfaces, and moving structural lines. Shadows are not part of the default vocabulary.
+The system is flat by default. Hierarchy comes from image scale, alignment, spacing, and occasional tonal surfaces. Shadows are not part of the default vocabulary.
 
 **The Evidence Stays Flat Rule.** Product specimens, code, and project facts must never be placed inside floating glass cards.
 
@@ -141,7 +141,7 @@ The system is flat by default. Depth is created with overlap, clipping, tonal su
 
 ### Navigation
 
-Navigation is a quiet coordinate system. The active destination gains an ink rule and a small positional shift. Mobile navigation wraps without becoming a drawer unless the content later requires it.
+Navigation is a quiet coordinate system. The active destination gains an ink rule and `aria-current="page"`. Mobile navigation wraps beneath the name without a drawer. A visible language control and the supplied CV downloads remain in the shared header.
 
 ### Project evidence
 
@@ -167,3 +167,15 @@ Every project detail keeps one current, verifiable visual: the real product inte
 - **Don't** repeat identical project cards, expose internal concept words as navigation, or turn project journals into feature-list case studies.
 - **Don't** publish company work, private source, internal screenshots, or unverified status.
 - **Don't** present a generated mechanism illustration as a product screenshot or proof that a feature exists.
+
+
+## Page composition
+
+- **Home:** a compact name, role, direction, and current role lead directly to AirJelly. The current public website demo is explicitly labeled as example data and links to its source; the detail page keeps its historical website capture with its original date. Resume.AI and Cairn Context follow as distinct evidence-led entries; utility Skills are compact rows. Two existing writing illustrations lead to the full Writing index.
+- **Projects:** two product artifacts at large scale, four open-source mechanism entries, then two Obsidian tools. Status and source visibility sit with every title.
+- **Project detail:** return link, title and factual metadata, three-row brief, actual screenshot or repository link, optional figures and reactions, labeled mechanism explanation, expandable README and notes, then next and return links.
+- **Writing:** retain the approved featured story and three-column paper-illustration index. Article title areas retain their existing personal photos; body prose stays at roughly 66ch with wider mechanism illustrations.
+- **About:** contact and portrait, experience, education, awards, skills, and other factual CV information. The existing everyday photo gallery follows the CV.
+- **404:** bilingual recovery copy with direct Home and Projects links.
+
+The site uses a 78rem outer shell and a 60–68ch reading column. On narrow screens the order becomes a single reading path; navigation, titles, and status rows wrap. Under reduced motion, transitions and smooth scrolling are disabled.

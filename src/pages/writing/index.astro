@@ -12,8 +12,8 @@ const kindLabel = (kind: 'Essay' | 'Forecast') => kind === 'Forecast'
   : { zh: '文章', en: 'Essay' };
 ---
 
-<BaseLayout title="Writing — Alex Liu">
-  <section class="writing-intro"><h1 class="display">Writing</h1><p class="lede" data-i18n-en="Notes on products, AI, and ways of working.">关于产品、AI 和工作方式的一些记录。</p></section>
+<BaseLayout title="Writing — Alex Liu" description="关于产品、AI 和工作方式的一些记录。" descriptionEn="Notes on products, AI, and ways of working.">
+  <section class="page-intro"><h1 class="display">Writing</h1><p class="lede" data-i18n-en="Notes on products, AI, and ways of working.">关于产品、AI 和工作方式的一些记录。</p></section>
   {!featured ? (
     <p class="lede writing-empty" data-i18n-en="The first piece is still being prepared.">第一篇文章正在整理。</p>
   ) : <>

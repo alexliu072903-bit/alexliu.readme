@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
 ---
-
-<BaseLayout title="Page not found — Alex Liu">
-  <h1>Page not found.</h1>
-  <p class="lede"><a href={import.meta.env.BASE_URL}>Return home</a></p>
+<BaseLayout title="页面未找到 — Alex Liu" titleEn="Page not found — Alex Liu" description="这个页面可能已移动，或链接有误。" descriptionEn="This page may have moved, or the link may be incorrect.">
+  <section class="not-found"><p class="meta">404</p><h1 data-i18n-en="This page isn't here.">没有找到这个页面。</h1><p class="lede" data-i18n-en="It may have moved, or the link may be incorrect. Continue with the work and writing on this site.">页面可能已移动，或链接有误。可以从项目与文章继续浏览。</p><div class="project-links"><a class="text-link" href={base}><span data-i18n-en="Return home">返回首页</span><span aria-hidden="true">→</span></a><a class="text-link" href={`${base}projects/`}><span data-i18n-en="View projects">查看项目</span><span aria-hidden="true">→</span></a></div></section>
 </BaseLayout>

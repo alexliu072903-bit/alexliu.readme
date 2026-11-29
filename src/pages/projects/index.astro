@@ -1,84 +1,21 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-
-const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
-const featuredProjects = projects.filter((project) => project.data.featured);
+import ProjectStatus from '../../components/ProjectStatus.astro';
+import ProjectMedia from '../../components/ProjectMedia.astro';
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a,b) => a.data.order - b.data.order);
+const products = projects.filter(p => p.data.category === '产品');
+const systems = projects.filter(p => p.data.category !== '产品' && p.data.featured);
+const tools = projects.filter(p => p.data.category !== '产品' && !p.data.featured);
 const base = import.meta.env.BASE_URL;
-const hazes = ['haze-cyan', 'haze-violet', 'haze-warm'];
-const statusLabel = {
-  'Public product': '可访问',
-  Historical: '历史项目',
-  Experimental: '实验中',
-  Available: '可使用',
-};
-const statusLabelEn = { 'Public product': 'Public product', Historical: 'Historical', Experimental: 'Experimental', Available: 'Available' };
-const sourceLabel = { 'Private source': '源码私有', 'Open source': '开源', 'Public repository': '公开仓库' };
-const sourceLabelEn = { 'Private source': 'Private source', 'Open source': 'Open source', 'Public repository': 'Public repository' };
-const projectGroups = [
-  {
-    key: 'products',
-    titleZh: '产品',
-    titleEn: 'Products',
-    entries: projects.filter((project) => project.data.category === '产品'),
-  },
-  {
-    key: 'featured',
-    titleZh: '重点开源项目',
-    titleEn: 'Featured open source',
-    introZh: '围绕 Agent Context、证据、解释与交付的四个公开系统。每个仓库都包含可以查看和复现的机制图与生成源。',
-    introEn: 'Four public systems around Agent Context, evidence, explanation, and delivery. Each repository includes an inspectable mechanism diagram and source.',
-    entries: featuredProjects,
-  },
-  {
-    key: 'obsidian',
-    titleZh: 'Obsidian 相关开源项目',
-    titleEn: 'Open source for Obsidian',
-    introZh: '让本地 Agent 进入 Obsidian，并在同步到 GitHub 前由用户决定哪些内容可以离开本地。',
-    introEn: 'Bring a local Agent into Obsidian, then let the user decide what may leave the machine before syncing to GitHub.',
-    entries: projects.filter((project) => ['obsidian-ai-starter', 'obsidian-git-sync'].includes(project.id)),
-  },
-];
 ---
-
-<BaseLayout
-  title="Projects — Alex Liu"
-  description="Alex Liu 做过的产品、开源项目和 Skills。"
-  descriptionEn="Products, open-source projects, and Skills I have built."
-  pageClass="projects-page"
->
-  <header class="projects-intro" style={`--haze: url("${base}style-kit/haze-cyan.svg")`}>
-    <h1>Projects</h1>
-    <p data-i18n-en="Products, open-source projects, and Skills I have built. This page records where they stand now and what I can share publicly.">这是我做过的一些产品、开源项目和skill。这里记录它们现在的状态，以及能公开的部分</p>
-  </header>
-
-  {projectGroups.map((group) => (
-      <section class:list={['project-group', `project-group--${group.key === 'obsidian' ? 'tools' : group.key}`]}>
-        <header class="project-group__head">
-          <h2 data-i18n-en={group.titleEn}>{group.titleZh}</h2>
-          <span data-i18n-en={`${group.entries.length} ${group.entries.length === 1 ? 'project' : 'projects'}`}>{group.entries.length} 项</span>
-        </header>
-        {group.introZh && <p class="project-group__intro" data-i18n-en={group.introEn}>{group.introZh}</p>}
-        <div class="project-group__list">
-          {group.entries.map((project, index) => (
-            <article class="project-entry">
-              <a class:list={['project-entry__image', { 'project-entry__image--diagram': !!project.data.illustration }]} style={`--haze: url("${base}style-kit/${hazes[index % hazes.length]}.svg")`} href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`View ${project.data.title}`}>
-                {project.data.illustration || project.data.image
-                  ? <img src={`${base}${project.data.illustration ?? project.data.image}`} data-i18n-src-en={project.data.illustrationEn || project.data.imageEn ? `${base}${project.data.illustrationEn ?? project.data.imageEn}` : undefined} alt={project.data.illustrationAlt ?? project.data.imageAlt ?? project.data.title} data-i18n-alt-en={project.data.en?.illustrationAlt ?? project.data.en?.imageAlt ?? `Project evidence for ${project.data.title}`} loading="lazy" />
-                  : <span class="project-entry__plain"><strong>{project.data.title}</strong><small data-i18n-en="Private source, no public screenshot">源码私有，没有公开截图</small></span>}
-              </a>
-              <div class="project-entry__content">
-                <div class="project-entry__status">
-                  <span data-i18n-en={statusLabelEn[project.data.status]}>{statusLabel[project.data.status]}</span>
-                  <span data-i18n-en={sourceLabelEn[project.data.source]}>{sourceLabel[project.data.source]}</span>
-                </div>
-                <h3><a href={`${base}projects/${project.id}/`}>{project.data.title}</a></h3>
-                <p data-i18n-en={project.data.en?.description}>{project.data.description}</p>
-                <a class="project-entry__link" href={`${base}projects/${project.id}/`}><span data-i18n-en="View project">查看项目</span> <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-  ))}
+<BaseLayout title="Projects — Alex Liu" description="Alex Liu 做过的产品、开源项目和 Skills。" descriptionEn="Products, open-source projects, and Skills by Alex Liu, with their public evidence and current status." pageClass="projects-page">
+  <header class="page-intro"><h1>Projects</h1><p data-i18n-en="Products, open-source projects, and Skills. What I made, where each stands, and what you can inspect.">产品、开源项目与 Skills。记录做过什么、现在的状态，以及可以公开查看的部分。</p></header>
+  <section class="catalogue-products"><header class="section-head"><h2 data-i18n-en="Products">产品</h2><span class="meta" data-i18n-en={`${products.length} projects`}>{products.length} 项</span></header>
+    {products.map((project, index) => <article class="catalogue-product"><div class="catalogue-product__evidence"><a class="media-link" href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectMedia project={project} preview eager={index === 0} caption={false} /></a>{project.data.preview && <p class="media-note catalogue-product__caption"><span data-i18n-en={project.data.preview.captionEn}>{project.data.preview.caption}</span> <a href={project.data.preview.source} data-i18n-href-en={project.data.preview.sourceEn} target="_blank" rel="noreferrer"><span data-i18n-en="Website source ↗">官网来源 ↗</span></a></p>}</div><div class="catalogue-product__copy"><ProjectStatus project={project} /><h3><a href={`${base}projects/${project.id}/`}>{project.data.title}</a></h3><p data-i18n-en={project.data.en?.description}>{project.data.description}</p><p class="media-note" data-i18n-en={project.data.en?.brief?.at(-1)?.text}>{project.data.brief?.at(-1)?.text}</p><a class="text-link" href={`${base}projects/${project.id}/`}><span data-i18n-en="View project">查看项目</span><span aria-hidden="true">→</span></a></div></article>)}
+  </section>
+  <section class="catalogue-systems section-space"><header class="section-head"><div><h2 data-i18n-en="Open-source systems">开源项目与 Skills</h2><p data-i18n-en="Context, evidence, explanation, and deployment.">围绕 Context、证据、解释与部署留下的公开系统。</p></div><span class="meta" data-i18n-en={`${systems.length} projects`}>{systems.length} 项</span></header>
+    <div class="system-list">{systems.map(project => <article class="system-entry"><a class="media-link" href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectMedia project={project} diagram caption={false} /></a><p class="media-note" data-i18n-en="Explanatory mechanism illustration">机制说明图</p><ProjectStatus project={project} /><h3><a href={`${base}projects/${project.id}/`}>{project.data.title}</a></h3><p data-i18n-en={project.data.en?.description}>{project.data.description}</p><a class="text-link" href={`${base}projects/${project.id}/`}><span data-i18n-en="View project & source">查看项目与源码</span><span aria-hidden="true">→</span></a></article>)}</div>
+  </section>
+  <section class="section-space"><header class="section-head"><h2 data-i18n-en="For Obsidian">围绕 Obsidian</h2><span class="meta" data-i18n-en={`${tools.length} projects`}>{tools.length} 项</span></header><div class="tool-list">{tools.map(project => <a class="tool-row" href={`${base}projects/${project.id}/`}><div><h3>{project.data.title}</h3><ProjectStatus project={project} /></div><p data-i18n-en={project.data.en?.description}>{project.data.description}</p><span aria-hidden="true">↗</span></a>)}</div></section>
 </BaseLayout>
