@@ -18,14 +18,14 @@ imageAlt: Obsidian Git Sync Skill 的公开 GitHub 仓库，包含 Windows 与 m
 evidenceCaption: 公开 GitHub 仓库：Skill 文件、双平台脚本和 allowlist 同步方式都可以查看。
 problem: 自动同步整个 vault 很方便，也可能把私人内容一起传上去。
 contribution: 把 Git 初始化和同步封装成支持预览、备份和 allowlist 的 Agent Skill。
-current: "MIT 开源，提供 Windows/macOS 全量与指定文件夹模式；只读 preflight、范围与分支保护更新在 PR #2，待合并。"
+current: "MIT 开源，提供 Windows/macOS 全量与指定文件夹模式；写入前先核对范围与可达历史，保护现有分支、staging、origin 和 ignore 规则。"
 brief:
   - label: 场景
     text: 想把 Obsidian vault 同步到 GitHub，又需要先决定哪些内容可以上传。
   - label: 做法
-    text: 对 Claude Code、Codex 或其他读取 SKILL.md 的 Agent 说明 vault、仓库和同步范围，选择全量或指定文件夹，先查看计划再执行。
+    text: 先只读检查 Git 根、分支、staging、origin、所选路径与可达历史，再展示计划；执行时保留用户 ignore 规则，并核对实际 staged 集合。
   - label: 现状
-    text: "MIT 开源。PR #2 正在补只读 preflight、Git 根/分支/staging 保护与可达历史范围检查，尚未合并；各平台验证范围见 PR。"
+    text: "MIT 开源，Claude Code、Codex 等 Agent 可调用；支持 macOS 与 Windows。push 失败保留本地 commit 供重试，已有历史不会被自动清洗。"
 en:
   description: An Obsidian sync Skill for Claude Code, Codex, and other Agents. Choose which folders may leave your machine before syncing to GitHub.
   imageAlt: The public Obsidian Git Sync Skill repository, with Windows and macOS scripts, bilingual docs, and the Skill file
@@ -34,64 +34,60 @@ en:
     - label: Situation
       text: You want to sync an Obsidian vault to GitHub but need to decide first what may be uploaded.
     - label: What it does
-      text: Tell Claude Code, Codex, or another Agent that reads SKILL.md the vault, remote, and scope; choose full or selected-folder mode, review the plan, then run.
+      text: Read-only preflight checks the Git root, branch, staging, origin, selected paths, and reachable history before presenting the plan. Execution preserves user ignore rules and checks the actual staged set.
     - label: Status
-      text: "MIT licensed. PR #2 adds read-only preflight, Git-root/branch/staging protection, and reachable-history scope checks. It is not merged; platform validation is reported in the PR."
+      text: "MIT licensed, for Claude Code, Codex, and other Agents on macOS and Windows. Failed pushes retain the local commit for retry; existing history is never automatically cleaned."
   sections:
     - heading: The problem
       paragraphs:
         - >-
-          Git is well suited to preserving Markdown history, but repository setup, .gitignore rules, remotes, the first push, and platform-specific scripts are not straightforward for many Obsidian users. More importantly, automatically syncing an entire vault can send plugin settings, attachments, or private notes to the wrong repository.
-    - heading: The approach
+          Git preserves Markdown history, but repository setup, ignore rules, remotes, and the first push are unfamiliar to many Obsidian users. Automatically syncing a vault can also send private notes or plugin data to the wrong destination. The user needs to control both the selected files and the history that leaves the machine.
+    - heading: Choose the scope before syncing
       paragraphs:
         - >-
-          You can tell the Agent, “Sync my Obsidian SKILL and daily folders to GitHub.” The Skill asks for the vault, remote, and sync mode, then invokes the Windows PowerShell or macOS shell script.
+          Tell Claude Code, Codex, or another Agent which vault and folders should sync. The Skill asks for the remote and mode, then uses the macOS Bash or Windows PowerShell script. Full mode is for private backup; selected-folder mode stages only the named directories and managed ignore rules keep other folders excluded.
         - >-
-          Full mode is for a complete private backup. Allowlist mode ignores the whole vault by default and opens only the folders the user selected. The scripts support a dry-run preview, exclude .obsidian by default, and back up the existing .gitignore before the macOS script replaces it.
-    - heading: Pending scope-protection update
+          Before writing, read-only preflight checks the Git root, current branch, staged input, origin, selected paths, and reachable history. It rejects unsafe scope rather than treating new ignore rules as a way to erase older commits. User ignore rules are retained, backups stay in Git metadata, and the actual staged set is checked before commit.
+    - heading: Preserve work when a push fails
       paragraphs:
         - >-
-          PR #2 checks the Git root, current branch, staged input, origin, selected paths, and reachable history before writes. It preserves user ignore rules, keeps ignore backups in Git metadata, and validates the actual staged set. A failed push retains the local commit rather than reporting sync success or rewriting history.
-        - >-
-          These changes are in the pending PR, not main. Validation uses temporary vaults and local bare remotes; it does not exercise a real user vault, GitHub push, or automatic sync plugin. Platform checks remain visible in the PR.
-    - heading: Current state
+          Success requires a successful push. A failed push keeps the local commit for retry, without rewriting history. Automated Obsidian plugins have their own staging behavior, so their scope should be checked separately before enabling ongoing sync.
+    - heading: Current state and verification
       paragraphs:
         - >-
-          The project is MIT licensed. Windows and macOS support both full-vault and allowlist sync. The implementation is deliberately small: automation handles the mechanical steps, while the user still decides what may leave the machine.
+          The update is merged into main. Real-Git fixture checks pass on macOS and Windows PowerShell 5.1/7 in CI, using temporary vaults and local bare remotes. This work has not upgraded an installed Skill, accessed a real user vault, pushed to real GitHub, or verified an automatic sync plugin.
   readmeSteps:
-    - "Install the main Skill into the appropriate Claude Code, Codex, or other host skills directory; inspect pending PR #2 separately."
+    - "Follow the main README to install the Skill in the appropriate Claude Code, Codex, or other host skills directory."
     - Ask the Agent to sync the vault, supplying the intended remote and full or selected-folder scope; review the plan before execution.
-    - Read the pending preflight/history-protection changes and platform checks before choosing a version; updating this page does not update an installed Skill.
+    - Inspect preflight results, scope, and reachable history before approving execution; a failed push retains the local commit for retry.
 readme:
   url: https://github.com/alexliu072903-bit/obsidian-git-sync-skill#usage
   steps:
-    - "按 Claude Code、Codex 或其他 host 的目录安装 main Skill，待合并 PR #2 单独核对。"
+    - "按 main README 安装到 Claude Code、Codex 或其他 host 的 skills 目录。"
     - 向 Agent 提供 vault、目标仓库与全量或指定文件夹范围，执行前先查看计划。
-    - 选择版本前查看待合并的 preflight/历史范围保护与平台检查；网页更新不会自动升级已安装 Skill。
+    - 批准执行前检查 preflight 结果、范围与可达历史；push 失败时保留本地 commit 供重试。
 links:
   - label: 查看源码仓库
     labelEn: View source repository
     url: https://github.com/alexliu072903-bit/obsidian-git-sync-skill
-  - label: "查看更新 PR #2（待合并）"
-    labelEn: "Review update PR #2 (pending)"
+  - label: "本次更新 PR #2"
+    labelEn: "View update PR #2"
     url: https://github.com/alexliu072903-bit/obsidian-git-sync-skill/pull/2
 ---
 ## 问题
 
-Git 很适合保存 Markdown 的历史，但初始化、`.gitignore`、remote、首次 push 和跨平台脚本，对很多 Obsidian 用户并不顺手。更麻烦的是，“自动同步整个 vault”可能顺手把插件设置、附件或私人笔记送进错误的仓库。
+Git 适合保存 Markdown 历史，但仓库初始化、ignore 规则、remote 和首次 push，对很多 Obsidian 用户并不顺手。自动同步整个 vault 也可能把私人笔记或插件数据送往错误的目标。需要控制的既包括所选文件，也包括会离开本地的历史。
 
-## 做法
+## 先决定范围，再同步
 
-你可以直接对 Agent 说：“同步我的 Obsidian SKILL 和 daily 文件夹到 GitHub。”Skill 会先询问 vault、remote 和同步模式，再调用 Windows PowerShell 或 macOS Shell 脚本完成设置。
+向 Claude Code、Codex 或其他 Agent 说明要同步的 vault 与目录。Skill 询问 remote 和模式，再调用 macOS Bash 或 Windows PowerShell 脚本。全量模式适合私人备份；指定文件夹模式只 stage 所选目录，用托管 ignore 规则排除其他目录。
 
-全量模式适合完整的 Private backup。allowlist 模式默认忽略整个 vault，只开放你指定的目录。脚本支持 `dry-run` 预览，默认不包含 `.obsidian`；macOS 脚本在覆盖 `.gitignore` 之前会备份原文件。
+写入前先只读检查 Git 根、当前分支、staging、origin、所选路径与可达历史，范围不安全时拒绝继续，不把新增 ignore 规则当作清除旧提交的方法。用户的 ignore 规则保留，备份存放在 Git 元数据中，commit 前再核对实际 staged 集合。
 
-## 现状
+## push 失败时保留已有工作
 
-MIT 开源，Windows 和 macOS 都支持全量与 allowlist 两种模式。规模很小，保留的原则是：自动化替人完成机械步骤，信息的边界仍然由人来定。
+成功以 push 返回成功为准。push 失败保留本地 commit 供重试，不改写历史。Obsidian 自动同步插件有自己的 staging 行为，开启持续同步前还要单独检查它的范围。
 
-## 待合并的范围保护更新
+## 当前状态与验证
 
-PR #2 在写入前检查 Git 根、当前分支、staging、origin、所选路径和推送分支的可达历史，保留用户 ignore 规则，把 ignore 备份放在 Git 元数据中，并核对实际 staged 集合。push 失败保留本地 commit，不虚报同步成功，也不自动改写历史。
-
-这些改动尚未合并到 main。验证使用临时 vault 与本地 bare remote，没有访问真实用户 vault、执行真实 GitHub push 或验证自动同步插件；各平台检查情况见 PR。
+源码更新已合并到 main，使用真实 Git 的临时夹具通过 macOS 与 Windows PowerShell 5.1/7 CI，目标为临时 vault 和本地 bare remote。本次工作没有升级已安装 Skill、访问真实用户 vault、执行真实 GitHub push 或验证自动同步插件。

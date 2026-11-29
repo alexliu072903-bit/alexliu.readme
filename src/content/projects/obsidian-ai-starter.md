@@ -18,14 +18,14 @@ imageAlt: Obsidian AI Starter 的公开 GitHub 仓库，包含跨平台安装脚
 evidenceCaption: 公开 GitHub 仓库：安装脚本、固定版本、跨平台 patch 与使用说明都可以查看。
 problem: 本地 Agent 的集成常常卡在依赖、插件构建和跨平台差异上。
 contribution: 把 Pi Agent 接入 Obsidian 的过程做成可重复、失败时会停止的安装脚本。
-current: "MIT 开源，支持 Windows 10/11 和 macOS；候选发布、设置保留与分支保护更新已提交 PR #2，待合并。Linux 与移动端不在支持范围。"
+current: "MIT 开源，支持 Windows 10/11 和 macOS；插件和设置完整准备后再发布，保留自定义设置与现有 Git 分支/ref。Linux 与移动端不在支持范围。"
 brief:
   - label: 场景
     text: 想在自己的 Obsidian vault 里和 Pi agent 对话，但不想自己处理 Node、插件构建和平台差异。
   - label: 做法
-    text: 运行一个安装脚本：检查环境，安装固定版本的 Pi 和插件，打补丁、构建，再写入 vault。任何一步失败就停止。
+    text: 检查环境并安装固定版本的 Pi 与插件；补丁、构建和设置合并全部完成后，再把完整候选发布到 vault，保留原有自定义设置。
   - label: 现状
-    text: "MIT 开源；模型账号或 API key 由你自己提供。PR #2 补充插件/设置候选发布、失败恢复与备份分支保护，尚未合并；各平台验证范围见 PR。"
+    text: "MIT 开源；模型账号或 API key 由你自己提供。普通发布失败保留恢复路径，可选备份保留现有分支与 ref，并在 Git 写入前预览和确认。"
 en:
   description: A repeatable installer that brings the Pi coding agent into an existing Obsidian vault on Windows and macOS.
   imageAlt: The public Obsidian AI Starter GitHub repository, with cross-platform installers, patches, tests, and setup docs
@@ -34,9 +34,9 @@ en:
     - label: Situation
       text: You want to chat with the Pi agent inside your own Obsidian vault without handling Node, plugin builds, and platform differences yourself.
     - label: What it does
-      text: One installer checks the environment, installs pinned versions of Pi and the plugin, applies a patch, builds, and writes into the vault. Any failed step stops it.
+      text: The installer checks the environment and pinned components, then completes patching, building, and settings merge before publishing the full candidate into the vault, preserving custom settings.
     - label: Status
-      text: "MIT licensed; you provide your own model account or API key. PR #2 adds candidate plugin/settings publication, failure recovery, and backup branch protection. It is not merged; platform validation is reported in the PR."
+      text: "MIT licensed; you provide your own model account or API key. Ordinary publication failures have a recovery path. Optional backup preserves existing branches and refs, with preview and confirmation before Git writes."
   sections:
     - heading: The problem
       paragraphs:
@@ -48,16 +48,12 @@ en:
       paragraphs:
         - >-
           Obsidian AI Starter combines the Pi Agent, vault tools, and an Obsidian plugin into a repeatable installation. The script validates the target directory and dependencies, installs pinned versions, checks out a fixed commit, applies cross-platform patches, builds the plugin, and writes it into the local vault.
-        - >-
-          A failed native command stops the process. The installer does not continue and leave behind something that only looks complete.
-    - heading: Pending reliability update
+    - heading: Prepare the full candidate before publication
       paragraphs:
         - >-
-          PR #2 prepares the plugin and merged settings as a complete temporary candidate before publication. It preserves custom fields and existing defaults, checks the installed files again before replacement, and restores this run's changes after ordinary publication failure without overwriting later edits. Forced termination or power loss is outside that four-file transaction guarantee.
+          The installer prepares the plugin and merged settings as a complete temporary candidate before publication. It preserves custom fields and existing defaults, checks the installed files again before replacement, and restores this run's changes after ordinary publication failure without overwriting later edits. Forced termination or power loss is outside that four-file transaction guarantee.
         - >-
-          The optional backup update preserves existing branches and refs, previews through a disposable index, and requires confirmation before vault Git writes. Detached or parent repositories, staged input, origin conflicts, and non-empty remotes are refused before Git mutation. A failed push retains its local commit for retry.
-        - >-
-          The update is pending in PR #2, not main. Fixture checks use temporary settings, repositories, and local remotes; they do not establish installation in a real Obsidian vault or successful model login/chat. Platform validation is reported in the PR.
+          Optional backup preserves existing branches and refs, previews through a disposable index, and requires confirmation before vault Git writes. Detached or parent repositories, staged input, origin conflicts, and non-empty remotes are refused before Git mutation. A failed push retains its local commit for retry.
     - heading: Permission boundary
       paragraphs:
         - >-
@@ -66,46 +62,46 @@ en:
       paragraphs:
         - >-
           The project is MIT licensed, with pinned dependencies and support for Windows 10/11 and macOS. It is an installation and integration layer rather than a fork of Pi or the Obsidian plugin. Windows requires Git for Windows, and Node.js must be version 22.19 or newer.
+    - heading: Verification scope
+      paragraphs:
+        - >-
+          The source update is merged into main. Temporary-settings and real-Git fixtures pass on macOS and Windows PowerShell 5.1/7 in CI. This work has not upgraded a local Skill, installed into a real Obsidian vault, or verified model login/chat.
   readmeSteps:
-    - "Read the main installer and pending PR #2 separately, then choose a version and run the platform setup script for an existing vault."
+    - "Follow the main README and run the setup script for your platform with an existing vault path."
     - In Obsidian, enable the Pi plugin and register the command line interface on PATH.
     - Run pi to sign in, then open Pi chat from the Command Palette.
 readme:
   url: https://github.com/alexliu072903-bit/obsidian-ai-starter#install
   steps:
-    - "分开查看 main 安装器与待合并 PR #2，选择版本后按平台运行 setup，并传入已有 vault。"
+    - "按 main README 运行对应平台的 setup，并传入已有 vault 路径。"
     - 在 Obsidian 中启用 Pi plugin，并在 Command line interface 里选择 Register for PATH。
     - 运行 pi 完成登录，再从 Command Palette 打开 Pi chat。
 links:
   - label: 查看源码仓库
     labelEn: View source repository
     url: https://github.com/alexliu072903-bit/obsidian-ai-starter
-  - label: "查看更新 PR #2（待合并）"
-    labelEn: "Review update PR #2 (pending)"
+  - label: "本次更新 PR #2"
+    labelEn: "View update PR #2"
     url: https://github.com/alexliu072903-bit/obsidian-ai-starter/pull/2
 ---
 ## 问题
 
-把 AI 放进知识库听起来是个简单的集成，实际要跨过 Node、插件构建、模型登录、vault 权限、Windows 与 macOS 的差异，还有私密备份。对第一次配置本地 Agent 的人来说，任何一步失败，都会让“拥有自己的 AI 工作环境”停在概念阶段。
+把 AI 放进知识库听起来是个简单集成，实际要跨过 Node、插件构建、模型登录、vault 权限、平台差异和私人备份。项目来自我自己的需求：和 Agent 的对话应该回到 Markdown 里，而不只留在会话历史中。
 
-这个项目来自我自己的需求：和 Agent 的对话应该回到我的 Markdown 里，而不是留在某个订阅产品的会话历史中。
+## 准备完整候选，再发布
 
-## 做法
+Obsidian AI Starter 把 Pi Agent、vault tools 和 Obsidian 插件组合为可重复安装的环境。脚本验证目录与依赖，安装固定版本、获取固定 commit、应用补丁并构建；插件和合并设置全部准备好后才发布，保留自定义字段与已有默认值。
 
-Obsidian AI Starter 把 Pi Agent、vault tools 和 Obsidian 插件组合成一套可重复安装的环境。脚本先验证目标目录和依赖，再安装固定版本、获取固定 commit、应用跨平台 patch、构建插件，并写入本地路径。任何 native command 失败，脚本都会停止，不会留下看起来完成的半成品。
+替换前再次核对已安装文件。普通发布失败时恢复本次改动，并保留用户后续编辑；四个文件的发布不承诺断电或强制终止时仍是原子事务。
 
-## 权限边界
+## 可选备份与权限边界
 
-工作目录是 vault，但 Agent 没有被沙箱隔离，仍然拥有当前用户允许的文件、Shell 和网络权限。GitHub 备份默认关闭，只有你给出一个空的 Private repository 并再次确认后才会 push。
+备份默认关闭。启用时保留已有分支和 ref，通过临时 index 预览，并在 vault 的 Git 写入前要求确认。detached/父级仓库、已有 staging、origin 冲突和非空 remote 会在 Git 改动前被拒绝；push 失败保留本地 commit 供重试。
 
-## 现状
+vault 是工作目录，Pi 仍拥有当前用户允许的文件、Shell 和网络权限，并没有被限制在 vault 沙箱内。模型账号或 API key 由用户自行提供。
 
-MIT 开源，支持 Windows 10/11 和 macOS，依赖版本固定。它是一层安装与集成，没有 fork Pi 或 Obsidian 插件。Windows 上需要 Git for Windows，Node.js 需要 22.19 以上。
+## 当前状态与验证
 
-## 待合并的可靠性更新
+MIT 开源，支持 Windows 10/11 和 macOS，依赖固定版本；Windows 需要 Git for Windows，Node.js 需要 22.19 以上。它是安装与集成层，没有 fork Pi 或 Obsidian 插件。
 
-PR #2 在发布前准备完整的插件与合并设置候选，保留自定义字段和已有默认值，替换前再次检查已安装文件。普通发布失败时恢复本次改动，同时保留用户后续编辑；四个文件的发布不承诺断电或强制终止时仍是原子事务。
-
-可选备份更新保留现有分支与 ref，以临时 index 预览，并在 vault 的 Git 写入前要求确认。detached/父级仓库、已有 staging、origin 冲突和非空 remote 会在 Git 改动前被拒绝，push 失败保留本地 commit 供重试。
-
-这些改动尚未合并到 main。夹具检查使用临时设置、仓库和本地 remote，不代表真实 Obsidian vault 已安装，也不代表模型登录/聊天已经走通；各平台验证情况见 PR。
+源码更新已合并到 main，临时设置与真实 Git 夹具通过 macOS 和 Windows PowerShell 5.1/7 CI。本次工作没有升级本机 Skill、安装到真实 Obsidian vault 或验证模型登录/聊天。
