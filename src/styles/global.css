@@ -250,6 +250,12 @@ a:active { color: var(--accent); }
 .writing-mechanism img { width: 100%; }
 .writing-mechanism figcaption { max-width: 65ch; margin-top: .85rem; color: var(--muted); font-size: var(--text-note); line-height: 1.7; }
 .writing-mechanism--editorial { background: var(--bg); }
+.writing-original-page .writing-prose { max-width: 42rem; }
+.writing-original-page .writing-prose p { white-space: pre-line; }
+.writing-original-page .writing-mechanism { width: 100%; margin-block: 1.5rem 2rem; }
+.writing-original-page :lang(zh-CN):is(h1, .lede), .writing-prose:lang(zh-CN) :is(h2, h3) { letter-spacing: 0; }
+.writing-original-page h1:lang(zh-CN) { line-height: 1.45; }
+.writing-prose:lang(zh-CN) :is(h2, h3) { line-height: 1.45; }
 .flywheel-diagram { width: 100%; padding: 1.5rem; background: var(--soft); border: 1px solid var(--line); }
 .flywheel-diagram figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 .flywheel-diagram figcaption span { color: var(--muted); font-size: .8rem; }

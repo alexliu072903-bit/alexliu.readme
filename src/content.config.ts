@@ -16,6 +16,7 @@ const writing = defineCollection({
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
     readTime: z.number().int().positive().optional(),
+    bodyLanguage: z.enum(['zh-CN', 'en']).optional(),
     image: z.string(),
     imageAlt: z.string(),
     imageAltEn: z.string().optional(),
