@@ -19,6 +19,12 @@ const writing = defineCollection({
     image: z.string(),
     imageAlt: z.string(),
     imageAltEn: z.string().optional(),
+    imageFit: z.enum(['cover', 'contain']).default('cover'),
+    headerImage: z.object({
+      src: z.string(),
+      alt: z.string(),
+      altEn: z.string(),
+    }).optional(),
     source: z.object({
       label: z.string(),
       url: z.url(),
