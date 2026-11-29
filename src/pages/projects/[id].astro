@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectStatus from '../../components/ProjectStatus.astro';
 import ProjectMedia from '../../components/ProjectMedia.astro';
+import AirJellyCases from '../../components/AirJellyCases.astro';
 export async function getStaticPaths() {
   return (await getCollection('projects', ({ data }) => !data.draft)).map(project => ({ params: { id: project.id }, props: { project } }));
 }
@@ -26,15 +27,20 @@ const linkEn = (url: string) => new URL(url).hostname === 'github.com' ? 'View o
       <p class="lede" data-i18n-en={en?.description}>{d.description}</p>
       <div class="project-links">{d.links.map(link => <a class="text-link" href={link.url} target="_blank" rel="noreferrer"><span data-i18n-en={linkEn(link.url)}>{link.label}</span><span aria-hidden="true">↗</span></a>)}</div>
     </header>
-    <section class="project-brief" aria-label="项目概览" data-i18n-aria-en="Project overview">
+    {project.id !== 'airjelly' && <section class="project-brief" aria-label="项目概览" data-i18n-aria-en="Project overview">
       {brief.map((row, i) => <div class="project-brief__row"><h2 data-i18n-en={en?.brief[i]?.label}>{row.label}</h2><p data-i18n-en={en?.brief[i]?.text}>{row.text}</p></div>)}
-    </section>
+    </section>}
+    {project.id === 'airjelly' ? <>
+      <AirJellyCases />
+      <details class="full-note airjelly-archive"><summary data-i18n-en="Earlier website record">早期官网记录</summary><ProjectMedia project={project} /></details>
+    </> : <>
     {d.image ? <ProjectMedia project={project} eager /> : <aside class="source-evidence"><p data-i18n-en="Public source">公开源码</p>{d.links.map(link => <a class="text-link" href={link.url} target="_blank" rel="noreferrer"><span data-i18n-en="Inspect the repository, README, and source on GitHub">在 GitHub 查看仓库、README 与源码</span><span aria-hidden="true">↗</span></a>)}</aside>}
     {d.facts && <section class="project-facts" aria-label="数据与来源" data-i18n-aria-en="Figures and source"><dl>{d.facts.map((fact, i) => <div><dt data-i18n-en={en?.facts?.[i]?.label}>{fact.label}</dt><dd data-i18n-en={en?.facts?.[i]?.value}>{fact.value}</dd></div>)}</dl>{d.factsNote && <p data-i18n-en={en?.factsNote}>{d.factsNote}</p>}{project.id === 'resume-ai' && <p data-i18n-en="These figures describe the cold-start period, not long-term retention.">这些数据描述冷启动阶段，不代表长期留存。</p>}</section>}
     {d.reactions && <section class="project-reactions"><h2 data-i18n-en="Public reaction">公开反馈</h2><div>{d.reactions.map((reaction,i) => <figure><img src={`${base}${reaction.image}`} alt={reaction.alt} data-i18n-alt-en={en?.reactions?.[i]?.alt} loading="lazy" /><figcaption data-i18n-en={en?.reactions?.[i]?.caption}>{reaction.caption}</figcaption></figure>)}</div></section>}
     {d.illustration && <section class="mechanism-section"><h2 data-i18n-en="How it works">机制说明</h2><ProjectMedia project={project} diagram /></section>}
     {d.readme && <details class="full-note"><summary data-i18n-en="README: Getting started">README：如何开始</summary><div class="readme-excerpt"><ol>{d.readme.steps.map((step,i) => <li data-i18n-en={en?.readmeSteps?.[i]}>{step}</li>)}</ol><a class="text-link" href={d.readme.url} target="_blank" rel="noreferrer"><span data-i18n-en="Full README">完整 README</span><span aria-hidden="true">↗</span></a></div></details>}
     <details class="full-note"><summary data-i18n-en="Read the full project note">完整项目笔记</summary><div class="project-prose" data-language-hidden="en"><Content /></div><div class="project-prose" data-language-visible="en">{en?.sections?.map(section => <section><h2>{section.heading}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</section>)}</div></details>
+    </>}
     <nav class="detail-navigation" aria-label="项目导航" data-i18n-aria-en="Project navigation"><a class="back-link" href={`${base}projects/`} data-i18n-en="← All projects">← 全部项目</a><a class="next-entry" href={`${base}projects/${nextProject.id}/`}><span data-i18n-en="Next project">下一个项目</span><strong>{nextProject.data.title} →</strong></a></nav>
   </article>
 </BaseLayout>

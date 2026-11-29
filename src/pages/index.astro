@@ -14,7 +14,7 @@ const notes: Record<string, [string, string]> = {
   'cairn-context': ['开源协议 · Claude Code、Codex 与其他 Agent', 'Open-source protocol · Claude Code, Codex, and other Agents'],
 };
 const summaries: Record<string, [string, string]> = {
-  airjelly: ['把散落在应用和会话中的 Context 整合给外部 Agent。我负责 Agent Context 方向、2.0 产品体系与商业化方案，并推进方案评审和上线验收。', 'Bringing Context across apps and sessions to external Agents. I am responsible for Agent Context, the 2.0 product system, and monetization, carrying plans through review and release acceptance.'],
+  airjelly: ['把已有工作背景交给外部 Agent。我负责 Context Consumption（上下文消费）、2.0 产品体系与商业化，推进方案评审、跨团队实施和上线验收。', 'Bring existing work context to external Agents. I work on Context Consumption, the 2.0 product system, and monetization, carrying proposals through review, cross-team delivery, and release acceptance.'],
   'resume-ai': ['从已有经历出发，针对岗位改写简历。材料选择、对话改写、Diff 审阅与文档导出，放在同一个编辑器里。', 'Tailor a resume to a role using existing experience. Material selection, conversational rewriting, diff review, and document export share one editor.'],
   'cairn-context': ['新开的 Agent session，只找回与当前任务相关、已经确认的项目决定；变化与纠正留在修订历史里。', 'A new Agent session retrieves confirmed project decisions relevant to the task. Changes and corrections remain in the revision history.'],
 };
@@ -24,7 +24,7 @@ const summaries: Record<string, [string, string]> = {
     <div><h1>Alex Liu<span data-i18n-en="AI Product Manager">AI 产品经理</span></h1>
       <p class="home-intro__statement" data-i18n-en="Turn ambiguous AI capabilities into products people can understand, control, and actually use.">把模糊的 AI 能力，变成用户能理解、能控制、真正用得上的产品。</p>
     </div>
-    <div class="home-intro__aside"><p data-i18n-en="Currently at Low Entropy AI, working on AirJelly 2.0, Agent Context, and monetization.">目前在 Low Entropy AI，参与 AirJelly 2.0，负责 Agent Context 方向与商业化。</p><a class="text-link" href={`${base}about/`}><span data-i18n-en="About & CV">关于我与简历</span><span aria-hidden="true">↗</span></a></div>
+    <div class="home-intro__aside"><p data-i18n-en="Currently at Low Entropy AI, working on AirJelly 2.0, Context Consumption, and monetization.">目前在 Low Entropy AI，参与 AirJelly 2.0，负责 Context Consumption 与商业化。</p><a class="text-link" href={`${base}about/`}><span data-i18n-en="About & CV">关于我与简历</span><span aria-hidden="true">↗</span></a></div>
   </section>
   <section class="selected-work" aria-label="精选项目" data-i18n-aria-en="Selected projects">
     {selected.map((project, index) => <article class:list={['work-feature', `work-feature--${project.id}`]}>
@@ -36,7 +36,7 @@ const summaries: Record<string, [string, string]> = {
       <div class="work-feature__evidence"><a class="media-link" href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectMedia project={project} preview eager={index === 0} caption={false} /></a><p class="media-note"><span data-i18n-en={project.data.preview?.captionEn ?? project.data.en?.evidenceCaption}>{project.data.preview?.caption ?? project.data.evidenceCaption}</span>{project.data.preview && <> <a href={project.data.preview.source} data-i18n-href-en={project.data.preview.sourceEn} target="_blank" rel="noreferrer"><span data-i18n-en="Website source ↗">官网来源 ↗</span></a></>}</p></div>
       <div class="work-feature__summary">
         <p data-i18n-en={summaries[project.id][1]}>{summaries[project.id][0]}</p>
-        <a class="text-link" href={`${base}projects/${project.id}/`}><span data-i18n-en={index === 0 ? 'See my contribution' : 'Explore the project'}>{index === 0 ? '查看我负责的部分' : '查看项目'}</span><span aria-hidden="true">→</span></a>
+        {project.id === 'airjelly' ? <div class="project-links"><a class="text-link" href={`${base}projects/airjelly/#context-consumption`}><span>Context Consumption</span><span aria-hidden="true">→</span></a><a class="text-link" href={`${base}projects/airjelly/#monetization`}><span data-i18n-en="Monetization">商业化</span><span aria-hidden="true">→</span></a></div> : <a class="text-link" href={`${base}projects/${project.id}/`}><span data-i18n-en="Explore the project">查看项目</span><span aria-hidden="true">→</span></a>}
       </div>
     </article>)}
   </section>

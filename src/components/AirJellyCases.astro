@@ -1,0 +1,133 @@
+---
+import { airjellyCases } from '../data/airjelly-cases';
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="airjelly-cases">
+  <nav class="case-navigation" aria-label="AirJelly 产品案例" data-i18n-aria-en="AirJelly product cases">
+    <p data-i18n-en="Two product cases">两个产品案例</p>
+    {airjellyCases.map(item => (
+      <a href={`#${item.id}`}>
+        <span data-i18n-en={item.label.en}>{item.label.zh}</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    ))}
+  </nav>
+
+  {airjellyCases.map((item, index) => (
+    <section class="airjelly-case" id={item.id} aria-labelledby={`${item.id}-title`}>
+      <header class="case-heading">
+        <p class="case-label" data-i18n-en={item.label.en}>{item.label.zh}</p>
+        <h2 id={`${item.id}-title`} data-i18n-en={item.title.en}>{item.title.zh}</h2>
+        <p class="case-judgment" data-i18n-en={item.judgment.en}>{item.judgment.zh}</p>
+        <div class="case-role">
+          <h3 data-i18n-en="My role">我的角色</h3>
+          <p data-i18n-en={item.role.en}>{item.role.zh}</p>
+        </div>
+      </header>
+
+      <figure class="case-media">
+        <a href={`${base}${item.media.image.zh}`} data-i18n-href-en={`${base}${item.media.image.en}`} target="_blank" rel="noreferrer" aria-label="打开完整尺寸的界面图片" data-i18n-aria-en="Open the full-size interface image">
+          <img src={`${base}${item.media.image.zh}`} data-i18n-src-en={`${base}${item.media.image.en}`} alt={item.media.alt.zh} data-i18n-alt-en={item.media.alt.en} loading={index === 0 ? 'eager' : 'lazy'} />
+        </a>
+        <figcaption>
+          <span data-i18n-en={item.media.caption.en}>{item.media.caption.zh}</span>
+          <a href={item.media.source.zh} data-i18n-href-en={item.media.source.en} target="_blank" rel="noreferrer" data-i18n-en={item.media.sourceLabel.en}>{item.media.sourceLabel.zh}</a>
+        </figcaption>
+      </figure>
+
+      <div class="case-body">
+        <section>
+          <h3 data-i18n-en="The problem">问题从哪里来</h3>
+          {item.problem.map(paragraph => <p data-i18n-en={paragraph.en}>{paragraph.zh}</p>)}
+        </section>
+
+        <section>
+          <h3 data-i18n-en="Three product decisions">三个关键判断</h3>
+          <div class="case-decisions">
+            {item.decisions.map(decision => (
+              <div>
+                <h4 data-i18n-en={decision.title.en}>{decision.title.zh}</h4>
+                <p data-i18n-en={decision.text.en}>{decision.text.zh}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h3 data-i18n-en="From proposal to delivery">从方案到上线</h3>
+          <ol class="case-delivery">
+            {item.delivery.map(step => (
+              <li>
+                <h4 data-i18n-en={step.title.en}>{step.title.zh}</h4>
+                <p data-i18n-en={step.text.en}>{step.text.zh}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="case-public-state">
+          <h3 data-i18n-en="What is public today">当前公开呈现</h3>
+          {item.publicState.map(paragraph => <p data-i18n-en={paragraph.en}>{paragraph.zh}</p>)}
+          <a class="text-link" href={item.media.source.zh} data-i18n-href-en={item.media.source.en} target="_blank" rel="noreferrer">
+            <span data-i18n-en={item.media.sourceLabel.en}>{item.media.sourceLabel.zh}</span>
+          </a>
+        </section>
+      </div>
+      {index < airjellyCases.length - 1 && <a class="case-next text-link" href={`#${airjellyCases[index + 1].id}`}><span data-i18n-en="Continue to the monetization case">继续阅读商业化案例</span><span aria-hidden="true">↓</span></a>}
+    </section>
+  ))}
+</div>
+
+<style>
+  .case-navigation { display: flex; flex-wrap: wrap; align-items: baseline; gap: .7rem 2rem; margin-block: .25rem 3rem; padding-block: 1.1rem; border-block: 1px solid var(--line); }
+  .case-navigation p { margin: 0; color: var(--muted); font-size: .87rem; }
+  .case-navigation a { display: inline-flex; gap: .8rem; align-items: center; min-height: 2rem; font-size: .95rem; font-weight: 550; text-decoration: none; }
+  .case-navigation a:hover { color: var(--accent); }
+  .airjelly-case { scroll-margin-top: 2rem; }
+  .airjelly-case + .airjelly-case { margin-top: 5rem; padding-top: 4rem; border-top: 1px solid var(--line); }
+  .case-heading { max-width: 52rem; }
+  .case-label { margin-bottom: .9rem; color: var(--accent); font-size: .9rem; }
+  .case-heading h2 { margin-bottom: 1.25rem; font-size: clamp(1.8rem, 3vw, 2.65rem); line-height: 1.35; }
+  .case-judgment { max-width: 56ch; margin-bottom: 2rem; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.75; }
+  .case-role { max-width: 67ch; margin-bottom: 2.5rem; }
+  .case-role h3 { margin-bottom: .6rem; color: var(--muted); font-size: .9rem; font-weight: 450; letter-spacing: 0; }
+  .case-role p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.85; }
+  .case-media { max-width: 72rem; margin-bottom: 3rem; }
+  .case-media > a { display: block; }
+  .case-media img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .case-media figcaption { max-width: 82ch; margin-top: .85rem; color: var(--muted); font-size: .85rem; line-height: 1.8; }
+  .case-media figcaption a { display: inline-block; margin-left: .5rem; color: var(--ink); }
+  .case-body { max-width: 67ch; font-size: 1.03rem; line-height: 1.9; }
+  .case-body > section + section { margin-top: 3rem; }
+  .case-body h3 { margin-bottom: 1.25rem; font-size: 1.5rem; line-height: 1.4; }
+  .case-body p { margin-bottom: 1.2rem; }
+  .case-body h4 { margin: 0 0 .65rem; font-size: 1.1rem; font-weight: 550; line-height: 1.6; }
+  .case-decisions > div + div { margin-top: 2rem; }
+  .case-delivery { margin: 0; padding-left: 1.5rem; }
+  .case-delivery li { padding-left: .5rem; }
+  .case-delivery li + li { margin-top: 1.5rem; }
+  .case-delivery li::marker { color: var(--muted); font-size: .9rem; }
+  .case-public-state { padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .case-public-state p { color: var(--muted); }
+  .case-next { margin-top: 2rem; }
+  @media (max-width: 760px) {
+    .case-navigation { margin-bottom: 2.25rem; gap: .5rem 1.25rem; }
+    .case-navigation p { flex-basis: 100%; }
+    .case-heading h2 { font-size: 1.8rem; }
+    .case-role { margin-bottom: 2rem; }
+    .case-body { max-width: 100%; font-size: 1rem; }
+    .case-media { margin-bottom: 2.5rem; }
+    .airjelly-case + .airjelly-case { margin-top: 3.5rem; padding-top: 3rem; }
+  }
+  @media (max-width: 480px) {
+    .case-navigation a { font-size: .88rem; }
+    .case-heading h2 { font-size: 1.6rem; }
+    .case-judgment { font-size: 1.1rem; }
+    .case-role p { font-size: .95rem; }
+    .case-body h3 { font-size: 1.3rem; }
+    .case-body h4 { font-size: 1.05rem; }
+    .case-delivery { padding-left: 1.25rem; }
+    .case-delivery li { padding-left: .25rem; }
+  }
+</style>
