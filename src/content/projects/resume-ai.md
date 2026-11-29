@@ -9,6 +9,21 @@ source: Private source
 draft: false
 order: 1
 specimen: resume
+cover:
+  image: project-assets/about-resume-ai-editorial-woman.webp
+  width: 1672
+  height: 941
+  alt: 一位女性把经历册中选出的材料放进蓝框简历，并掀开对照纸检查修改，旁边有岗位说明
+  altEn: A woman selects material from an experience folio for a cyan-framed resume and lifts a comparison sheet to review changes beside a job brief
+productEntry:
+  definition: 依据真实经历，针对岗位改写简历
+  definitionEn: Tailor a resume to a role using actual experience
+  role: 独立设计与开发
+  roleEn: Independent design and development
+  ownership: 个人项目
+  ownershipEn: Personal project
+  state: 2026.04–2026.08 · 已停止公开运行
+  stateEn: Apr–Aug 2026 · No longer publicly running
 illustration: project-assets/resume-ai-mechanism.zh.svg
 illustrationEn: project-assets/resume-ai-mechanism.en.svg
 illustrationAlt: Resume.AI 机制说明图：简历、JD 和经历笔记先由用户选择进入 Context，再经过改写、Diff 审阅和文档导出

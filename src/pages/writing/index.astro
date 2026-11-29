@@ -23,7 +23,7 @@ const kindLabel = (kind: 'Essay' | 'Forecast') => kind === 'Forecast'
       </a>
       <div class="writing-feature__copy">
         <p class="writing-feature__meta" data-i18n-en={`${kindLabel(featured.data.kind).en} · ${featured.data.publishedAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} · ${featured.data.readTime ?? 5} min read`}>{kindLabel(featured.data.kind).zh} · {featured.data.publishedAt.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })} · {featured.data.readTime ?? 5} 分钟阅读</p>
-        <h2 id="featured-title" data-i18n-en={featured.data.titleEn}>{featured.data.title}</h2>
+        <h2 id="featured-title"><a href={`${import.meta.env.BASE_URL}writing/${featured.id}/`} data-i18n-en={featured.data.titleEn}>{featured.data.title}</a></h2>
         <p data-i18n-en={featured.data.descriptionEn}>{featured.data.description}</p>
         {featured.data.source && <p class="writing-feature__source"><span data-i18n-en={featured.data.source.noteEn ?? 'Originally published elsewhere.'}>{featured.data.source.note}</span> <a href={featured.data.source.url} target="_blank" rel="noreferrer"><span data-i18n-en={`${featured.data.source.label} original ↗`}>{featured.data.source.label} 原文 ↗</span></a></p>}
         <a class="primary-link" href={`${import.meta.env.BASE_URL}writing/${featured.id}/`}><span data-i18n-en="Read">阅读文章</span> <span aria-hidden="true">→</span></a>

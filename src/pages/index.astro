@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectStatus from '../components/ProjectStatus.astro';
-import ProjectMedia from '../components/ProjectMedia.astro';
+import ProductEntry from '../components/ProductEntry.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import OpenSourceCard from '../components/OpenSourceCard.astro';
 const base = import.meta.env.BASE_URL;
@@ -10,16 +10,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 const selected = ['airjelly', 'resume-ai', 'cairn-context'].map(id => projects.find(p => p.id === id)!);
 const tools = ['tg-miniapp-fastbuild', 'obsidian-ai-starter', 'obsidian-git-sync'].map(id => projects.find(project => project.id === id)!).filter(Boolean);
 const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort((a,b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()).slice(0,2);
-const notes: Record<string, [string, string]> = {
-  airjelly: ['AirJelly 2.0 核心产品经理之一 · Low Entropy AI', 'One of the core PMs of AirJelly 2.0 · Low Entropy AI'],
-  'resume-ai': ['独立设计与开发 · 已停止公开运行', 'Designed and built independently · No longer publicly running'],
-  'cairn-context': ['开源协议 · Claude Code、Codex 与其他 Agent', 'Open-source protocol · Claude Code, Codex, and other Agents'],
-};
-const summaries: Record<string, [string, string]> = {
-  airjelly: ['把已有工作背景交给外部 Agent。我负责 Context Consumption（上下文消费）、2.0 产品体系与商业化，推进方案评审、跨团队实施和上线验收。', 'Bring existing work context to external Agents. I work on Context Consumption, the 2.0 product system, and monetization, carrying proposals through review, cross-team delivery, and release acceptance.'],
-  'resume-ai': ['从已有经历出发，针对岗位改写简历。材料选择、对话改写、Diff 审阅与文档导出，放在同一个编辑器里。', 'Tailor a resume to a role using existing experience. Material selection, conversational rewriting, diff review, and document export share one editor.'],
-  'cairn-context': ['项目决定留在自己的仓库。先用已有 Context，不足时浏览索引，再打开相关原文；需要限定主题时才使用可校验的 brief。', 'Project decisions stay in your own repository. Use existing Context first; when it is insufficient, browse the index and open relevant originals. Verifiable briefs are available for focused topics.'],
-};
+const cairnSummary = { zh: '项目决定留在自己的仓库。先用已有 Context，不足时浏览索引，再打开相关原文；需要限定主题时才使用可校验的 brief。', en: 'Project decisions stay in your own repository. Use existing Context first; when it is insufficient, browse the index and open relevant originals. Verifiable briefs are available for focused topics.' };
 ---
 <BaseLayout title="Alex Liu — AI Product Manager" description="Alex Liu 做 AI 产品，关注 Agent Context、产品架构与 0→1 交付。" descriptionEn="AI product work by Alex Liu, focused on Agent Context, product architecture, and building from zero." pageClass="home-page">
   <section class="home-intro">
@@ -29,23 +20,13 @@ const summaries: Record<string, [string, string]> = {
     <div class="home-intro__aside"><p data-i18n-en="Currently at Low Entropy AI, working on AirJelly 2.0, Context Consumption, and monetization.">目前在 Low Entropy AI，参与 AirJelly 2.0，负责 Context Consumption 与商业化。</p><a class="text-link" href={`${base}about/`}><span data-i18n-en="About & CV">关于我与简历</span><span aria-hidden="true">↗</span></a></div>
   </section>
   <section class="selected-work" aria-label="精选项目" data-i18n-aria-en="Selected projects">
-    {selected.map((project, index) => <article class:list={['work-feature', `work-feature--${project.id}`]}>
-      <header class="work-feature__heading">
-        <ProjectStatus project={project} />
-        <h2><a href={`${base}projects/${project.id}/`}>{project.data.title}</a></h2>
-        <p class="work-feature__role" data-i18n-en={notes[project.id][1]}>{notes[project.id][0]}</p>
-      </header>
-      <div class="work-feature__evidence">
-        <a class="media-link" href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}>
-          {project.data.cover ? <ProjectCover project={project} /> : <ProjectMedia project={project} preview eager={index === 0} caption={false} />}
-        </a>
-        {!project.data.cover && <p class="media-note"><span data-i18n-en={project.data.preview?.captionEn ?? project.data.en?.evidenceCaption}>{project.data.preview?.caption ?? project.data.evidenceCaption}</span>{project.data.preview && <> <a href={project.data.preview.source} data-i18n-href-en={project.data.preview.sourceEn} target="_blank" rel="noreferrer"><span data-i18n-en="Website source ↗">官网来源 ↗</span></a></>}</p>}
-      </div>
-      <div class="work-feature__summary">
-        <p data-i18n-en={summaries[project.id][1]}>{summaries[project.id][0]}</p>
-        {project.id === 'airjelly' ? <div class="project-links"><a class="text-link" href={`${base}projects/airjelly/#context-consumption`}><span>Context Consumption</span><span aria-hidden="true">→</span></a><a class="text-link" href={`${base}projects/airjelly/#monetization`}><span data-i18n-en="Monetization">商业化</span><span aria-hidden="true">→</span></a></div> : <a class="text-link" href={`${base}projects/${project.id}/`}><span data-i18n-en="Explore the project">查看项目</span><span aria-hidden="true">→</span></a>}
-      </div>
-    </article>)}
+    {selected.map((project, index) => project.data.category === '产品'
+      ? <ProductEntry project={project} headingLevel={2} eager={index === 0} />
+      : <article class="work-feature work-feature--cairn-context">
+        <header class="work-feature__heading"><ProjectStatus project={project} /><h2><a href={`${base}projects/${project.id}/`}>{project.data.title}</a></h2><p class="work-feature__role" data-i18n-en="Open-source protocol · Claude Code, Codex, and other Agents">开源协议 · Claude Code、Codex 与其他 Agent</p></header>
+        <div class="work-feature__evidence"><a class="media-link" href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectCover project={project} /></a></div>
+        <div class="work-feature__summary"><p data-i18n-en={cairnSummary.en}>{cairnSummary.zh}</p><a class="text-link" href={`${base}projects/${project.id}/`}><span data-i18n-en="Explore the project">查看项目</span><span aria-hidden="true">→</span></a></div>
+      </article>)}
   </section>
   <section class="home-tools section-space">
     <header class="section-head"><h2 data-i18n-en="Tools & Skills">工具与 Skills</h2><a class="text-link" href={`${base}projects/`}><span data-i18n-en="All projects">全部项目</span><span aria-hidden="true">→</span></a></header>

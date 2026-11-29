@@ -1,5 +1,6 @@
 ---
 import { airjellyCases } from '../data/airjelly-cases';
+import { mediaDimensions } from '../data/media-dimensions';
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -28,7 +29,7 @@ const base = import.meta.env.BASE_URL;
 
       <figure class="case-media">
         <a href={`${base}${item.media.image.zh}`} data-i18n-href-en={`${base}${item.media.image.en}`} target="_blank" rel="noreferrer" aria-label="打开完整尺寸的界面图片" data-i18n-aria-en="Open the full-size interface image">
-          <img width={item.media.width} height={item.media.height} src={`${base}${item.media.image.zh}`} data-i18n-src-en={`${base}${item.media.image.en}`} alt={item.media.alt.zh} data-i18n-alt-en={item.media.alt.en} loading={index === 0 ? 'eager' : 'lazy'} />
+          <img width={item.media.width} height={item.media.height} data-i18n-width-en={mediaDimensions[item.media.image.en]?.width} data-i18n-height-en={mediaDimensions[item.media.image.en]?.height} src={`${base}${item.media.image.zh}`} data-i18n-src-en={`${base}${item.media.image.en}`} alt={item.media.alt.zh} data-i18n-alt-en={item.media.alt.en} loading={index === 0 ? 'eager' : 'lazy'} />
         </a>
         <figcaption>
           <span data-i18n-en={item.media.caption.en}>{item.media.caption.zh}</span>
@@ -82,8 +83,9 @@ const base = import.meta.env.BASE_URL;
 <style>
   .case-navigation { display: flex; flex-wrap: wrap; align-items: baseline; gap: .7rem 2rem; margin-block: .25rem 3rem; padding-block: 1.1rem; border-block: 1px solid var(--line); }
   .case-navigation p { margin: 0; color: var(--muted); font-size: .87rem; }
-  .case-navigation a { display: inline-flex; gap: .8rem; align-items: center; min-height: 2rem; font-size: .95rem; font-weight: 550; text-decoration: none; }
+  .case-navigation a { display: inline-flex; gap: .8rem; align-items: center; min-height: 2.75rem; font-size: .95rem; font-weight: 550; text-decoration: none; }
   .case-navigation a:hover { color: var(--accent); }
+  .case-navigation a:active { color: var(--ink); background: var(--accent-soft); }
   .airjelly-case { scroll-margin-top: 2rem; }
   .airjelly-case + .airjelly-case { margin-top: 5rem; padding-top: 4rem; border-top: 1px solid var(--line); }
   .case-heading { max-width: 52rem; }

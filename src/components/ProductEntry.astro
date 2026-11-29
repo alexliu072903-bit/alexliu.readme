@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCover from './ProjectCover.astro';
+interface Props { project: CollectionEntry<'projects'>; headingLevel?: 2 | 3; eager?: boolean; }
+const { project, headingLevel = 3, eager = false } = Astro.props;
+const entry = project.data.productEntry;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const base = import.meta.env.BASE_URL;
+const href = `${base}projects/${project.id}/`;
+const sourceZh = { 'Private source': '源码私有', 'Open source': '开源', 'Public repository': '公开仓库' };
+---
+{entry && <article class="product-entry" aria-labelledby={`product-${project.id}-title`}>
+  <header class="product-entry__heading">
+    <Heading id={`product-${project.id}-title`}><a href={href}>{project.data.title}</a></Heading>
+    <p class="product-entry__definition" data-i18n-en={entry.definitionEn}>{entry.definition}</p>
+    <p class="product-entry__role" data-i18n-en={entry.roleEn}>{entry.role}</p>
+  </header>
+  <div class="product-entry__media">
+    <a class="media-link" href={href} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectCover project={project} eager={eager} /></a>
+    <p class="product-entry__status"><span data-i18n-en={entry.ownershipEn}>{entry.ownership}</span><span aria-hidden="true"> · </span><span data-i18n-en={project.data.source}>{sourceZh[project.data.source]}</span><span aria-hidden="true"> · </span><span data-i18n-en={entry.stateEn}>{entry.state}</span></p>
+  </div>
+  <div class="product-entry__work">
+    {project.id === 'airjelly' ? <div class="product-scope">
+      <p data-i18n-en="Core work">核心工作</p>
+      <span class="product-scope__brace" aria-hidden="true"></span>
+      <ul aria-label="核心工作" data-i18n-aria-en="Core work">
+        <li><a href={`${href}#context-consumption`} data-i18n-en="Context Consumption">上下文消费</a></li>
+        <li><a href={`${href}#monetization`} data-i18n-en="Monetization">商业化</a></li>
+      </ul>
+    </div> : <a class="text-link" href={href}><span data-i18n-en="View project">查看项目</span><span aria-hidden="true">→</span></a>}
+  </div>
+</article>}

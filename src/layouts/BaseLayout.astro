@@ -49,7 +49,7 @@ const navigation = [['Projects', 'projects/'], ['Writing', 'writing/'], ['About'
     <div class="top-rule" aria-hidden="true"><span></span></div>
     <header class="site-header">
       <a class="site-name" href={base}>Alex Liu</a>
-      <nav aria-label="Primary navigation">
+      <nav aria-label="主导航" data-i18n-aria-en="Primary navigation">
         {navigation.map(([label, path]) => <a aria-current={relativePath.startsWith(`/${path}`) ? 'page' : undefined} href={`${base}${path}`}>{label}</a>)}
         <a href={`${base}resume/alex-liu-chinese-resume.pdf`} download data-i18n-en="CV ↗" data-i18n-href-en={`${base}resume/alex-liu-english-cv.pdf`}>简历 ↗</a>
         <button class="language-switch" type="button" data-language-toggle aria-label="Switch to English" aria-pressed="false">
@@ -82,9 +82,10 @@ const navigation = [['Projects', 'projects/'], ['Writing', 'writing/'], ['About'
       const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
       const twitterTitleMeta = document.querySelector('meta[name="twitter:title"]');
       const twitterDescriptionMeta = document.querySelector('meta[name="twitter:description"]');
+      const normalizeLanguage = (value) => value === 'en' ? 'en' : value === 'zh' || value === 'zh-CN' ? 'zh' : null;
       const siteBase = document.querySelector('link[rel="manifest"]')?.getAttribute('href')?.replace(/site\.webmanifest$/, '') || '/';
       const setLanguage = (language, updateUrl = true) => {
-        const lang = language === 'en' ? 'en' : 'zh';
+        const lang = normalizeLanguage(language) || 'zh';
         document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
         document.documentElement.dataset.language = lang;
         languageNodes.forEach((node) => {
@@ -107,14 +108,23 @@ const navigation = [['Projects', 'projects/'], ['Writing', 'writing/'], ['About'
           if (!node.dataset.i18nSrcZh) node.dataset.i18nSrcZh = node.getAttribute('src') || '';
           node.setAttribute('src', lang === 'en' ? node.dataset.i18nSrcEn : node.dataset.i18nSrcZh);
         });
+        ['width', 'height'].forEach((attribute) => {
+          const key = attribute === 'width' ? 'Width' : 'Height';
+          document.querySelectorAll(`[data-i18n-${attribute}-en]`).forEach((node) => {
+            if (!node.dataset[`i18n${key}Zh`]) node.dataset[`i18n${key}Zh`] = node.getAttribute(attribute) || '';
+            node.setAttribute(attribute, lang === 'en' ? node.dataset[`i18n${key}En`] : node.dataset[`i18n${key}Zh`]);
+          });
+        });
         document.querySelectorAll('a[href]').forEach((node) => {
           const rawHref = node.getAttribute('href') || '';
-          if (!rawHref || rawHref.startsWith('#') || node.dataset.i18nHrefEn) return;
+          if (!rawHref || rawHref.startsWith('#') || node.hasAttribute('download')) return;
           if (!node.dataset.languageBaseHref) node.dataset.languageBaseHref = rawHref;
-          const url = new URL(node.dataset.languageBaseHref, location.origin);
-          if (url.origin !== location.origin || !url.pathname.startsWith(siteBase)) return;
-          if (lang === 'en') url.searchParams.set('lang', 'en');
-          else url.searchParams.delete('lang');
+          let url;
+          try { url = new URL(node.dataset.i18nHrefEn ? rawHref : node.dataset.languageBaseHref, location.href); }
+          catch { return; }
+          const htmlPage = url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+          if (url.origin !== location.origin || !url.pathname.startsWith(siteBase) || !htmlPage) return;
+          url.searchParams.set('lang', lang);
           node.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
         });
         const pageTitle = lang === 'en' ? document.documentElement.dataset.titleEn : document.documentElement.dataset.titleZh;
@@ -131,17 +141,16 @@ const navigation = [['Projects', 'projects/'], ['Writing', 'writing/'], ['About'
         try { localStorage.setItem('alex-site-language', lang); } catch {}
         if (updateUrl) {
           const url = new URL(location.href);
-          if (lang === 'en') url.searchParams.set('lang', 'en');
-          else url.searchParams.delete('lang');
+          url.searchParams.set('lang', lang);
           history.replaceState({}, '', url);
         }
       };
-      const requestedLanguage = new URL(location.href).searchParams.get('lang');
-      const browserLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || 'zh';
-      const detectedLanguage = browserLanguage.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      const requestedLanguage = normalizeLanguage(new URL(location.href).searchParams.get('lang'));
       let savedLanguage;
-      try { savedLanguage = localStorage.getItem('alex-site-language'); } catch {}
-      setLanguage(requestedLanguage || savedLanguage || detectedLanguage, false);
+      try { savedLanguage = normalizeLanguage(localStorage.getItem('alex-site-language')); } catch {}
+      const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+      const detectedLanguage = browserLanguages.map((value) => value.toLowerCase().startsWith('zh') ? 'zh' : value.toLowerCase().startsWith('en') ? 'en' : null).find(Boolean);
+      setLanguage(requestedLanguage || savedLanguage || detectedLanguage || 'zh', false);
       languageToggle?.addEventListener('click', () => setLanguage(document.documentElement.lang === 'en' ? 'zh' : 'en'));
       const marker = document.querySelector('.top-rule span');
       const update = () => { const max = document.documentElement.scrollHeight - innerHeight; const progress = max > 0 ? scrollY / max : 0; if (marker) marker.style.transform = `scaleX(${progress})`; };

@@ -9,6 +9,21 @@ source: Private source
 draft: false
 order: 0
 specimen: cairn
+cover:
+  image: project-assets/about-airjelly-editorial-jellyfish.webp
+  width: 1670
+  height: 941
+  alt: 蓝色水母用触须选择中间的套餐并拿起支付卡，左侧工作材料进入 Agent 终端，底部是一体的蓝色纸面结构
+  altEn: A cyan paper jellyfish selects the middle plan and holds a payment card with its tentacles, beside work materials entering an Agent terminal on one shared cyan surface
+productEntry:
+  definition: 感知上下文的主动式桌面 Agent
+  definitionEn: A context-aware proactive desktop Agent
+  role: 核心产品经理之一
+  roleEn: One of the core product managers
+  ownership: 公司产品
+  ownershipEn: Company product
+  state: 2.0 已发布
+  stateEn: 2.0 released
 preview:
   width: 1512
   height: 947

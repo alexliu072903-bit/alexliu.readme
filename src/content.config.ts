@@ -53,8 +53,16 @@ const projects = defineCollection({
     illustrationEn: z.string().optional(),
     illustrationAlt: z.string().optional(),
     illustrationCaption: z.string().optional(),
+    productEntry: z.object({
+      definition: z.string(), definitionEn: z.string(),
+      role: z.string(), roleEn: z.string(),
+      ownership: z.string(), ownershipEn: z.string(),
+      state: z.string(), stateEn: z.string(),
+    }).optional(),
     cover: z.object({
       image: z.string(),
+      width: z.number().int().positive().optional(),
+      height: z.number().int().positive().optional(),
       alt: z.string(),
       altEn: z.string(),
     }).optional(),
