@@ -42,7 +42,6 @@ const statusOf = (id: string): [string, string] => {
 const capabilities = [
   {
     key: 'define',
-    haze: 'haze-cyan',
     titleZh: '产品定义',
     titleEn: 'Product definition',
     descZh: '先找到用户卡住的那一步，只让他做一个动作，其余交给系统；该他拿主意的地方，留给他。',
@@ -56,7 +55,6 @@ const capabilities = [
   },
   {
     key: 'context',
-    haze: 'haze-violet',
     titleZh: 'Agent Context 与 Memory',
     titleEn: 'Agent Context & Memory',
     descZh: 'Agent 开工时，带着和这件事相关的背景；用户随时能看到它记了什么，也能修改。',
@@ -70,7 +68,6 @@ const capabilities = [
   },
   {
     key: 'delivery',
-    haze: 'haze-warm',
     titleZh: '从 0 到上线',
     titleEn: 'From zero to running',
     descZh: '写完 PRD 之后继续做：接入数据、设计交互、部署上线，再处理上线后出现的问题。',
@@ -129,7 +126,7 @@ const proofFacts = proofIndexes.map((i) => ({ zh: proof?.data.facts?.[i], en: pr
   description="Alex Liu 做 AI 产品，关注 Agent Context、产品架构与 0→1 交付。"
   pageClass="home-page home-page--field"
 >
-  <div class="field-page" style={`--field-visual: url("${base}style-kit/personal-light.svg")`}>
+  <div class="field-page">
 
     <section class="v2-hero" aria-labelledby="field-title">
       <div class="v2-hero__copy">
@@ -176,7 +173,9 @@ const proofFacts = proofIndexes.map((i) => ({ zh: proof?.data.facts?.[i], en: pr
       <div class="v2-cap-grid">
         {capabilities.map((cap) => (
           <article class="v2-cap" id={`cap-${cap.key}`}>
-            <div class="v2-cap__visual" style={`--haze: url("${base}style-kit/${cap.haze}.svg")`}>
+            <div class="v2-cap__body">
+              <h3 data-i18n-en={cap.titleEn}>{cap.titleZh}</h3>
+              <p data-i18n-en={cap.descEn}>{cap.descZh}</p>
               <ol class="v2-steps">
                 {cap.steps.map((step) => {
                   const Icon = step.icon;
@@ -188,10 +187,6 @@ const proofFacts = proofIndexes.map((i) => ({ zh: proof?.data.facts?.[i], en: pr
                   );
                 })}
               </ol>
-            </div>
-            <div class="v2-cap__body">
-              <h3 data-i18n-en={cap.titleEn}>{cap.titleZh}</h3>
-              <p data-i18n-en={cap.descEn}>{cap.descZh}</p>
               <div class="v2-evidence">
                 <p class="v2-evidence__label" data-i18n-en="Work">作品</p>
                 <ul>
@@ -215,7 +210,7 @@ const proofFacts = proofIndexes.map((i) => ({ zh: proof?.data.facts?.[i], en: pr
     </section>
 
     {airjelly && (
-      <section class="v2-proof v2-proof--visual" aria-labelledby="airjelly-title" style={`--haze: url("${base}style-kit/haze-violet.svg")`}>
+      <section class="v2-proof v2-proof--visual" aria-labelledby="airjelly-title">
         <div class="v2-proof__copy">
           <p class="v2-proof__kicker" data-i18n-en="Working on now">正在做</p>
           <h2 id="airjelly-title">AirJelly 2.0</h2>
@@ -233,7 +228,7 @@ const proofFacts = proofIndexes.map((i) => ({ zh: proof?.data.facts?.[i], en: pr
     )}
 
     {proof && proofFacts.length > 0 && (
-      <section class="v2-proof" aria-labelledby="proof-title" style={`--haze: url("${base}style-kit/haze-cyan.svg")`}>
+      <section class="v2-proof" aria-labelledby="proof-title">
         <div class="v2-proof__copy">
           <p class="v2-proof__kicker" data-i18n-en="After launch">上线之后</p>
           <h2 id="proof-title">Resume.AI</h2>
