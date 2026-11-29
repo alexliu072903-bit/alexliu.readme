@@ -97,20 +97,19 @@ The palette is neutral and literal, interrupted by two infrequent signals.
 
 ## Typography
 
-**Display Font:** Bricolage Grotesque Variable with PingFang SC fallback
-**Body Font:** Bricolage Grotesque Variable with PingFang SC fallback
-
-**Character:** One variable family creates continuity while controlled width, size, and weight changes separate observation from conclusion. Chinese text remains native and highly readable rather than being forced into an imported editorial voice.
+**Latin Font:** Times New Roman for headings, body, navigation, controls, and numbers.
+**Chinese Font:** PingFang SC, then Hiragino Sans GB, Microsoft YaHei, and Noto Sans CJK SC, with a sans-serif fallback. Use installed fonts; do not redistribute system font files.
 
 ### Hierarchy
 
-- **Display** (550, `clamp(2.15rem, 4vw, 3.4rem)`, `1.2`): project and route titles. The homepage name is a compact `2.2rem`, followed immediately by the work.
-- **Headline** (550, `clamp(1.55rem, 2.5vw, 2rem)`, `1.2`): section titles and major transitions.
-- **Title** (520, `1.25rem`, `1.25`): specimen and journal headings.
-- **Body** (400, `1rem`, `1.75`): prose capped at `68ch`.
-- **Label** (520, `0.8125rem`, normal case): status, date, source visibility, and short controls.
+- **Headings:** 600 weight; existing responsive display sizes. Chinese headings use normal character spacing and 1.45 leading; Latin display headings retain their existing tracking.
+- **Body:** 400 weight, 17px equivalent (`1.0625rem`) and 1.75 leading. Long articles use 18px on desktop and 17px on mobile.
+- **Summary:** 19px equivalent (`1.1875rem`), comfortable 1.75 leading.
+- **Note:** 15px equivalent (`.9375rem`) for explanatory captions and source notes.
+- **Metadata:** 14px equivalent (`.875rem`) for dates and status.
+- **Home statement:** Chinese uses Regular (400), normal spacing, 20–24px responsive size and 1.75 leading, rather than enlarged body text with negative tracking.
 
-**The Native-Language Rule.** Do not use uppercase, tracking, or monospace as a costume for technical credibility. Labels should read like language, not interface chrome.
+Chinese typography uses a small set of explicit weights (400 body and statement, 500 short role labels, 600 headings), with no synthetic bold or italic. Font sizes remain in rem so browser text scaling is respected. Existing approved paper imagery and page composition remain intact.
 
 ## Elevation
 
