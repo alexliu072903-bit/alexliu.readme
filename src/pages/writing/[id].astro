@@ -16,7 +16,7 @@ const kind = entry.data.kind === 'Forecast'
   : { zh: '文章', en: 'Essay' };
 ---
 
-<BaseLayout title={`${entry.data.title} — Alex Liu`} titleEn={`${entry.data.titleEn ?? entry.data.title} — Alex Liu`} description={entry.data.description} descriptionEn={entry.data.descriptionEn ?? entry.data.description} pageClass={entry.data.bodyLanguage ? 'writing-original-page' : undefined}>
+<BaseLayout title={`${entry.data.title} — Alex Liu`} titleEn={`${entry.data.titleEn ?? entry.data.title} — Alex Liu`} description={entry.data.description} descriptionEn={entry.data.descriptionEn ?? entry.data.description} pageClass={entry.data.bodyLanguage || entry.data.preserveLineBreaks ? 'writing-original-page' : undefined}>
   <article class="writing-article">
     <a class="back-link" href={`${import.meta.env.BASE_URL}writing/`} data-i18n-en="← All writing">← 全部文章</a>
     <header class:list={['writing-article__header', { 'writing-article__header--visual': entry.data.headerImage }]}>

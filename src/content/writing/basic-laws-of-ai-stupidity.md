@@ -1,16 +1,21 @@
 ---
 title: "AI行业的愚蠢基本定律"
+titleEn: "The Basic Laws of Stupidity in the AI Industry"
+descriptionEn: "Why does an AI city-state that brings together humanity’s brightest minds still produce unwanted products, research that benefits nobody, and decisions that leave everyone worse off?"
 description: "为什么一座聚集了全人类最聪明大脑的 AI 城邦，仍然不断制造没人需要的产品、无人受益的研究，以及让所有人一起亏损的决定。"
 publishedAt: 2026-11-30
 kind: Essay
 featured: true
-bodyLanguage: zh-CN
+preserveLineBreaks: true
 tags: [AI, 产品判断, 行业观察]
 readTime: 12
 image: writing-assets/ai-stupidity-cover.webp
 imageAlt: "文艺复兴领主与现代使用者共同转动蓝色齿轮，锯片正在切开承载城市和两人的账本地基"
+imageAltEn: "A Renaissance lord and modern user turn blue gears whose saw cuts the ledger supporting both them and their city"
 imageFit: contain
 ---
+
+<div data-language-hidden="en" lang="zh-CN">
 
 <figure class="writing-mechanism writing-mechanism--editorial" data-essay-figure="cover">
   <a href="/alexliu.readme/writing-assets/ai-stupidity-cover.webp" target="_blank" rel="noreferrer" aria-label="查看完整尺寸图片"><img src="/alexliu.readme/writing-assets/ai-stupidity-cover.webp" width="1672" height="941" alt="文艺复兴领主与现代使用者共同转动蓝色齿轮，锯片正在切开承载城市和两人的账本地基" loading="eager" /></a>
@@ -48,6 +53,11 @@ AI 可能是唯一一个每天谈论“智能”，却很少判断自身行为�
 有定义何为真理与进步的教士——研究者、论文评审者、技术专家和 著名KOL；
 有用时间与金钱检验产品价值的市民——直接用户和付费客户；
 还有生活在城墙之外、未必使用产品却承担外部影响的农民——更广泛的公众（想想电费单）。
+
+<figure class="writing-mechanism writing-mechanism--editorial" data-essay-figure="five-roles">
+  <a href="/alexliu.readme/writing-assets/ai-stupidity-five-roles.webp" target="_blank" rel="noreferrer" aria-label="查看五个身份的人物图"><img src="/alexliu.readme/writing-assets/ai-stupidity-five-roles.webp" width="1672" height="941" alt="从左到右是手持蓝图的领主、拿着钱币的贵族、研读书本的教士、检验工具的市民和城墙外持篮子的农民" loading="lazy" /></a>
+  <figcaption><dl class="essay-role-map"><div><dt>领主</dt><dd>Founder 和公司管理者</dd></div><div><dt>贵族</dt><dd>投资人</dd></div><div><dt>教士</dt><dd>研究者、论文评审者、技术专家和著名 KOL</dd></div><div><dt>市民</dt><dd>直接用户和付费客户</dd></div><div><dt>农民</dt><dd>更广泛的公众</dd></div></dl></figcaption>
+</figure>
 
 有一个前提，没有哪个阶层天然聪明，也没有哪个阶层天然愚蠢。
 因为愚蠢的人是一个比例常数X；横跨所有阶层。
@@ -106,11 +116,6 @@ Cipolla 的第二定律说：一个人是愚蠢者的概率，与他的其他任
 
 ## 3. 第三定律：沿着收益和损失判断
 
-<figure class="writing-mechanism writing-mechanism--editorial" data-essay-figure="quadrants">
-  <a href="/alexliu.readme/writing-assets/ai-stupidity-quadrants.webp" target="_blank" rel="noreferrer" aria-label="查看完整尺寸图片"><img src="/alexliu.readme/writing-assets/ai-stupidity-quadrants.webp" width="1672" height="941" alt="同一位公司经营者和用户出现在四个场景中：左上公司得利而用户受损，右上双方获益，左下双方损失，右下用户获益而公司亏损" loading="lazy" /></a>
-  <figcaption>用户得到了什么？公司又得到了什么？</figcaption>
-</figure>
-
 Cipolla 把第三定律称为黄金定律：愚蠢者会使他人遭受损失，自己却没有获得任何收益，甚至也可能遭受损失。
 
 为了把这个坐标系用于 AI 产品，我们可以把它简化为两个角色：用户和公司。
@@ -123,6 +128,11 @@ Cipolla 把第三定律称为黄金定律：愚蠢者会使他人遭受损失，
 模型是否更大、回答是否更流畅、Demo 是否令人惊叹，都不足以说明一个产品属于哪个象限。真正的问题只有两个：
 
 **用户得到了什么？公司又得到了什么？**
+
+<figure class="writing-mechanism writing-mechanism--editorial" data-essay-figure="coordinate-map">
+  <a href="/alexliu.readme/writing-assets/ai-stupidity-coordinate-map.zh.svg" target="_blank" rel="noreferrer" aria-label="查看完整四象限图"><img src="/alexliu.readme/writing-assets/ai-stupidity-coordinate-map.zh.svg" width="1448" height="1086" alt="男子代表公司，女子代表用户；x轴是用户收益，y轴是公司收益。左上强盗、右上聪明者、左下愚蠢者、右下无助者。人物的钱币、工作成果、表情和动作表现各自的收益或损失。" loading="lazy" /></a>
+  <figcaption>男子代表公司，女子代表用户。x 轴：用户收益，向右获益、向左受损；y 轴：公司收益，向上获益、向下受损。身份不能与四个象限一一对应。</figcaption>
+</figure>
 
 ### 聪明者：用户获益，公司也获益
 
@@ -275,6 +285,282 @@ Cipolla 的第五定律很短：愚蠢者是最危险的一类人。
 > 更聪明的智能，救不了一个无法识别愚蠢，忽略愚蠢的行业。
 
 ---
+
+
+</div>
+
+<div data-language-visible="en" lang="en">
+
+<figure class="writing-mechanism writing-mechanism--editorial" data-essay-figure="cover">
+  <a href="/alexliu.readme/writing-assets/ai-stupidity-cover.webp" target="_blank" rel="noreferrer" aria-label="View the full-size image"><img src="/alexliu.readme/writing-assets/ai-stupidity-cover.webp" width="1672" height="941" alt="A Renaissance lord and a modern user turn blue gears whose saw cuts the shared ledger supporting them and their city" loading="eager" /></a>
+</figure>
+
+AI may be the only industry that talks about “intelligence” every day while rarely judging whether its own behavior is intelligent.
+
+It brings together leading mathematicians, physicists, computer scientists, founders, and celebrated investors.
+They are using the most expensive machines humanity has ever built (think about the price of a computing center, my friends)
+to train models that can solve humanity’s most challenging mathematical conjectures (such as the Riemann hypothesis),
+write code that would otherwise require a senior engineer,
+and discover drugs that have never existed before.
+Capital is entering the field at an unprecedented pace: in 2025, global private investment in generative AI reached $170.9 billion, approaching half of all private AI investment.[^1]
+
+Yet this industry also keeps producing some “strange” things:
+1. AI features nobody really needs
+2. Products that reappear under a different name
+3. Research that rearranges the same set of benchmarks
+4. Continued post-training to prove the value of applications already replaced by models
+5. Unsustainable subsidies
+6. Organizational metrics that reward the wrong behavior
+7. And competition in which every participant pays a price, yet nobody truly benefits.
+
+The question, then, is not why machines are still not smart enough.
+
+The real question is: **Why does an industry that may bring together humanity’s smartest people, the most capital, and the strongest computing power still keep producing stupid things?**
+
+I recently read a book by the Italian economic historian Carlo M. Cipolla, who discussed human stupidity through five “basic laws.” His judgment was that stupidity does not depend on someone’s education, status, or motives.
+The only test of stupidity is what this person has gained for themselves, and what they have gained for others.
+
+If we view today’s AI industry as Renaissance Europe, Cipolla’s five laws still apply.
+
+There are lords who decide what gets built—founders and company managers;
+nobles who provide capital and alliances—investors;
+clerics who define truth and progress—researchers, paper reviewers, technical experts, and famous KOLs;
+townspeople who test product value with their time and money—direct users and paying customers;
+and peasants beyond the city walls, who may never use a product yet bear its external effects—the wider public (think about the electricity bill).
+
+<figure class="writing-mechanism writing-mechanism--editorial" data-essay-figure="five-roles">
+  <a href="/alexliu.readme/writing-assets/ai-stupidity-five-roles.webp" target="_blank" rel="noreferrer" aria-label="View the five social roles"><img src="/alexliu.readme/writing-assets/ai-stupidity-five-roles.webp" width="1672" height="941" alt="Left to right: a lord holding plans, a noble holding coins, a cleric reading, a townsperson testing a tool, and a peasant with a basket outside the city wall" loading="lazy" /></a>
+  <figcaption><dl class="essay-role-map"><div><dt>Lords</dt><dd>Founders and company managers</dd></div><div><dt>Nobles</dt><dd>Investors</dd></div><div><dt>Clerics</dt><dd>Researchers, paper reviewers, technical experts, and KOLs</dd></div><div><dt>Townspeople</dt><dd>Direct users and paying customers</dd></div><div><dt>Peasants</dt><dd>The wider public</dd></div></dl></figcaption>
+</figure>
+
+One premise: no class is naturally intelligent, and no class is naturally stupid.
+Stupid people are a constant proportion, X, across every class.
+
+## 1. The First Law: There Are Always More Stupid People Than You Think
+
+Cipolla’s first law says that people always and inevitably underestimate the number of stupid individuals in society.
+
+The AI industry is especially prone to this mistake, because everything here looks intelligent.
+
+Lords explain decisions through visions; nobles vote for decisions with capital; clerics legitimize decisions with papers and jargon. Seeing famous companies, top teams, and rising valuations, townspeople naturally assume that these people must know what they are doing.
+
+In other industries, a stupid decision may simply be a stupid decision: unprofitable means unprofitable, and customers refusing to pay means customers refusing to pay.
+
+Unfortunately, in AI it usually arrives with a polished deck, a rising set of benchmarks, a fluent demo, and a funding round led by a famous fund.
+
+So when a direction or product appears to hurt the company, users, and industry, people rarely begin by admitting that it might make no sense. They prefer to believe:
+
+“They must be positioning themselves for the next stage.”
+
+“This may be a necessary price for capturing the market.”
+
+“With so many smart people and so much capital entering, there must be an investment logic we have not yet understood.”
+
+Black boxes and complexity become stupidity’s best cover. The more expensive and specialized a decision is, and the more distinguished its participants, the less willing observers are to accept the simplest explanation.
+
+> A black box does not reduce stupidity. It only makes stupidity harder to acknowledge.
+
+## 2. The Second Law: No Class Is Immune to Stupidity—It Is a Proportion
+
+<figure class="writing-mechanism writing-mechanism--editorial" data-essay-figure="convergence">
+  <a href="/alexliu.readme/writing-assets/ai-stupidity-convergence.webp" target="_blank" rel="noreferrer" aria-label="View the full-size image"><img src="/alexliu.readme/writing-assets/ai-stupidity-convergence.webp" width="1672" height="941" alt="An architect, founder, and scholar feed different plans into one blue printing press, which outputs identical chat-window cards" loading="lazy" /></a>
+  <figcaption>Everyone may be manufacturing novelty and still converge; everyone may be chasing non-consensus and still produce the greatest consensus.</figcaption>
+</figure>
+
+Cipolla’s second law says that the probability of a person being stupid is independent of any other characteristic of that person.
+
+In the AI city-state, this means that a doctorate, technical ability, capital, company standing, and model performance provide no immunity.
+
+Lords all want to build differentiated products. But when every founder reads the same growth stories, attends the same demo days, and hears similar fundraising advice, they may all end up making similar chats, copilots, and agents. Every company works hard to seem different, yet the market fills with products that are increasingly difficult to distinguish. Think about how many impatient personal agents now repeat the same Gmail message information to you.
+
+Nobles all claim to seek non-consensus opportunities. But when every investor chases the same “non-consensus,” non-consensus itself becomes the industry’s most crowded consensus. When every fund believes it has glimpsed the future early, companies’ resources end up pushed in the same direction.
+
+Clerics all hope to produce new knowledge and gain recognition. But when publication, peer review, leaderboards, and research funding reward similar results, researchers pursue the same benchmarks, technical routes, and expressions of “novelty.” Each paper claims a step into the unknown, while the research system as a whole may keep moving around the same narrow target.
+
+Townspeople only want to save a little time. If everyone accepts unverified instant answers and generated content, the 30 seconds you save by not opening Gmail to send an email become 120 seconds you have to spend waiting for AI to finish.
+
+Peasants may never have chosen to use a model or application, yet they still inhabit an environment changed by AI content, hiring filters, recommendation systems, and policy disputes—for example, AI avatar interviews.
+
+The problem is not that these people lack intelligence. Quite the opposite: they can usually provide very intelligent explanations for their local choices.
+
+The problem is: **Smart people’s local rationality does not automatically produce collective intelligence across an industry.**
+
+> Everyone may be manufacturing novelty and still converge; everyone may be chasing non-consensus and still produce the greatest consensus.
+
+## 3. The Third Law: Judge by Gains and Losses
+
+Cipolla calls the third law the golden law: a stupid person causes losses to others while gaining nothing themselves, or even suffering losses too.
+
+To apply these coordinates to AI products, we can simplify them to two actors: users and companies.
+
+- **The x-axis represents users’ gains**: right means users benefit; left means users lose.
+- **The y-axis represents companies’ gains**: up means the company benefits; down means the company loses.
+
+Here, gains and losses include not only money, but also time, workload, product outcomes, retention, costs, trust, and long-term sustainability. Every AI product and feature can therefore be placed in four quadrants: intelligent, bandit, helpless, and stupid.
+
+A larger model, a more fluent answer, or an astonishing demo is not enough to tell us which quadrant a product belongs to. There are only two real questions:
+
+**What did the user gain? And what did the company gain?**
+
+<figure class="writing-mechanism writing-mechanism--editorial" data-essay-figure="coordinate-map">
+  <a href="/alexliu.readme/writing-assets/ai-stupidity-coordinate-map.en.svg" target="_blank" rel="noreferrer" aria-label="View the full quadrant diagram"><img src="/alexliu.readme/writing-assets/ai-stupidity-coordinate-map.en.svg" width="1448" height="1086" alt="The man represents the company and the woman the user. The x-axis is user payoff and the y-axis company payoff. Upper left: bandit; upper right: intelligent; lower left: stupid; lower right: helpless. Coins, work outputs, expressions, and actions show gains and losses." loading="lazy" /></a>
+  <figcaption>The man represents the company and the woman the user. The x-axis is user payoff: right is gain, left is loss. The y-axis is company payoff: up is gain, down is loss. Identities cannot be mapped one-to-one onto the four quadrants.</figcaption>
+</figure>
+
+### Intelligent: Users Benefit, and the Company Benefits Too
+
+Intelligent behavior creates more than a beautiful demonstration. It creates an exchange that can continue.
+
+Users do less real work and obtain better results; the company receives revenue, retention, word of mouth, or healthier product feedback in return. Users want to keep using it, and the company can keep providing it.
+
+Companies and products that truly achieve this are very rare. I cast my own vote for Typeless: if my roommate were not already asleep, I would be using Typeless to produce this rather than typing it by hand.
+
+The real intelligence of an AI product is not how many actions it can perform. It is whether, after execution ends, both the user and the company are left with positive value.
+
+> An intelligent AI product gives users results and allows the company to keep creating those results.
+
+### Bandits: The Company Benefits, and Users Lose
+
+The bandit quadrant is in the upper left: the company’s gain is positive and the user’s gain is negative.
+
+In AI products, this may take the form of companies using their technical advantage to induce subscriptions, then forcing identity verification in the name of “safety” after subscription, without offering refunds. They may even deliberately obstruct or poison attempts to improve model intelligence while users use their services—like the sophons in The Three-Body Problem, blocking humanity’s progress.
+Users lose money, privacy, time, or choice, while the company gains excess revenue, data, and a stock-market listing.
+
+These products deserve vigilance, but they are not mysterious. We know what the company needs, and the company knows what it needs. Its behavior can therefore be predicted: when user churn, regulatory penalties, a share price below its listing price, or reputational damage outweigh the gains, it has a reason to change.
+
+Bandit products harm users, yet still follow a logic of interests.
+
+> Bandit products are dangerous because the company knows what it wants to gain; for the same reason, that danger has boundaries. More and more users will see the nature of bandit products and bandit companies.
+
+### Helpless: Users Benefit, and the Company Loses
+
+The helpless quadrant is in the lower right: users receive value, but the company cannot preserve the conditions needed to sustain it.
+
+Such AI products are full of seemingly generous arrangements: expensive capabilities sold far below cost; long-term subsidies standing in for a business model; more and more human service hidden behind so-called automation; a team continuously customizing for a handful of customers (really, the board) without ever forming a convincing product.
+
+Users receive real value (behind those cold credits are warm dollars), while the company keeps consuming funds, computing power, and its team. As long as subsidies continue, everything looks like growth. When the subsidies stop, past usage finally reveals that it was not the same as value people were willing to pay for.
+
+This does not mean every free trial or deliberate concession belongs in the helpless quadrant. If the company knows why it is bearing the cost, for how long, and how that can turn into payment, retention, or groundwork for long-term product value, it may still be in the intelligent quadrant.
+
+True helplessness occurs when a company mistakes its own losses for success, without establishing anything that creates user value.
+
+> A product being loved by users is not enough; we still need to judge whether the product itself is Sisyphus’s stone.
+
+### Stupid: Users Lose, and the Company Loses Too
+
+The stupid quadrant is in the lower left: both user gains and company gains are negative.
+
+This is not simply product failure. Failure can be a valuable experiment that at least gives the company knowledge.
+
+Stupid behavior is marked by users bearing new losses without the company receiving corresponding gains—and the company may lose money, time, trust, and direction as well.
+
+Or a company, to prove that its product has embraced AI and kept up with the times, adds an entry point nobody needs to a previously clear workflow. Users face another step, while the company acquires another layer of model costs, error handling, and support burden.
+
+Or a company, to keep its funding and vision going, has to invest in model post-training for a product that is not good enough.
+Post-training itself is, of course, not stupid. But when marginal user value can no longer be explained and a team keeps training because of benchmarks or release schedules, the model may progress on paper while users see no perceptible product improvement. The company bears higher training costs, more maintenance, and lower-quality, more homogeneous output.
+A study published in Nature found that recursively training models on generated data can cause later models to forget the original data distribution, producing so-called “model collapse.”[^3]
+
+In these cases there are no real winners. Users get no better results, and the company builds no better product.
+
+> The defining feature of a stupid AI product is not that it makes mistakes, but that users and the company keep paying for those mistakes.
+
+## 4. The Fourth Law: Intelligent People Underestimate Stupid People’s Destructive Power
+
+<figure class="writing-mechanism writing-mechanism--editorial" data-essay-figure="amplifier">
+  <a href="/alexliu.readme/writing-assets/ai-stupidity-amplifier.webp" target="_blank" rel="noreferrer" aria-label="View the full-size image"><img src="/alexliu.readme/writing-assets/ai-stupidity-amplifier.webp" width="1672" height="941" alt="A lord tips a small blue domino; progressively larger dominoes cross the gate, overturn worktables, and reach a worker outside the walls" loading="lazy" /></a>
+  <figcaption>Stupidity does not need to control the whole city. It only needs to occupy a position that can amplify a decision.</figcaption>
+</figure>
+
+Cipolla’s fourth law says that non-stupid people always underestimate the destructive power of stupid people.
+They especially tend to forget that working with stupid people usually comes at a high cost in the end.
+
+Intelligent people habitually explain others’ behavior in terms of interests and strategy.
+
+Lords believe competitors must possess information they do not have.
+Nobles assume that when so much capital enters at once, the direction cannot be completely wrong.
+Clerics believe that a heavily cited study must answer an important question.
+Townspeople trust that a company with a top team and a huge user base would not release a system it cannot control itself.
+
+This charitable rationalization buys stupidity more time.
+
+More troublingly, losses in the AI city-state flow across classes.
+Nobles’ capital consensus changes lords’ product choices;
+clerics’ benchmarks change research and training directions;
+lords’ release decisions change townspeople’s work;
+and townspeople’s usage changes the environment in which peasants live.
+
+AI did not invent stupid people. It simply allows their judgments to affect more stupid people through products, models, and workflows.
+
+> Stupidity does not need to control the whole city. It only needs to occupy a position that can amplify a decision.
+
+## 5. The Fifth Law: Stupid People Are More Dangerous Than Bandits
+
+Cipolla’s fifth law is short: stupid people are the most dangerous kind of people.
+
+There is also a corollary: stupid people are more dangerous than bandits.
+
+Bandits want to benefit themselves. When destruction is no longer profitable, they at least have a reason to stop.
+User churn, rising costs, regulatory penalties, a new low in the share price, and competitive pressure can all change their calculations.
+People may dislike bandits, but can predict and negotiate with them.
+If you feel you cannot negotiate, that may be because you are not at the table but on the menu—to borrow former Secretary of State Mr. Blinken’s “table or menu” theory.
+
+Unfortunately, stupid people have no equivalent boundary.
+
+When users clearly receive no value, they may keep explaining low retention as insufficient market education;
+when the product cannot sustain itself, they explain losses as insufficient scale;
+when marginal returns from post-training keep shrinking, they treat continued spending itself as progress;
+when every company enters the same direction, they take the crowd as validation of the trend.
+
+Larger models, more funding, more papers, and faster content production can all make losses look like momentum.
+As long as metrics keep moving, the industry finds it hard to admit that it may not have moved forward.
+
+Bandits at least know where value is; they simply choose to keep it for themselves.
+What makes stupid people most dangerous is that they can no longer judge whether value exists at all.
+
+> Bandits stop when destruction is no longer profitable. Stupid people may keep advancing even after everyone—including themselves—has lost, demand that everyone advance, and advance by any means necessary.
+
+## 6. One City, One Shared Profit-and-Loss Statement
+
+The modern AI industry is harder to isolate than a medieval city-state.
+
+Lords are reading clerics’ papers.
+Nobles decide which lords to back on the basis of those papers.
+Townspeople use the products lords build.
+Peasants’ words, images, and behavior become material for the next generation of models.
+Every class changes the gains and losses of the others.
+
+Yet identities cannot be mapped one-to-one onto the four quadrants.
+
+Nobles are not naturally bandits.
+Clerics are not naturally intelligent.
+Townspeople are not naturally helpless.
+The same person may be intelligent in one action and stupid in another.
+The five laws are not meant to attach permanent labels to people. They tell us to examine the consequences of actions.
+
+Whenever an AI product is released, a best paper appears, a famous institution invests, a subsidy policy is formulated, or we are about to hand a piece of work to an agent, first ask four questions:
+
+1. What did the actor gain?
+2. What did other people gain?
+3. Who bears losses that do not appear in the accounting?
+4. If this action is repeated a million or a hundred million times, how will gains and losses change?
+
+A truly intelligent industry is not the one with the most intelligent people, nor the one that creates the most intelligent intelligence.
+
+It only needs to do the following four things (even accomplishing one would count):
+it should give townspeople (paying users, paying users, and still paying users!!!) real improvements;
+let lords prove that their talent deserves investment;
+give nobles returns worthy of their courage and patience;
+allow clerics to freely expand the boundaries of knowledge;
+while not quietly leaving long-term losses to peasants outside the walls (users who have not paid are potential users, not enemies).
+
+An industry that brings together so many intelligent people is still manufacturing stupidity on an astonishing scale.
+
+> More intelligent intelligence cannot save an industry that cannot recognize stupidity and ignores it.
+
+---
+
+
+</div>
 
 [^1]: Stanford Institute for Human-Centered AI, [*AI Index Report 2026 — Economy*](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf).
 [^2]: Dillon, Jaffe, Immorlica & Stanton, [*Shifting Work Patterns with Generative AI*](https://www.nber.org/papers/w33795), NBER Working Paper 33795, revised November 2025.

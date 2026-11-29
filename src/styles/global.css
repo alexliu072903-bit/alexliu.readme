@@ -255,6 +255,16 @@ a:active { color: var(--accent); }
 .writing-original-page .writing-mechanism { width: 100%; margin-block: 1.5rem 2rem; }
 .writing-original-page :lang(zh-CN):is(h1, .lede), .writing-prose:lang(zh-CN) :is(h2, h3) { letter-spacing: 0; }
 .writing-original-page h1:lang(zh-CN) { line-height: 1.45; }
+.writing-mechanism[data-essay-figure="five-roles"] figcaption { max-width: none; }
+.essay-role-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin: 0; text-align: center; }
+.essay-role-map dt { margin-bottom: .4rem; color: var(--ink); font-size: 1.15rem; font-weight: 600; }
+.essay-role-map dd { margin: 0; font-size: var(--text-note); }
+@media (max-width: 600px) {
+  .essay-role-map { grid-template-columns: 1fr; gap: .7rem; text-align: left; }
+  .essay-role-map > div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; }
+  .essay-role-map:lang(en) > div { grid-template-columns: 6rem minmax(0, 1fr); }
+  .essay-role-map dt { margin: 0; font-size: 1rem; }
+}
 .writing-prose:lang(zh-CN) :is(h2, h3) { line-height: 1.45; }
 .flywheel-diagram { width: 100%; padding: 1.5rem; background: var(--soft); border: 1px solid var(--line); }
 .flywheel-diagram figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
