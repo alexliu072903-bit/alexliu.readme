@@ -84,16 +84,18 @@ html[data-language="en"] [data-language-hidden="en"] { display: none; }
 .home-intro__statement { max-width: 29rem; margin-bottom: 0; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.65; letter-spacing: -.015em; }
 .home-intro__aside { max-width: 23rem; justify-self: end; }
 .home-intro__aside p { margin-bottom: .5rem; color: var(--muted); font-size: .92rem; }
-.work-feature { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.45fr); gap: clamp(2rem,5vw,4rem); align-items: center; padding-block: 2.25rem; border-top: 1px solid var(--line); }
+.work-feature { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.45fr); grid-template-areas: "heading evidence" "summary evidence"; column-gap: clamp(2rem,5vw,4rem); align-items: center; padding-block: 2.25rem; border-top: 1px solid var(--line); }
 .work-feature + .work-feature { padding-block: 4.5rem; }
-.work-feature__copy h2 { margin: .85rem 0 .6rem; font-size: clamp(2rem, 3.2vw, 2.65rem); }
-.work-feature__copy h2 a { text-decoration: none; }
-.work-feature__copy h2 a:hover { color: var(--accent); }
+.work-feature__heading { grid-area: heading; align-self: end; }
+.work-feature__evidence { grid-area: evidence; }
+.work-feature__summary { grid-area: summary; align-self: start; }
+.work-feature__heading h2 { margin: .85rem 0 .6rem; font-size: clamp(2rem, 3.2vw, 2.65rem); }
+.work-feature__heading h2 a { text-decoration: none; }
+.work-feature__heading h2 a:hover { color: var(--accent); }
 .work-feature__role { color: var(--muted); font-size: .83rem; }
-.work-feature__copy > p:not(.work-feature__role) { max-width: 35ch; margin-bottom: 1rem; font-size: .98rem; }
+.work-feature__summary > p { max-width: 35ch; margin-bottom: 1rem; font-size: .98rem; }
 .work-feature--resume-ai { grid-template-columns: minmax(0,1.45fr) minmax(0,.8fr); }
-.work-feature--resume-ai .work-feature__copy { grid-column: 2; grid-row: 1; }
-.work-feature--resume-ai .work-feature__evidence { grid-column: 1; grid-row: 1; }
+.work-feature--resume-ai { grid-template-areas: "evidence heading" "evidence summary"; }
 .work-feature--cairn-context { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); }
 .work-feature + .work-feature--cairn-context { padding-bottom: 0; }
 .tool-list { border-top: 1px solid var(--line); }
@@ -259,8 +261,9 @@ html[data-language="en"] [data-language-hidden="en"] { display: none; }
 
 @media (max-width: 1000px) {
   .home-intro { gap: 2rem; }
-  .work-feature, .catalogue-product { gap: 2rem; }
-  .work-feature__copy > p:not(.work-feature__role) { font-size: .93rem; }
+  .work-feature { column-gap: 2rem; }
+  .catalogue-product { gap: 2rem; }
+  .work-feature__summary > p { font-size: .93rem; }
   .writing-feature { gap: 2rem; }
   .writing-list { gap: 1.5rem; }
   .writing-article__header--visual { gap: 2rem; }
@@ -273,16 +276,17 @@ html[data-language="en"] [data-language-hidden="en"] { display: none; }
   .site-header nav { width: 100%; gap: clamp(.75rem,4vw,1.5rem); }
   .site-header nav a { font-size: .88rem; }
   .language-switch { width: 2.25rem; height: 2.25rem; margin-left: auto; }
-  .home-intro { grid-template-columns: 1fr; gap: 1.25rem; padding-block: 2rem 2.25rem; }
-  .home-intro__statement { max-width: 36rem; }
+  .home-intro { grid-template-columns: 1fr; gap: .75rem; padding-block: 1.5rem; }
+  .home-intro h1 { margin-bottom: .75rem; }
+  .home-intro__statement { max-width: 36rem; font-size: 1.2rem; line-height: 1.6; }
   .home-intro__aside { max-width: 36rem; justify-self: start; }
-  .home-intro__aside p { margin-bottom: .1rem; }
-  .work-feature, .work-feature--resume-ai, .work-feature--cairn-context { grid-template-columns: 1fr; gap: 1.5rem; }
+  .home-intro__aside p { margin-bottom: .1rem; font-size: .85rem; line-height: 1.65; }
+  .home-intro__aside .text-link { min-height: 2.25rem; }
+  .work-feature, .work-feature--resume-ai, .work-feature--cairn-context { grid-template-columns: 1fr; grid-template-areas: "heading" "evidence" "summary"; gap: 1.25rem; padding-block: 1.5rem; }
   .work-feature + .work-feature { padding-block: 2.75rem; }
-  .work-feature--resume-ai .work-feature__copy, .work-feature--resume-ai .work-feature__evidence { grid-column: auto; grid-row: auto; }
-  .work-feature__copy > p:not(.work-feature__role) { max-width: 54ch; font-size: 1rem; }
-  .work-feature__role { margin-bottom: .75rem; }
-  .work-feature__copy h2 { font-size: 2rem; }
+  .work-feature__summary > p { max-width: 54ch; font-size: 1rem; }
+  .work-feature__role { margin-bottom: 0; }
+  .work-feature__heading h2 { font-size: 2rem; }
   .tool-row { grid-template-columns: minmax(0,1fr) auto; gap: .9rem 1rem; }
   .tool-row > p { grid-row: 2; grid-column: 1; }
   .tool-row > span { grid-row: 1; grid-column: 2; }

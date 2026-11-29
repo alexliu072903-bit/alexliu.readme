@@ -28,14 +28,16 @@ const summaries: Record<string, [string, string]> = {
   </section>
   <section class="selected-work" aria-label="精选项目" data-i18n-aria-en="Selected projects">
     {selected.map((project, index) => <article class:list={['work-feature', `work-feature--${project.id}`]}>
-      <div class="work-feature__copy">
+      <header class="work-feature__heading">
         <ProjectStatus project={project} />
         <h2><a href={`${base}projects/${project.id}/`}>{project.data.title}</a></h2>
         <p class="work-feature__role" data-i18n-en={notes[project.id][1]}>{notes[project.id][0]}</p>
+      </header>
+      <div class="work-feature__evidence"><a class="media-link" href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectMedia project={project} preview eager={index === 0} caption={false} /></a><p class="media-note"><span data-i18n-en={project.data.preview?.captionEn ?? project.data.en?.evidenceCaption}>{project.data.preview?.caption ?? project.data.evidenceCaption}</span>{project.data.preview && <> <a href={project.data.preview.source} data-i18n-href-en={project.data.preview.sourceEn} target="_blank" rel="noreferrer"><span data-i18n-en="Website source ↗">官网来源 ↗</span></a></>}</p></div>
+      <div class="work-feature__summary">
         <p data-i18n-en={summaries[project.id][1]}>{summaries[project.id][0]}</p>
         <a class="text-link" href={`${base}projects/${project.id}/`}><span data-i18n-en={index === 0 ? 'See my contribution' : 'Explore the project'}>{index === 0 ? '查看我负责的部分' : '查看项目'}</span><span aria-hidden="true">→</span></a>
       </div>
-      <div class="work-feature__evidence"><a class="media-link" href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectMedia project={project} preview eager={index === 0} caption={false} /></a><p class="media-note"><span data-i18n-en={project.data.preview?.captionEn ?? project.data.en?.evidenceCaption}>{project.data.preview?.caption ?? project.data.evidenceCaption}</span>{project.data.preview && <> <a href={project.data.preview.source} data-i18n-href-en={project.data.preview.sourceEn} target="_blank" rel="noreferrer"><span data-i18n-en="Website source ↗">官网来源 ↗</span></a></>}</p></div>
     </article>)}
   </section>
   <section class="home-tools section-space">
