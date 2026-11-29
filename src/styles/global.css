@@ -124,7 +124,6 @@ html[data-language="en"] [data-language-hidden="en"] { display: none; }
 .open-source-feature__copy h3 a { text-decoration: none; }
 .open-source-feature__copy h3 a:hover { color: var(--accent); }
 .open-source-feature__copy > p { max-width: 48ch; margin-bottom: 1rem; }
-.open-source-feature__note { color: var(--muted); font-size: .9rem; line-height: 1.8; }
 .open-source-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; }
 .open-source-card { min-width: 0; }
 .open-source-card > a { display: block; text-decoration: none; }
