@@ -24,6 +24,7 @@ const writing = defineCollection({
       src: z.string(),
       alt: z.string(),
       altEn: z.string(),
+      position: z.string().optional(),
     }).optional(),
     source: z.object({
       label: z.string(),

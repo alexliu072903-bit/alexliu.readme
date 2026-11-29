@@ -25,7 +25,7 @@ const kind = entry.data.kind === 'Forecast'
       </div>
       {entry.data.headerImage && (
         <figure class="writing-article__visual">
-          <img src={`${import.meta.env.BASE_URL}${entry.data.headerImage.src}`} alt={entry.data.headerImage.alt} data-i18n-alt-en={entry.data.headerImage.altEn} width="1200" height="1600" />
+          <img src={`${import.meta.env.BASE_URL}${entry.data.headerImage.src}`} alt={entry.data.headerImage.alt} data-i18n-alt-en={entry.data.headerImage.altEn} style={{ objectPosition: entry.data.headerImage.position }} />
         </figure>
       )}
     </header>
