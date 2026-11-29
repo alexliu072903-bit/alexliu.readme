@@ -60,6 +60,8 @@ const projects = defineCollection({
     }).optional(),
     preview: z.object({
       image: z.string(),
+      width: z.number().int().positive().optional(),
+      height: z.number().int().positive().optional(),
       imageEn: z.string().optional(),
       alt: z.string(),
       altEn: z.string(),
@@ -69,6 +71,8 @@ const projects = defineCollection({
       sourceEn: z.url().optional(),
     }).optional(),
     image: z.string().optional(),
+    imageWidth: z.number().int().positive().optional(),
+    imageHeight: z.number().int().positive().optional(),
     imageEn: z.string().optional(),
     imageAlt: z.string().optional(),
     evidenceCaption: z.string().optional(),

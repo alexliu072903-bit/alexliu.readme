@@ -14,6 +14,8 @@ illustrationEn: project-assets/resume-ai-mechanism.en.svg
 illustrationAlt: Resume.AI 机制说明图：简历、JD 和经历笔记先由用户选择进入 Context，再经过改写、Diff 审阅和文档导出
 illustrationCaption: 机制说明图：用户先决定哪些材料作为证据，AI 才开始改写；最终修改仍由用户审阅。
 image: project-assets/resume-ai.png
+imageWidth: 1440
+imageHeight: 900
 imageAlt: Resume.AI 在线编辑器，左侧导入简历、JD 和知识库，中间编辑简历，右侧与 AI 对话
 evidenceCaption: 最后一个版本的编辑器：左侧导入简历、JD 和知识库，中间编辑，右侧与 AI 对话改写。
 problem: 每个岗位的 JD 都不同，需要重新判断哪些经历值得写进简历。

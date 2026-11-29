@@ -10,6 +10,8 @@ draft: false
 order: 0
 specimen: cairn
 preview:
+  width: 1512
+  height: 947
   image: project-assets/airjelly-recall-demo.zh.webp
   imageEn: project-assets/airjelly-recall-demo.en.webp
   alt: AirJelly 官网的 Recall 界面演示，展示活动热力图、已连接的 Agent 和召回历史，使用示例数据
