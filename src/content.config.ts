@@ -105,6 +105,7 @@ const projects = defineCollection({
     }).optional(),
     links: z.array(z.object({
       label: z.string(),
+      labelEn: z.string().optional(),
       url: z.url(),
     })).default([]),
   }),

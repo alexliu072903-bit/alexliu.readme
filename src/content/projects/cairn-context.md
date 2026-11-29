@@ -1,6 +1,6 @@
 ---
 title: Cairn Context
-description: 把已确认的项目决定留在自己的仓库；新 Agent 会话按需读取，并先校验短期 Context 是否过期。
+description: 把已确认的项目决定留在自己的仓库；先用已有 Context，否则从索引读相关原文的召回更新已提交 PR，待合并。
 year: 2026
 category: 开源工具
 type: Protocol
@@ -17,104 +17,96 @@ cover:
 illustration: project-assets/cairn-context-mechanism.zh.svg
 illustrationEn: project-assets/cairn-context-mechanism.en.svg
 illustrationAlt: Cairn Context 高层机制说明图：项目决定保存在 Repository，相关 Context 进入新 session，用户纠正保留修订记录
-illustrationCaption: 高层机制说明图：决定保存在用户自己的仓库，任务按需读取，变化与纠正保留历史。具体读取与校验规则见当前 README。
+illustrationCaption: 高层关系说明：决定与修订保存在用户自己的仓库，任务读取相关原文。待合并更新以索引到原文为默认路径，L2 brief 仅按需使用；图不表示每次都经过三层。
 image: project-assets/cairn-context.png
 imageAlt: Cairn Context 的公开 GitHub 仓库截图，展示 Skill、安装器、模板与中英文说明
-evidenceCaption: 公开 GitHub 仓库截图。当前路由、三层 Context 与校验合同以链接中的 README 和源码为准；用户的身份、项目状态和决定保存在自己的 Repository 中。
+evidenceCaption: 公开 GitHub 仓库截图。索引优先召回更新见 PR #6，尚未合并；截图不代表本机安装已升级。用户身份、项目状态与决定保存在自己的 Repository 中。
 problem: 新的 Agent session 不知道项目已经决定过什么，容易重复解释，或沿用已经变化的判断。
 contribution: 设计决定记忆与按需读取的合同、修订和纠错路径，以及公开 Skill 与私人决定仓库的边界。
-current: 公开仓库现提供按需 Skill 路由、三层 Context 和 brief 新鲜度校验；焦点筛选采用确定性词面匹配，没有语义检索、自动学习或常驻 Hot Context 服务。
+current: 开源项目可查看；索引优先召回与 host 接入文档更新已提交 PR #6，待合并。Writer、revision、恢复合同和可选 brief 的新鲜度校验保留，本机安装未在本次更新中升级。
 brief:
   - label: 场景
-    text: 切换 Agent 或开新 session 后，要找回当前任务需要的已确认决定，也要知道手头的短期 Context 是否仍然有效。
-  - label: 做法
-    text: 先用当前 Context（L1）；不足时检查 host 持有的任务 brief（L2），需要完整证据时读取仓库原记录（L3）。短期 brief 复用前先校验项目快照。
-  - label: 边界
-    text: 候选按决定 ID、标题、结论和范围做词面匹配，由 Agent 判断相关性；空结果不代表没有相关决定。不提供语义检索、自动学习或常驻 Hot Context 服务。
+    text: 切换 Agent 或开新 session 后，要找回当前任务需要的已确认决定，并核对原文的适用范围与历史。
+  - label: 更新方案
+    text: 已有 Context 足够就直接使用；否则检查索引状态，浏览当前索引或 list，再 get 相关原文。L2 主题 brief 只在有用或明确要求时使用，复用前仍需校验新鲜度。
+  - label: 现状与边界
+    text: 更新在 PR #6，待合并。索引缺失或过期时只读回退，不自动重建、恢复或升级；空索引或空 brief 不代表没有相关决定。不提供语义检索或自动学习。
 en:
-  description: Keep confirmed project decisions in your own repository. A new Agent session reads them as needed and checks whether its temporary Context is still current.
+  description: Keep confirmed project decisions in your own repository. An index-first recall update—reuse sufficient Context, otherwise read relevant originals—is in a pending PR.
   imageAlt: A screenshot of the public Cairn Context GitHub repository, showing the Skill, installer, template, and bilingual README
-  evidenceCaption: Public repository screenshot. The linked README and source define the current routing, three Context layers, and validation contracts; identity, project state, and decisions remain in the user's own repository.
-  illustrationAlt: High-level Cairn Context mechanism diagram showing project decisions in a repository, relevant Context entering a new session, and user corrections retained in revision history
-  illustrationCaption: High-level mechanism illustration. Decisions stay in the user's repository, tasks read them as needed, and changes and corrections preserve history. The current README defines the detailed read and validation rules.
+  evidenceCaption: Public repository screenshot. The index-first recall update is in PR #6 and is not merged; this image does not establish an upgraded local installation. Identity, project state, and decisions stay in the user's own repository.
+  illustrationAlt: High-level Cairn Context diagram showing project decisions in a repository, relevant Context entering a session, and corrections retained in revision history
+  illustrationCaption: High-level relationships. Decisions and revisions stay in the user's repository, and tasks read relevant originals. The pending update makes index-to-original recall the default, with optional L2 briefs; the image does not mean every task traverses three layers.
   brief:
     - label: Situation
-      text: After switching Agents or opening a session, recover the confirmed decisions needed for the task and check whether the temporary Context you already have is still valid.
-    - label: Approach
-      text: Use current Context (L1) first; when needed, check a host-held task brief (L2), then open the original repository record (L3) for full evidence. Check the project snapshot before reusing a temporary brief.
-    - label: Boundaries
-      text: Candidates use literal matches on decision IDs, titles, conclusions, and scopes; the Agent judges relevance. An empty result does not mean no relevant decision exists. There is no semantic retrieval, automatic learning, or background Hot Context service.
+      text: After switching Agents or opening a session, recover the confirmed decisions needed for the task and check their original scope and history.
+    - label: Proposed update
+      text: Reuse sufficient current Context; otherwise check index status, browse the current index or list, then get relevant originals. A focused L2 brief is used only when useful or requested, and still needs a freshness check before reuse.
+    - label: Status and limits
+      text: The update is pending in PR #6. Missing or stale indexes use read-only fallback, without automatic reindexing, recovery, or upgrades. An empty index or brief does not prove that no relevant decision exists. There is no semantic retrieval or automatic learning.
   sections:
     - heading: Why keep decision memory
       paragraphs:
         - >-
-          A fresh Agent session does not know why a project has its current shape. Loading the whole history adds noise, while relying on the conversation alone lets confirmed decisions disappear. A short summary can also fall out of date when the underlying decision changes.
-    - heading: Separate the task, the temporary brief, and the original record
+          A fresh Agent session does not know why a project has its current shape. Loading the whole history adds noise, while relying on conversation alone lets confirmed decisions disappear. The original decision, its scope, and its revision history need to remain available.
+    - heading: The proposed default is index to original
       paragraphs:
         - >-
-          The public Skill is a compact router. It loads focused recall, record, operations, or access contracts when the task needs them, keeping the entry small while preserving the detailed rules.
+          PR #6 changes the recall route rather than the writer or durable decision model. The Agent first reuses sufficient evidence already in the current Context. If evidence is missing, it checks index status, browses the current summaries, judges relevance, and opens the related originals with get.
         - >-
-          L1 is the host Agent's current task, input, and evidence already loaded. If that is sufficient, the Agent continues. L2 is a short-lived, task-scoped candidate brief held by the host. L3 is the user's repository and the sole durable source of truth for original decisions, revisions, and corrections.
-        - >-
-          When the brief is insufficient, stale, truncated, or conflicted, the Agent opens the exact L3 record. A known decision ID or a lifecycle change goes directly to L3.
-    - heading: Check the brief before reuse
+          A missing, stale, oversized, or insufficient index falls back to snapshot-aware list pages and exact get. This is read-only navigation: recall does not silently reindex, recover writes, upgrade an installation, or change decisions. Known IDs, conflicts, lifecycle changes, and high-impact verification go directly to the original records.
+    - heading: Keep focused briefs optional and verifiable
       paragraphs:
         - >-
-          The brief command selects a bounded set of candidates; brief-check verifies that projection against the current project snapshot. A fresh result may allow use_brief or require read_source for full evidence. A stale result requires rebuild. A project decision change invalidates that project's existing briefs.
+          A task-scoped L2 brief remains useful for a narrow or repeated lookup. It is not a prerequisite for ordinary recall. Before reuse, brief-check checks the projection against the current project snapshot; fresh + read_source still requires opening the source, and stale results require rebuilding.
         - >-
-          Selection is deterministic literal matching over decision IDs, titles, conclusions, and scopes. It is not embedding-based or semantic ranking, and an empty brief does not establish that no relevant decision exists. The Agent still judges applicability and when the original source is needed.
-    - heading: Preserve changes and corrections
+          Brief selection uses deterministic literal matches on decision IDs, titles, conclusions, and scopes. An empty candidate set does not establish that no relevant decision exists. The Agent still judges relevance and returns to index/list/get when needed.
+    - heading: Preserve decisions and their history
       paragraphs:
         - >-
-          Explicit user intent is required for a durable decision. The repository supports create, supersede, revoke, and correct while keeping original records and revision history. Writes check expected revisions, and interrupted operations can use the documented recovery path.
-    - heading: Current public version and limits
+          Explicit user intent is required for durable decisions. The existing create, supersede, revoke, and correct lifecycle, expected-revision checks, and interrupted-write recovery contract remain in place. The user's repository remains the durable source of truth; there is no semantic retrieval, automatic learning, or background Hot Context service.
+    - heading: Pending update and installation boundary
       paragraphs:
         - >-
-          These capabilities describe the current public repository. Updating its checkout does not update an installed Skill or a private decision repository. Existing installations should inspect status and an upgrade dry run before choosing what to upgrade.
-        - >-
-          Cairn does not provide semantic retrieval, automatic learning, or a background Hot Context service. L2 remains a host-held projection; L3 remains durable truth.
+          The index-first route and host-connection documentation are submitted in PR #6 and are not merged into main. Updating a public checkout does not update an installed Skill or a private decision repository. This work has not upgraded the local installation.
   readmeSteps:
-    - Clone the public repository and run the installer for Claude Code, Codex, or another skills directory, creating a separate private decision repository.
-    - Use current task evidence first. When needed, generate a brief, check its freshness, and open the exact original record when the result requires it.
-    - For an existing installation, inspect status and upgrade --dry-run before upgrading. A public checkout update does not automatically change the installed Skill or private repository.
+    - Read the main README and pending PR #6 separately. Existing installations inspect status and an upgrade dry run before choosing any installation changes.
+    - Under the proposed route, reuse sufficient current Context; otherwise check index status and follow index/list to relevant originals with get.
+    - Use a focused brief only when useful or requested, check freshness before reuse, and preserve explicit confirmation and revision rules for writes.
 readme:
   url: https://github.com/alexliu072903-bit/cairn-context#install
   steps:
-    - Clone 公开仓库，按 Claude Code、Codex 或其他 skills 目录运行安装器，同时建立独立的私人决定仓库。
-    - 优先使用当前任务已有证据；需要时生成 brief、校验新鲜度，并按结果读取原始决定。
-    - 已有安装先检查 status 与 upgrade --dry-run，再决定升级范围；更新公共源码不会自动更新已安装 Skill 或私人仓库。
+    - 分开查看 main README 与待合并 PR #6；已有安装先检查 status 和 upgrade --dry-run，再决定是否改动安装。
+    - 按更新方案，当前 Context 足够就直接使用，否则检查索引状态，经索引或 list 找到相关原文并 get。
+    - 主题 brief 只在需要时使用，复用前校验新鲜度；写入仍遵守明确确认与 revision 合同。
 links:
-  - label: 查看 GitHub
+  - label: 查看源码仓库
+    labelEn: View source repository
     url: https://github.com/alexliu072903-bit/cairn-context
+  - label: 查看更新 PR #6（待合并）
+    labelEn: Review update PR #6 (pending)
+    url: https://github.com/alexliu072903-bit/cairn-context/pull/6
 ---
 ## 为什么要保留决定记忆
 
-新开的 Agent session 不知道项目为什么形成今天的结构。把全部历史塞进 Prompt 会带来噪音，只靠对话又会让已经确认的决定丢失。即使手里已有一份短摘要，原决定变化之后，它也可能过期。
+新开的 Agent session 不知道项目为什么形成今天的结构。把全部历史塞进 Prompt 会带来噪音，只靠对话又会让已经确认的决定丢失。原始决定、适用范围与修订历史，需要有持续可读的来源。
 
-## 把当前任务、短期 brief 和原始决定分开
+## 更新方案：默认从索引读到原文
 
-公开 Skill 保持精简路由，按任务需要加载 recall、record、operations 或 access 合同，让入口保持简短，同时保留详细规则。
+PR #6 调整召回路由，保留现有 Writer 与长期决定模型。Agent 先复用当前 Context 中已经充分的依据；缺少背景时，检查索引状态，浏览当前摘要，判断相关性，再用 `get` 打开相关原文。
 
-L1 是 host Agent 当前的任务、输入和已经读过的证据，足够时就继续工作。L2 是由 host 持有、针对当前任务的短期候选 brief。L3 是用户自己的仓库，是原始决定、修订和纠错的唯一长期事实来源。
+索引缺失、过期、过大或不足以支撑判断时，使用带 snapshot 的 `list` 分页和准确的 `get`。这条导航路径只读，不自动重建索引、恢复写入、升级安装或改动决定。已知 ID、冲突、生命周期变更和高影响核对直接读取原记录。
 
-brief 不足、过期、被截断或存在冲突时，Agent 回到 L3 读取原记录。已知决定 ID，或要创建、替代、撤销、纠正决定时，直接访问 L3。
+## 主题 brief 保持可选和可校验
 
-## 复用 brief 之前先校验
+限定主题或重复查同一小范围时，可以按需使用 L2 brief；它不是普通召回的前置步骤。复用前仍由 `brief-check` 校验项目快照；`fresh + read_source` 仍需打开来源，过期则重新生成。
 
-`brief` 生成有边界的候选集合，`brief-check` 将它与当前项目快照对照：
+brief 根据决定 ID、标题、结论和范围做确定性词面匹配。空候选不代表没有相关决定；相关性仍由 Agent 判断，不足时回到索引、`list/get`。
 
-- `fresh + use_brief`：快照仍有效，brief 包含足够的边界，可以使用。
-- `fresh + read_source`：快照仍有效，但还需要打开原始证据。
-- `stale + rebuild`：项目决定已经变化，需要重新生成 brief。
+## 决定与历史仍然保留
 
-项目中的决定变化，会使该项目已有的 brief 失效。候选筛选采用决定 ID、标题、结论和范围上的确定性词面匹配，不是 embedding 或语义排序。空 brief 不代表没有相关决定；适用性和是否需要原文仍由 Agent 判断。
+长期决定仍需要用户明确意图。现有 `create`、`supersede`、`revoke`、`correct` 生命周期、预期 revision 校验和中断写入恢复合同保持。用户的仓库是长期事实来源；不提供语义检索、自动学习或常驻 Hot Context 服务。
 
-## 决定变化与纠错
+## 待合并更新与安装边界
 
-长期决定需要用户明确意图。仓库支持 `create`、`supersede`、`revoke` 和 `correct`，保留原记录与修订历史；写入检查预期 revision，中断后按文档中的恢复路径处理。
-
-## 当前公开版本与限制
-
-以上描述的是公开仓库当前提供的能力。更新公共源码，不会自动更新已安装 Skill 或私人决定仓库；已有安装应先检查 `status` 和 `upgrade --dry-run`，再决定升级范围。
-
-Cairn 不提供语义检索、自动学习或常驻 Hot Context 服务。L2 始终是 host 持有的短期投影，L3 保留长期事实。
+索引优先路由与 host 接入文档更新已提交 PR #6，尚未合并到 main。更新公共源码不会自动更新已安装 Skill 或私人决定仓库；本次工作没有升级本机安装。
