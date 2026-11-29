@@ -18,14 +18,14 @@ imageAlt: Obsidian Git Sync Skill 的公开 GitHub 仓库，包含 Windows 与 m
 evidenceCaption: 公开 GitHub 仓库：Skill 文件、双平台脚本和 allowlist 同步方式都可以查看。
 problem: 自动同步整个 vault 很方便，也可能把私人内容一起传上去。
 contribution: 把 Git 初始化和同步封装成支持预览、备份和 allowlist 的 Agent Skill。
-current: MIT 开源，提供 Windows/macOS 全量与指定文件夹模式；只读 preflight、范围与分支保护更新在 PR #2，待合并。
+current: "MIT 开源，提供 Windows/macOS 全量与指定文件夹模式；只读 preflight、范围与分支保护更新在 PR #2，待合并。"
 brief:
   - label: 场景
     text: 想把 Obsidian vault 同步到 GitHub，又需要先决定哪些内容可以上传。
   - label: 做法
     text: 对 Claude Code、Codex 或其他读取 SKILL.md 的 Agent 说明 vault、仓库和同步范围，选择全量或指定文件夹，先查看计划再执行。
   - label: 现状
-    text: MIT 开源。PR #2 正在补只读 preflight、Git 根/分支/staging 保护与可达历史范围检查，尚未合并；各平台验证范围见 PR。
+    text: "MIT 开源。PR #2 正在补只读 preflight、Git 根/分支/staging 保护与可达历史范围检查，尚未合并；各平台验证范围见 PR。"
 en:
   description: An Obsidian sync Skill for Claude Code, Codex, and other Agents. Choose which folders may leave your machine before syncing to GitHub.
   imageAlt: The public Obsidian Git Sync Skill repository, with Windows and macOS scripts, bilingual docs, and the Skill file
@@ -36,7 +36,7 @@ en:
     - label: What it does
       text: Tell Claude Code, Codex, or another Agent that reads SKILL.md the vault, remote, and scope; choose full or selected-folder mode, review the plan, then run.
     - label: Status
-      text: MIT licensed. PR #2 adds read-only preflight, Git-root/branch/staging protection, and reachable-history scope checks. It is not merged; platform validation is reported in the PR.
+      text: "MIT licensed. PR #2 adds read-only preflight, Git-root/branch/staging protection, and reachable-history scope checks. It is not merged; platform validation is reported in the PR."
   sections:
     - heading: The problem
       paragraphs:
@@ -59,21 +59,21 @@ en:
         - >-
           The project is MIT licensed. Windows and macOS support both full-vault and allowlist sync. The implementation is deliberately small: automation handles the mechanical steps, while the user still decides what may leave the machine.
   readmeSteps:
-    - Install the main Skill into the appropriate Claude Code, Codex, or other host skills directory; inspect pending PR #2 separately.
+    - "Install the main Skill into the appropriate Claude Code, Codex, or other host skills directory; inspect pending PR #2 separately."
     - Ask the Agent to sync the vault, supplying the intended remote and full or selected-folder scope; review the plan before execution.
     - Read the pending preflight/history-protection changes and platform checks before choosing a version; updating this page does not update an installed Skill.
 readme:
   url: https://github.com/alexliu072903-bit/obsidian-git-sync-skill#usage
   steps:
-    - 按 Claude Code、Codex 或其他 host 的目录安装 main Skill，待合并 PR #2 单独核对。
+    - "按 Claude Code、Codex 或其他 host 的目录安装 main Skill，待合并 PR #2 单独核对。"
     - 向 Agent 提供 vault、目标仓库与全量或指定文件夹范围，执行前先查看计划。
     - 选择版本前查看待合并的 preflight/历史范围保护与平台检查；网页更新不会自动升级已安装 Skill。
 links:
   - label: 查看源码仓库
     labelEn: View source repository
     url: https://github.com/alexliu072903-bit/obsidian-git-sync-skill
-  - label: 查看更新 PR #2（待合并）
-    labelEn: Review update PR #2 (pending)
+  - label: "查看更新 PR #2（待合并）"
+    labelEn: "Review update PR #2 (pending)"
     url: https://github.com/alexliu072903-bit/obsidian-git-sync-skill/pull/2
 ---
 ## 问题

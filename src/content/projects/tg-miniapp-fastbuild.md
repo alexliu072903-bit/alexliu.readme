@@ -20,10 +20,10 @@ illustrationAlt: Telegram Mini App Fastbuild 部署机制图：从 Bot、代码�
 illustrationCaption: 原部署路径的机制说明：Bot、代码、三个服务、Webhook 与公开链接逐步验证。三个服务是 Blink Vibe Test 的结构，不是所有 Mini App 的强制要求。
 image: project-assets/tg-miniapp-fastbuild.png
 imageAlt: Telegram Mini App Fastbuild 的公开 GitHub 仓库，包含 Skill、双语说明和生产部署经验
-evidenceCaption: 公开 GitHub 仓库截图，保留 Blink Vibe Test 英俄双语部署的来源。可运行示例与校验更新见待合并 PR #1。
+evidenceCaption: "公开 GitHub 仓库截图，保留 Blink Vibe Test 英俄双语部署的来源。可运行示例与校验更新见待合并 PR #1。"
 problem: Telegram Mini App 的部署要经过 BotFather、Railway、Webhook 和分享链接，每一处都有难以发现的陷阱。
 contribution: 把一次生产部署中遇到的问题，整理成覆盖技术栈、失败点和验证步骤的 Agent Skill。
-current: MIT 开源；指南与示例更新已提交 PR #1，待合并。该分支的本地 HTTP 测试与前端构建不代表真实 Bot 或 Railway 部署已通过。
+current: "MIT 开源；指南与示例更新已提交 PR #1，待合并。该分支的本地 HTTP 测试与前端构建不代表真实 Bot 或 Railway 部署已通过。"
 facts:
   - value: '4'
     label: GitHub stars
@@ -40,11 +40,11 @@ brief:
   - label: 来源
     text: 基于 Blink Vibe Test 的英俄双语部署；这是我在 Emotional Byte AI 实习时独立交付的人格测试，原有截图与反馈作为历史记录保留。
   - label: 待合并更新
-    text: PR #1 拆分 backend、frontend 与可选 quiz，加入独立 Webhook secret、监听/注册/ready 状态和测试，并更新 Railway 与链接说明。尚未合并，也未以此分支完成真实 Bot 或 Railway 部署。
+    text: "PR #1 拆分 backend、frontend 与可选 quiz，加入独立 Webhook secret、监听/注册/ready 状态和测试，并更新 Railway 与链接说明。尚未合并，也未以此分支完成真实 Bot 或 Railway 部署。"
 en:
   description: A Telegram Mini App guide extracted from Blink Vibe Test. An update with separated runnable examples and webhook checks is submitted in a pending PR.
   imageAlt: The public Telegram Mini App Fastbuild GitHub repository, with the Skill, bilingual README, and production deployment notes
-  evidenceCaption: Public repository screenshot, preserving the English/Russian Blink Vibe Test deployment provenance. Runnable-example and validation updates are in pending PR #1.
+  evidenceCaption: "Public repository screenshot, preserving the English/Russian Blink Vibe Test deployment provenance. Runnable-example and validation updates are in pending PR #1."
   illustrationAlt: Telegram Mini App Fastbuild deployment diagram showing bot setup, source code, three services, webhook registration, and public-link verification with failure checkpoints
   illustrationCaption: Mechanism illustration of the original deployment through bot, source, three services, webhook, and public-link checks. Three services describe Blink Vibe Test, not a required architecture for every Mini App.
   brief:
@@ -53,7 +53,7 @@ en:
     - label: Origin
       text: Extracted from the English/Russian deployment of Blink Vibe Test, the personality test I independently delivered during my Emotional Byte AI internship. The original screenshots and reactions remain historical records.
     - label: Pending update
-      text: PR #1 separates backend, frontend, and optional quiz, adds an independent webhook secret and listener/registration/readiness checks, and refreshes Railway and link guidance. It is not merged, and this branch has not established real bot or Railway delivery.
+      text: "PR #1 separates backend, frontend, and optional quiz, adds an independent webhook secret and listener/registration/readiness checks, and refreshes Railway and link guidance. It is not merged, and this branch has not established real bot or Railway delivery."
   sections:
     - heading: The problem
       paragraphs:
@@ -85,21 +85,21 @@ en:
       caption: The Xiaohongshu post introducing this Skill, written for people who want to move into AI product roles but have no AI project on their resume. Screenshot taken on October 1, 2026.
   factsNote: Figures as of October 1, 2026, from the GitHub repository page and my own Xiaohongshu post.
   readmeSteps:
-    - Read the main guide and pending PR #1 separately; inspect whether the task concerns a fresh, existing, or failing deployment before changing configuration.
+    - "Read the main guide and pending PR #1 separately; inspect whether the task concerns a fresh, existing, or failing deployment before changing configuration."
     - In the candidate branch, install the locked backend/frontend dependencies, run the HTTP/pure tests, and build the frontend. Add a database or quiz only when the product needs it.
     - For authorized deployment, check webhook registration and authenticated delivery separately, and choose a BotFather-configured main or named-app link.
 readme:
   url: https://github.com/alexliu072903-bit/tg-miniapp-fastbuild
   steps:
-    - 分开查看 main 指南与待合并 PR #1，先核对当前是新项目、已有部署还是排错，再改配置。
+    - "分开查看 main 指南与待合并 PR #1，先核对当前是新项目、已有部署还是排错，再改配置。"
     - 候选分支安装锁定的前后端依赖，运行 HTTP/纯函数测试与前端构建；数据库和 quiz 按产品需要添加。
     - 获授权部署时，分别检查注册与鉴权后的投递，并使用 BotFather 已配置的主应用或具名应用链接。
 links:
   - label: 查看源码仓库
     labelEn: View source repository
     url: https://github.com/alexliu072903-bit/tg-miniapp-fastbuild
-  - label: 查看更新 PR #1（待合并）
-    labelEn: Review update PR #1 (pending)
+  - label: "查看更新 PR #1（待合并）"
+    labelEn: "Review update PR #1 (pending)"
     url: https://github.com/alexliu072903-bit/tg-miniapp-fastbuild/pull/1
 ---
 ## 问题

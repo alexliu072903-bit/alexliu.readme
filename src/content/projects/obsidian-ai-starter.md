@@ -18,14 +18,14 @@ imageAlt: Obsidian AI Starter 的公开 GitHub 仓库，包含跨平台安装脚
 evidenceCaption: 公开 GitHub 仓库：安装脚本、固定版本、跨平台 patch 与使用说明都可以查看。
 problem: 本地 Agent 的集成常常卡在依赖、插件构建和跨平台差异上。
 contribution: 把 Pi Agent 接入 Obsidian 的过程做成可重复、失败时会停止的安装脚本。
-current: MIT 开源，支持 Windows 10/11 和 macOS；候选发布、设置保留与分支保护更新已提交 PR #2，待合并。Linux 与移动端不在支持范围。
+current: "MIT 开源，支持 Windows 10/11 和 macOS；候选发布、设置保留与分支保护更新已提交 PR #2，待合并。Linux 与移动端不在支持范围。"
 brief:
   - label: 场景
     text: 想在自己的 Obsidian vault 里和 Pi agent 对话，但不想自己处理 Node、插件构建和平台差异。
   - label: 做法
     text: 运行一个安装脚本：检查环境，安装固定版本的 Pi 和插件，打补丁、构建，再写入 vault。任何一步失败就停止。
   - label: 现状
-    text: MIT 开源；模型账号或 API key 由你自己提供。PR #2 补充插件/设置候选发布、失败恢复与备份分支保护，尚未合并；各平台验证范围见 PR。
+    text: "MIT 开源；模型账号或 API key 由你自己提供。PR #2 补充插件/设置候选发布、失败恢复与备份分支保护，尚未合并；各平台验证范围见 PR。"
 en:
   description: A repeatable installer that brings the Pi coding agent into an existing Obsidian vault on Windows and macOS.
   imageAlt: The public Obsidian AI Starter GitHub repository, with cross-platform installers, patches, tests, and setup docs
@@ -36,7 +36,7 @@ en:
     - label: What it does
       text: One installer checks the environment, installs pinned versions of Pi and the plugin, applies a patch, builds, and writes into the vault. Any failed step stops it.
     - label: Status
-      text: MIT licensed; you provide your own model account or API key. PR #2 adds candidate plugin/settings publication, failure recovery, and backup branch protection. It is not merged; platform validation is reported in the PR.
+      text: "MIT licensed; you provide your own model account or API key. PR #2 adds candidate plugin/settings publication, failure recovery, and backup branch protection. It is not merged; platform validation is reported in the PR."
   sections:
     - heading: The problem
       paragraphs:
@@ -67,21 +67,21 @@ en:
         - >-
           The project is MIT licensed, with pinned dependencies and support for Windows 10/11 and macOS. It is an installation and integration layer rather than a fork of Pi or the Obsidian plugin. Windows requires Git for Windows, and Node.js must be version 22.19 or newer.
   readmeSteps:
-    - Read the main installer and pending PR #2 separately, then choose a version and run the platform setup script for an existing vault.
+    - "Read the main installer and pending PR #2 separately, then choose a version and run the platform setup script for an existing vault."
     - In Obsidian, enable the Pi plugin and register the command line interface on PATH.
     - Run pi to sign in, then open Pi chat from the Command Palette.
 readme:
   url: https://github.com/alexliu072903-bit/obsidian-ai-starter#install
   steps:
-    - 分开查看 main 安装器与待合并 PR #2，选择版本后按平台运行 setup，并传入已有 vault。
+    - "分开查看 main 安装器与待合并 PR #2，选择版本后按平台运行 setup，并传入已有 vault。"
     - 在 Obsidian 中启用 Pi plugin，并在 Command line interface 里选择 Register for PATH。
     - 运行 pi 完成登录，再从 Command Palette 打开 Pi chat。
 links:
   - label: 查看源码仓库
     labelEn: View source repository
     url: https://github.com/alexliu072903-bit/obsidian-ai-starter
-  - label: 查看更新 PR #2（待合并）
-    labelEn: Review update PR #2 (pending)
+  - label: "查看更新 PR #2（待合并）"
+    labelEn: "Review update PR #2 (pending)"
     url: https://github.com/alexliu072903-bit/obsidian-ai-starter/pull/2
 ---
 ## 问题

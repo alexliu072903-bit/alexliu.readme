@@ -20,21 +20,21 @@ illustrationAlt: Cairn Context 高层机制说明图：项目决定保存在 Rep
 illustrationCaption: 高层关系说明：决定与修订保存在用户自己的仓库，任务读取相关原文。待合并更新以索引到原文为默认路径，L2 brief 仅按需使用；图不表示每次都经过三层。
 image: project-assets/cairn-context.png
 imageAlt: Cairn Context 的公开 GitHub 仓库截图，展示 Skill、安装器、模板与中英文说明
-evidenceCaption: 公开 GitHub 仓库截图。索引优先召回更新见 PR #6，尚未合并；截图不代表本机安装已升级。用户身份、项目状态与决定保存在自己的 Repository 中。
+evidenceCaption: "公开 GitHub 仓库截图。索引优先召回更新见 PR #6，尚未合并；截图不代表本机安装已升级。用户身份、项目状态与决定保存在自己的 Repository 中。"
 problem: 新的 Agent session 不知道项目已经决定过什么，容易重复解释，或沿用已经变化的判断。
 contribution: 设计决定记忆与按需读取的合同、修订和纠错路径，以及公开 Skill 与私人决定仓库的边界。
-current: 开源项目可查看；索引优先召回与 host 接入文档更新已提交 PR #6，待合并。Writer、revision、恢复合同和可选 brief 的新鲜度校验保留，本机安装未在本次更新中升级。
+current: "开源项目可查看；索引优先召回与 host 接入文档更新已提交 PR #6，待合并。Writer、revision、恢复合同和可选 brief 的新鲜度校验保留，本机安装未在本次更新中升级。"
 brief:
   - label: 场景
     text: 切换 Agent 或开新 session 后，要找回当前任务需要的已确认决定，并核对原文的适用范围与历史。
   - label: 更新方案
     text: 已有 Context 足够就直接使用；否则检查索引状态，浏览当前索引或 list，再 get 相关原文。L2 主题 brief 只在有用或明确要求时使用，复用前仍需校验新鲜度。
   - label: 现状与边界
-    text: 更新在 PR #6，待合并。索引缺失或过期时只读回退，不自动重建、恢复或升级；空索引或空 brief 不代表没有相关决定。不提供语义检索或自动学习。
+    text: "更新在 PR #6，待合并。索引缺失或过期时只读回退，不自动重建、恢复或升级；空索引或空 brief 不代表没有相关决定。不提供语义检索或自动学习。"
 en:
   description: Keep confirmed project decisions in your own repository. An index-first recall update—reuse sufficient Context, otherwise read relevant originals—is in a pending PR.
   imageAlt: A screenshot of the public Cairn Context GitHub repository, showing the Skill, installer, template, and bilingual README
-  evidenceCaption: Public repository screenshot. The index-first recall update is in PR #6 and is not merged; this image does not establish an upgraded local installation. Identity, project state, and decisions stay in the user's own repository.
+  evidenceCaption: "Public repository screenshot. The index-first recall update is in PR #6 and is not merged; this image does not establish an upgraded local installation. Identity, project state, and decisions stay in the user's own repository."
   illustrationAlt: High-level Cairn Context diagram showing project decisions in a repository, relevant Context entering a session, and corrections retained in revision history
   illustrationCaption: High-level relationships. Decisions and revisions stay in the user's repository, and tasks read relevant originals. The pending update makes index-to-original recall the default, with optional L2 briefs; the image does not mean every task traverses three layers.
   brief:
@@ -43,7 +43,7 @@ en:
     - label: Proposed update
       text: Reuse sufficient current Context; otherwise check index status, browse the current index or list, then get relevant originals. A focused L2 brief is used only when useful or requested, and still needs a freshness check before reuse.
     - label: Status and limits
-      text: The update is pending in PR #6. Missing or stale indexes use read-only fallback, without automatic reindexing, recovery, or upgrades. An empty index or brief does not prove that no relevant decision exists. There is no semantic retrieval or automatic learning.
+      text: "The update is pending in PR #6. Missing or stale indexes use read-only fallback, without automatic reindexing, recovery, or upgrades. An empty index or brief does not prove that no relevant decision exists. There is no semantic retrieval or automatic learning."
   sections:
     - heading: Why keep decision memory
       paragraphs:
@@ -70,21 +70,21 @@ en:
         - >-
           The index-first route and host-connection documentation are submitted in PR #6 and are not merged into main. Updating a public checkout does not update an installed Skill or a private decision repository. This work has not upgraded the local installation.
   readmeSteps:
-    - Read the main README and pending PR #6 separately. Existing installations inspect status and an upgrade dry run before choosing any installation changes.
+    - "Read the main README and pending PR #6 separately. Existing installations inspect status and an upgrade dry run before choosing any installation changes."
     - Under the proposed route, reuse sufficient current Context; otherwise check index status and follow index/list to relevant originals with get.
     - Use a focused brief only when useful or requested, check freshness before reuse, and preserve explicit confirmation and revision rules for writes.
 readme:
   url: https://github.com/alexliu072903-bit/cairn-context#install
   steps:
-    - 分开查看 main README 与待合并 PR #6；已有安装先检查 status 和 upgrade --dry-run，再决定是否改动安装。
+    - "分开查看 main README 与待合并 PR #6；已有安装先检查 status 和 upgrade --dry-run，再决定是否改动安装。"
     - 按更新方案，当前 Context 足够就直接使用，否则检查索引状态，经索引或 list 找到相关原文并 get。
     - 主题 brief 只在需要时使用，复用前校验新鲜度；写入仍遵守明确确认与 revision 合同。
 links:
   - label: 查看源码仓库
     labelEn: View source repository
     url: https://github.com/alexliu072903-bit/cairn-context
-  - label: 查看更新 PR #6（待合并）
-    labelEn: Review update PR #6 (pending)
+  - label: "查看更新 PR #6（待合并）"
+    labelEn: "Review update PR #6 (pending)"
     url: https://github.com/alexliu072903-bit/cairn-context/pull/6
 ---
 ## 为什么要保留决定记忆
