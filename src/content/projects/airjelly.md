@@ -1,6 +1,6 @@
 ---
 title: AirJelly 2.0
-description: 感知上下文的主动式桌面 Agent。我是 2.0 的核心产品经理之一，负责 Agent Context 方向。
+description: 感知上下文的主动式桌面 Agent。我是 2.0 的核心产品经理之一，负责 Agent Context 方向与商业化方案。
 year: 2026
 category: 产品
 type: Product
@@ -23,13 +23,13 @@ imageEn: project-assets/airjelly-site.en.png
 imageAlt: AirJelly 官网首屏，标题为“感知上下文的主动式智能体”，下方展示 Codex 调用 AirJelly 的界面
 evidenceCaption: AirJelly 官网首屏。截图于 2026 年 10 月 1 日。
 problem: 工作信息分散在很多应用里，外部 Agent 拿不到完整的背景，每次都要人重新解释。
-contribution: 搭建以 Agent Context 为核心的 2.0 产品体系；提出并推进“为 Agent 整合 Context”方向。
+contribution: 搭建以 Agent Context 为核心的 2.0 产品体系；提出并推进“为 Agent 整合 Context”方向；负责商业化方案、跨团队协作与上线验收。
 current: 2.0 已发布，仍在持续迭代。
 brief:
   - label: 场景
     text: 用户的工作散落在聊天、文档、任务和不同的 Agent 会话里，Codex、Claude Code 这类外部 Agent 看不到这些信息。
   - label: 我负责
-    text: 2.0 的产品体系与功能规划；把 Context 整合给外部 Agent 的方向，以及背后 Context 的组装、排序、访问控制，和用户对“交给了 Agent 什么”的可见性。
+    text: 2.0 的产品体系与功能规划；为外部 Agent 整合 Context，覆盖组装、排序、访问控制与用户可见性。同时负责商业化方案与落地，包括套餐权益、定价试用、积分规则、支付订阅和存量用户迁移，并推进评审与上线验收。
   - label: 现状
     text: 公司产品，源码不公开。2.0 已发布，仍在迭代。
 facts:
@@ -39,14 +39,14 @@ facts:
     label: 官网提供免费下载
 factsNote: 来自 AirJelly 官网常见问题，截至 2026 年 10 月 1 日。
 en:
-  description: A context-aware proactive desktop agent. I am one of the core product managers of 2.0, responsible for the Agent Context direction.
+  description: A context-aware proactive desktop agent. I am one of the core product managers of 2.0, responsible for Agent Context and monetization.
   imageAlt: The AirJelly website's first screen, headlined "Context-Aware Proactive Agent", with a Codex window using AirJelly below it
   evidenceCaption: The first screen of the AirJelly website. Screenshot taken on October 4, 2026.
   brief:
     - label: Situation
       text: A user's work is scattered across chats, documents, tasks, and different agent sessions, and external agents such as Codex and Claude Code cannot see any of it.
     - label: My part
-      text: The 2.0 product system and feature planning; the direction of bringing Context together for external agents, and behind it how Context is composed, ranked, and access-controlled, and how much the user can see of what has been handed to the agent.
+      text: The 2.0 product system and feature planning; bringing Context to external Agents, including composition, ranking, access control, and user visibility. I also own monetization planning and delivery across plans, entitlements, pricing, trials, credits, payments, subscriptions, and existing-user migration, coordinating reviews and release acceptance.
     - label: Status
       text: A company product, source not public. 2.0 has shipped and keeps iterating.
   sections:
@@ -64,6 +64,12 @@ en:
       paragraphs:
         - >-
           I helped shape the 2.0 product system around Agent Context and took part in feature planning and prioritization as the structure converged before release.
+    - heading: Monetization — from plan design to release
+      paragraphs:
+        - >-
+          I am responsible for AirJelly's monetization planning and delivery. The work connects plans and entitlements with pricing, trials, credit rules, payments, subscriptions, and existing-user migration. I compare pricing structures and weigh model costs against what users receive, then turn those decisions into product rules and user-facing flows.
+        - >-
+          I carry the plan through review, cross-team implementation, and release acceptance, keeping the product, design, engineering, and operations teams aligned on the same rules. The work also includes the pricing page and follow-up checks on access to paid features after launch.
     - heading: Current state
       paragraphs:
         - >-
@@ -89,6 +95,12 @@ AirJelly 是运行在桌面上、感知上下文的主动式 Agent。用户的�
 ## 2.0 的产品结构
 
 我负责搭建 2.0 以 Agent Context 为核心的产品体系，参与功能规划与优先级，让产品结构在 2.0 发布前收敛下来。
+
+## 商业化：从方案到上线验收
+
+我负责 AirJelly 的商业化方案与落地，把套餐权益、定价与试用、积分规则、支付订阅和存量用户迁移连成一套产品规则。工作包括比较不同产品的定价结构，权衡模型成本与用户获得的权益，再把方案落实到实际使用和付费路径里。
+
+方案形成后，我推进评审、跨团队实施和上线验收，对齐产品、设计、研发与运营的规则口径。官网定价页的表达，以及发版后付费功能的权限检查，也属于这部分工作。
 
 ## 现状
 
