@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCover from './ProjectCover.astro';
+import ProjectStatus from './ProjectStatus.astro';
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<article class="open-source-card">
+  <a href={`${base}projects/${project.id}/`}>
+    <ProjectCover project={project} />
+    <ProjectStatus project={project} />
+    <h3>{project.data.title}</h3>
+    <p data-i18n-en={project.data.en?.description}>{project.data.description}</p>
+    <span class="text-link"><span data-i18n-en="View project & source">查看项目与源码</span><span aria-hidden="true">→</span></span>
+  </a>
+</article>

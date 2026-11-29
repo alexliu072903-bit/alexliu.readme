@@ -1,6 +1,6 @@
 ---
 title: Cairn Context
-description: 让新开的 Agent session 找回与当前任务相关的、已经确认过的项目决定。支持 Claude Code、Codex 和其他读取 SKILL.md 的 Agent。
+description: 把已确认的项目决定留在自己的仓库；新 Agent 会话按需读取，并先校验短期 Context 是否过期。
 year: 2026
 category: 开源工具
 type: Protocol
@@ -10,83 +10,111 @@ draft: false
 featured: true
 order: 3
 specimen: cairn
+cover:
+  image: project-assets/cairn-context-editorial.webp
+  alt: 纸拼贴中的老账册、蓝色小笔记本、放大镜和石堆
+  altEn: A paper collage of an old ledger, a small blue notebook, a magnifying glass, and a cairn
 illustration: project-assets/cairn-context-mechanism.zh.svg
 illustrationEn: project-assets/cairn-context-mechanism.en.svg
-illustrationAlt: Cairn Context 机制说明图：项目决定进入 Repository，新 session 只取得与任务相关的 Context，用户纠正会形成修订记录
-illustrationCaption: 机制说明图：不是把全部 Memory 塞给 Agent，而是筛选已确认且与当前任务相关的决定；纠正会回到修订历史。
+illustrationAlt: Cairn Context 高层机制说明图：项目决定保存在 Repository，相关 Context 进入新 session，用户纠正保留修订记录
+illustrationCaption: 高层机制说明图：决定保存在用户自己的仓库，任务按需读取，变化与纠正保留历史。具体读取与校验规则见当前 README。
 image: project-assets/cairn-context.png
-imageAlt: Cairn Context 的公开 GitHub 仓库，包含 Skill、安装器、模板与中英文说明
-evidenceCaption: 公开 GitHub 仓库：通用 Skill 与模板公开，真实身份、项目状态和决定保存在用户自己的 Repository 里。
-problem: 新的 Agent session 不知道项目已经决定过什么，容易重复解释，或推翻旧判断。
-contribution: 设计决定信号的判断、相关 Context 的读取、修订历史、用户纠错，以及公开 Kernel 与私人 Instance 的边界。
-current: 已开源，我在自己的工作中使用。支持 Claude Code 和 Codex，附带决定索引和格式校验；还没有关键词检索，也不会自动学习。
+imageAlt: Cairn Context 的公开 GitHub 仓库截图，展示 Skill、安装器、模板与中英文说明
+evidenceCaption: 公开 GitHub 仓库截图。当前路由、三层 Context 与校验合同以链接中的 README 和源码为准；用户的身份、项目状态和决定保存在自己的 Repository 中。
+problem: 新的 Agent session 不知道项目已经决定过什么，容易重复解释，或沿用已经变化的判断。
+contribution: 设计决定记忆与按需读取的合同、修订和纠错路径，以及公开 Skill 与私人决定仓库的边界。
+current: 公开仓库现提供按需 Skill 路由、三层 Context 和 brief 新鲜度校验；焦点筛选采用确定性词面匹配，没有语义检索、自动学习或常驻 Hot Context 服务。
 brief:
   - label: 场景
-    text: 切换 Agent 或开新 session 后，需要恢复与当前任务相关的、已经确认的决定。
+    text: 切换 Agent 或开新 session 后，要找回当前任务需要的已确认决定，也要知道手头的短期 Context 是否仍然有效。
   - label: 做法
-    text: Agent 从用户自己的 Cairn Repository 里只读取相关决定，并区分决定、倾向、问题和临时实验。
-  - label: 局限
-    text: Agent 读每条决定的一行摘要，再自己判断打开哪些；没有关键词检索或排序，纠错记录也不会自动改变后续行为。
+    text: 先用当前 Context（L1）；不足时检查 host 持有的任务 brief（L2），需要完整证据时读取仓库原记录（L3）。短期 brief 复用前先校验项目快照。
+  - label: 边界
+    text: 候选按决定 ID、标题、结论和范围做词面匹配，由 Agent 判断相关性；空结果不代表没有相关决定。不提供语义检索、自动学习或常驻 Hot Context 服务。
 en:
-  description: A Skill that lets a fresh agent session recover only the confirmed project decisions relevant to the current task. Works with Claude Code, Codex, and other agents that load a SKILL.md.
-  imageAlt: The public Cairn Context GitHub repository, with the Skill, installer, template, and bilingual README
-  evidenceCaption: The public repository. The reusable Skill and template are public; identity, project state, and decisions stay in the user's own repository.
-  illustrationAlt: Cairn Context mechanism diagram showing project decisions filtered into a compact task context for a new Agent session, with user corrections returning as revisions
-  illustrationCaption: Mechanism diagram. The Agent receives confirmed decisions relevant to the task rather than the whole memory; corrections return to revision history.
+  description: Keep confirmed project decisions in your own repository. A new Agent session reads them as needed and checks whether its temporary Context is still current.
+  imageAlt: A screenshot of the public Cairn Context GitHub repository, showing the Skill, installer, template, and bilingual README
+  evidenceCaption: Public repository screenshot. The linked README and source define the current routing, three Context layers, and validation contracts; identity, project state, and decisions remain in the user's own repository.
+  illustrationAlt: High-level Cairn Context mechanism diagram showing project decisions in a repository, relevant Context entering a new session, and user corrections retained in revision history
+  illustrationCaption: High-level mechanism illustration. Decisions stay in the user's repository, tasks read them as needed, and changes and corrections preserve history. The current README defines the detailed read and validation rules.
   brief:
     - label: Situation
-      text: After switching agents or starting a new session, you need the confirmed decisions that matter to the current task.
-    - label: What it does
-      text: The Agent reads only the relevant decisions from your own Cairn repository and tells decisions, inclinations, open questions, and temporary experiments apart.
-    - label: Limits
-      text: The Agent reads a one-line summary of each decision and chooses which to open. There is no keyword search or ranking, and logged corrections do not automatically change later behavior.
+      text: After switching Agents or opening a session, recover the confirmed decisions needed for the task and check whether the temporary Context you already have is still valid.
+    - label: Approach
+      text: Use current Context (L1) first; when needed, check a host-held task brief (L2), then open the original repository record (L3) for full evidence. Check the project snapshot before reusing a temporary brief.
+    - label: Boundaries
+      text: Candidates use literal matches on decision IDs, titles, conclusions, and scopes; the Agent judges relevance. An empty result does not mean no relevant decision exists. There is no semantic retrieval, automatic learning, or background Hot Context service.
   sections:
-    - heading: The problem
+    - heading: Why keep decision memory
       paragraphs:
         - >-
-          A new Agent session does not know why a project has its current shape. Putting the whole history into a prompt creates noise; relying on conversation alone causes confirmed decisions to disappear and be reopened.
-    - heading: The approach
+          A fresh Agent session does not know why a project has its current shape. Loading the whole history adds noise, while relying on the conversation alone lets confirmed decisions disappear. A short summary can also fall out of date when the underlying decision changes.
+    - heading: Separate the task, the temporary brief, and the original record
       paragraphs:
         - >-
-          Cairn Context keeps important project decisions in a repository owned by the user. The Agent reads only the decisions relevant to the current task and distinguishes confirmed conclusions from inclinations, open questions, and temporary experiments.
+          The public Skill is a compact router. It loads focused recall, record, operations, or access contracts when the task needs them, keeping the entry small while preserving the detailed rules.
         - >-
-          When a decision changes, Cairn preserves the old file and records the replacement chain with supersedes. When the user corrects the Agent, the repository fixes the fact first and then records the feedback, so the same mistaken judgment does not silently become project memory.
+          L1 is the host Agent's current task, input, and evidence already loaded. If that is sufficient, the Agent continues. L2 is a short-lived, task-scoped candidate brief held by the host. L3 is the user's repository and the sole durable source of truth for original decisions, revisions, and corrections.
         - >-
-          The public repository contains the Skill, installer, and templates. Identity, project state, and real decisions remain in a separate local or private repository.
-    - heading: Current state and limits
+          When the brief is insufficient, stale, truncated, or conflicted, the Agent opens the exact L3 record. A known decision ID or a lifecycle change goes directly to L3.
+    - heading: Check the brief before reuse
       paragraphs:
         - >-
-          The installer supports Claude Code, Codex, and arbitrary skills directories. Each project gets a one-line decision index, while validate.py checks fields, dates, and replacement chains.
+          The brief command selects a bounded set of candidates; brief-check verifies that projection against the current project snapshot. A fresh result may allow use_brief or require read_source for full evidence. A stale result requires rebuild. A project decision change invalidates that project's existing briefs.
         - >-
-          The limits are explicit: there is no keyword search or ranking, so the Agent still decides which summaries to open, and correction records do not automatically train or change later behavior.
+          Selection is deterministic literal matching over decision IDs, titles, conclusions, and scopes. It is not embedding-based or semantic ranking, and an empty brief does not establish that no relevant decision exists. The Agent still judges applicability and when the original source is needed.
+    - heading: Preserve changes and corrections
+      paragraphs:
+        - >-
+          Explicit user intent is required for a durable decision. The repository supports create, supersede, revoke, and correct while keeping original records and revision history. Writes check expected revisions, and interrupted operations can use the documented recovery path.
+    - heading: Current public version and limits
+      paragraphs:
+        - >-
+          These capabilities describe the current public repository. Updating its checkout does not update an installed Skill or a private decision repository. Existing installations should inspect status and an upgrade dry run before choosing what to upgrade.
+        - >-
+          Cairn does not provide semantic retrieval, automatic learning, or a background Hot Context service. L2 remains a host-held projection; L3 remains durable truth.
   readmeSteps:
-    - Clone the public repository and run the installer for Claude Code, Codex, or any skills directory.
-    - Set identity, project, and repository path; the installer will not overwrite a non-empty directory.
-    - In later tasks the Agent reads only the relevant decisions and keeps revision history when you explicitly decide.
+    - Clone the public repository and run the installer for Claude Code, Codex, or another skills directory, creating a separate private decision repository.
+    - Use current task evidence first. When needed, generate a brief, check its freshness, and open the exact original record when the result requires it.
+    - For an existing installation, inspect status and upgrade --dry-run before upgrading. A public checkout update does not automatically change the installed Skill or private repository.
 readme:
   url: https://github.com/alexliu072903-bit/cairn-context#install
   steps:
-    - Clone 公共仓库，按你用的 Agent 运行 installer（Claude Code、Codex 或任意 skills 目录），同时创建自己的 Cairn Repository。
-    - 配置身份、Project 与 Repository 路径；安装器不会覆盖已有的非空目录。
-    - 在后续任务中，Agent 只读取相关决定；你明确拍板时，它会保留修订历史。
+    - Clone 公开仓库，按 Claude Code、Codex 或其他 skills 目录运行安装器，同时建立独立的私人决定仓库。
+    - 优先使用当前任务已有证据；需要时生成 brief、校验新鲜度，并按结果读取原始决定。
+    - 已有安装先检查 status 与 upgrade --dry-run，再决定升级范围；更新公共源码不会自动更新已安装 Skill 或私人仓库。
 links:
   - label: 查看 GitHub
     url: https://github.com/alexliu072903-bit/cairn-context
 ---
-## 问题
+## 为什么要保留决定记忆
 
-新的 Agent session 不知道项目为什么形成今天的结构。把全部历史塞进 Prompt 会带来噪音，只靠对话又会让已经确认的决定不断丢失。
+新开的 Agent session 不知道项目为什么形成今天的结构。把全部历史塞进 Prompt 会带来噪音，只靠对话又会让已经确认的决定丢失。即使手里已有一份短摘要，原决定变化之后，它也可能过期。
 
-## 做法
+## 把当前任务、短期 brief 和原始决定分开
 
-Cairn Context 把重要的项目决定保存在用户自己拥有的 Repository 里。Agent 只读取与当前任务相关的决定，并区分已经确认的结论、暂时的倾向、开放的问题和临时实验。
+公开 Skill 保持精简路由，按任务需要加载 recall、record、operations 或 access 合同，让入口保持简短，同时保留详细规则。
 
-决定变化时，Cairn 保留原文件，用 `supersedes` 关系记录替代链。用户纠正 Agent 之后，仓库先修正事实，再记录这次反馈，避免错误判断继续影响后续 session。
+L1 是 host Agent 当前的任务、输入和已经读过的证据，足够时就继续工作。L2 是由 host 持有、针对当前任务的短期候选 brief。L3 是用户自己的仓库，是原始决定、修订和纠错的唯一长期事实来源。
 
-公共仓库包含 Skill、安装器和模板。用户的身份、项目状态和决定保存在另一个本地或 Private Repository 里。
+brief 不足、过期、被截断或存在冲突时，Agent 回到 L3 读取原记录。已知决定 ID，或要创建、替代、撤销、纠正决定时，直接访问 L3。
 
-## 现状与限制
+## 复用 brief 之前先校验
 
-安装器可以装到 Claude Code、Codex 或任意 skills 目录。仓库为每个项目生成一份决定索引，每条有效决定一行；`validate.py` 检查字段、日期和替代链是否完整。
+`brief` 生成有边界的候选集合，`brief-check` 将它与当前项目快照对照：
 
-README 里写明了两条限制：没有关键词检索或排序，Agent 读完索引后自己判断打开哪些决定；没有自动学习，纠错记录只是记录。
+- `fresh + use_brief`：快照仍有效，brief 包含足够的边界，可以使用。
+- `fresh + read_source`：快照仍有效，但还需要打开原始证据。
+- `stale + rebuild`：项目决定已经变化，需要重新生成 brief。
+
+项目中的决定变化，会使该项目已有的 brief 失效。候选筛选采用决定 ID、标题、结论和范围上的确定性词面匹配，不是 embedding 或语义排序。空 brief 不代表没有相关决定；适用性和是否需要原文仍由 Agent 判断。
+
+## 决定变化与纠错
+
+长期决定需要用户明确意图。仓库支持 `create`、`supersede`、`revoke` 和 `correct`，保留原记录与修订历史；写入检查预期 revision，中断后按文档中的恢复路径处理。
+
+## 当前公开版本与限制
+
+以上描述的是公开仓库当前提供的能力。更新公共源码，不会自动更新已安装 Skill 或私人决定仓库；已有安装应先检查 `status` 和 `upgrade --dry-run`，再决定升级范围。
+
+Cairn 不提供语义检索、自动学习或常驻 Hot Context 服务。L2 始终是 host 持有的短期投影，L3 保留长期事实。

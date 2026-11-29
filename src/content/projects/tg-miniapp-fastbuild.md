@@ -10,6 +10,10 @@ draft: false
 featured: true
 order: 5
 specimen: vibe
+cover:
+  image: project-assets/tg-miniapp-fastbuild-editorial.webp
+  alt: 纸飞机沿三个已打勾的服务模块抵达手机的纸拼贴概念插画
+  altEn: A paper-collage concept illustration of a paper plane passing three checked service modules and reaching a phone
 illustration: project-assets/tg-miniapp-fastbuild-mechanism.zh.svg
 illustrationEn: project-assets/tg-miniapp-fastbuild-mechanism.en.svg
 illustrationAlt: Telegram Mini App Fastbuild 部署机制图：从 Bot、代码、三个 Railway 服务到 Webhook 和公开链接，每一步都有失败点与验证检查
@@ -19,7 +23,7 @@ imageAlt: Telegram Mini App Fastbuild 的公开 GitHub 仓库，包含 Skill、�
 evidenceCaption: 公开 GitHub 仓库：这份 Skill 来自 Blink Vibe Test 的英俄双语部署。
 problem: Telegram Mini App 的部署要经过 BotFather、Railway、Webhook 和分享链接，每一处都有难以发现的陷阱。
 contribution: 把一次生产部署中遇到的问题，整理成覆盖技术栈、失败点和验证步骤的 Agent Skill。
-current: MIT 开源；仓库只有一份 SKILL.md，可以让 Agent 直接读取执行，也可以由开发者照着做。
+current: MIT 开源；Agent 可以读取 SKILL.md 按步骤执行，开发者也可以直接照着做。
 facts:
   - value: '4'
     label: GitHub stars
@@ -68,7 +72,7 @@ en:
     - heading: Current state
       paragraphs:
         - >-
-          The Skill is MIT licensed and published as one SKILL.md that an Agent can read directly or a developer can follow by hand.
+          The Skill is MIT licensed. An Agent can read SKILL.md directly, or a developer can follow it by hand.
   facts:
     - value: '4'
       label: GitHub stars

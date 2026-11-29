@@ -3,10 +3,12 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectStatus from '../components/ProjectStatus.astro';
 import ProjectMedia from '../components/ProjectMedia.astro';
+import ProjectCover from '../components/ProjectCover.astro';
+import OpenSourceCard from '../components/OpenSourceCard.astro';
 const base = import.meta.env.BASE_URL;
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const selected = ['airjelly', 'resume-ai', 'cairn-context'].map(id => projects.find(p => p.id === id)!);
-const tools = projects.filter(p => !selected.includes(p));
+const tools = ['tg-miniapp-fastbuild', 'obsidian-ai-starter', 'obsidian-git-sync'].map(id => projects.find(project => project.id === id)!).filter(Boolean);
 const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort((a,b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()).slice(0,2);
 const notes: Record<string, [string, string]> = {
   airjelly: ['AirJelly 2.0 核心产品经理之一 · Low Entropy AI', 'One of the core PMs of AirJelly 2.0 · Low Entropy AI'],
@@ -16,7 +18,7 @@ const notes: Record<string, [string, string]> = {
 const summaries: Record<string, [string, string]> = {
   airjelly: ['把已有工作背景交给外部 Agent。我负责 Context Consumption（上下文消费）、2.0 产品体系与商业化，推进方案评审、跨团队实施和上线验收。', 'Bring existing work context to external Agents. I work on Context Consumption, the 2.0 product system, and monetization, carrying proposals through review, cross-team delivery, and release acceptance.'],
   'resume-ai': ['从已有经历出发，针对岗位改写简历。材料选择、对话改写、Diff 审阅与文档导出，放在同一个编辑器里。', 'Tailor a resume to a role using existing experience. Material selection, conversational rewriting, diff review, and document export share one editor.'],
-  'cairn-context': ['新开的 Agent session，只找回与当前任务相关、已经确认的项目决定；变化与纠正留在修订历史里。', 'A new Agent session retrieves confirmed project decisions relevant to the task. Changes and corrections remain in the revision history.'],
+  'cairn-context': ['项目决定留在自己的仓库。当前任务、短期 brief 和长期原记录分层读取，复用 brief 前先校验它有没有过期。', 'Project decisions stay in your own repository. Current task Context, a temporary brief, and durable originals serve different layers; check the brief before reusing it.'],
 };
 ---
 <BaseLayout title="Alex Liu — AI Product Manager" description="Alex Liu 做 AI 产品，关注 Agent Context、产品架构与 0→1 交付。" descriptionEn="AI product work by Alex Liu, focused on Agent Context, product architecture, and building from zero." pageClass="home-page">
@@ -33,7 +35,12 @@ const summaries: Record<string, [string, string]> = {
         <h2><a href={`${base}projects/${project.id}/`}>{project.data.title}</a></h2>
         <p class="work-feature__role" data-i18n-en={notes[project.id][1]}>{notes[project.id][0]}</p>
       </header>
-      <div class="work-feature__evidence"><a class="media-link" href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectMedia project={project} preview eager={index === 0} caption={false} /></a><p class="media-note"><span data-i18n-en={project.data.preview?.captionEn ?? project.data.en?.evidenceCaption}>{project.data.preview?.caption ?? project.data.evidenceCaption}</span>{project.data.preview && <> <a href={project.data.preview.source} data-i18n-href-en={project.data.preview.sourceEn} target="_blank" rel="noreferrer"><span data-i18n-en="Website source ↗">官网来源 ↗</span></a></>}</p></div>
+      <div class="work-feature__evidence">
+        <a class="media-link" href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}>
+          {project.data.cover ? <ProjectCover project={project} /> : <ProjectMedia project={project} preview eager={index === 0} caption={false} />}
+        </a>
+        {!project.data.cover && <p class="media-note"><span data-i18n-en={project.data.preview?.captionEn ?? project.data.en?.evidenceCaption}>{project.data.preview?.caption ?? project.data.evidenceCaption}</span>{project.data.preview && <> <a href={project.data.preview.source} data-i18n-href-en={project.data.preview.sourceEn} target="_blank" rel="noreferrer"><span data-i18n-en="Website source ↗">官网来源 ↗</span></a></>}</p>}
+      </div>
       <div class="work-feature__summary">
         <p data-i18n-en={summaries[project.id][1]}>{summaries[project.id][0]}</p>
         {project.id === 'airjelly' ? <div class="project-links"><a class="text-link" href={`${base}projects/airjelly/#context-consumption`}><span>Context Consumption</span><span aria-hidden="true">→</span></a><a class="text-link" href={`${base}projects/airjelly/#monetization`}><span data-i18n-en="Monetization">商业化</span><span aria-hidden="true">→</span></a></div> : <a class="text-link" href={`${base}projects/${project.id}/`}><span data-i18n-en="Explore the project">查看项目</span><span aria-hidden="true">→</span></a>}
@@ -42,7 +49,7 @@ const summaries: Record<string, [string, string]> = {
   </section>
   <section class="home-tools section-space">
     <header class="section-head"><h2 data-i18n-en="Tools & Skills">工具与 Skills</h2><a class="text-link" href={`${base}projects/`}><span data-i18n-en="All projects">全部项目</span><span aria-hidden="true">→</span></a></header>
-    <div class="tool-list">{tools.map(project => <a class="tool-row" href={`${base}projects/${project.id}/`}><div><h3>{project.data.title}</h3><ProjectStatus project={project} /></div><p data-i18n-en={project.data.en?.description}>{project.data.description}</p><span aria-hidden="true">↗</span></a>)}</div>
+    <div class="open-source-grid">{tools.map(project => <OpenSourceCard project={project} />)}</div>
   </section>
   <section class="home-writing section-space">
     <header class="section-head"><div><h2>Writing</h2><p data-i18n-en="Notes on products, Agents, and ways of working.">关于产品、Agent 和工作方式的记录。</p></div><a class="text-link" href={`${base}writing/`}><span data-i18n-en="All writing">全部文章</span><span aria-hidden="true">→</span></a></header>

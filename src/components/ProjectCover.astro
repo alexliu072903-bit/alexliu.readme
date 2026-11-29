@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; eager?: boolean; }
+const { project, eager = false } = Astro.props;
+const cover = project.data.cover;
+const base = import.meta.env.BASE_URL;
+---
+{cover && <figure class="project-cover">
+  <img src={`${base}${cover.image}`} alt={cover.alt} data-i18n-alt-en={cover.altEn} width="1672" height="941" loading={eager ? 'eager' : 'lazy'} />
+  <figcaption data-i18n-en="Concept illustration">概念插画</figcaption>
+</figure>}

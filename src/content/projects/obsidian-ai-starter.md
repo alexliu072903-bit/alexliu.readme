@@ -9,6 +9,10 @@ source: Open source
 draft: false
 order: 4
 specimen: starter
+cover:
+  image: project-assets/obsidian-ai-starter-editorial.webp
+  alt: 蓝色终端聊天面板接入打开的笔记本，对话纸片回到笔记里的纸拼贴概念插画
+  altEn: A paper-collage concept illustration of a blue terminal chat panel connected to an open notebook, with conversation slips returning to the notes
 image: project-assets/obsidian-ai-starter.png
 imageAlt: Obsidian AI Starter 的公开 GitHub 仓库，包含跨平台安装脚本、补丁、测试和安装文档
 evidenceCaption: 公开 GitHub 仓库：安装脚本、固定版本、跨平台 patch 与使用说明都可以查看。
