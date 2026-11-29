@@ -2,17 +2,21 @@
 
 The independent source for Alex Liu's personal website.
 
-## Featured public projects
+## Open source & Skills
 
-| [Cairn Context](https://github.com/alexliu072903-bit/cairn-context) | [Evidence-First Personal Site](https://github.com/alexliu072903-bit/evidence-first-personal-site) |
-| --- | --- |
-| ![Cairn Context mechanism](public/project-assets/cairn-context-mechanism.en.svg) | ![Evidence-first mechanism](public/project-assets/evidence-first-personal-site.en.svg) |
-| Relevant confirmed decisions for a fresh Agent session. | A personal-site workflow with explicit evidence and publication boundaries. |
+Four projects drawn from practical work and personal needs, with workflows for different Agents.
 
-| [Mechanism Illustration Skill](https://github.com/alexliu072903-bit/mechanism-illustration-skill) | [Telegram Mini App Fastbuild](https://github.com/alexliu072903-bit/tg-miniapp-fastbuild) |
+| [Cairn Context](https://github.com/alexliu072903-bit/cairn-context) | [Telegram Mini App Fastbuild](https://github.com/alexliu072903-bit/tg-miniapp-fastbuild) |
 | --- | --- |
-| ![Mechanism Illustration workflow](public/project-assets/mechanism-illustration.en.svg) | ![Telegram deployment mechanism](public/project-assets/tg-miniapp-fastbuild-mechanism.en.svg) |
-| Deterministic bilingual SVG diagrams with Pipeline, Filter, and Loop layouts. | A verified deployment path through BotFather, GitHub, Railway, and Webhooks. |
+| [![An open ledger, magnifying glass and small blue notebook](https://raw.githubusercontent.com/alexliu072903-bit/cairn-context/main/docs/assets/cover.webp)](https://github.com/alexliu072903-bit/cairn-context) | [![A paper plane and phone beside deployment components](https://raw.githubusercontent.com/alexliu072903-bit/tg-miniapp-fastbuild/main/docs/assets/cover.webp)](https://github.com/alexliu072903-bit/tg-miniapp-fastbuild) |
+| Project decisions stay in your own repository. Use existing Context first; when it is insufficient, follow the index to relevant originals. | A Telegram Mini App guide with runnable backend/frontend examples, webhook checks, and an optional quiz. |
+
+| [Obsidian AI Starter](https://github.com/alexliu072903-bit/obsidian-ai-starter) | [Obsidian Git Sync](https://github.com/alexliu072903-bit/obsidian-git-sync-skill) |
+| --- | --- |
+| [![An open notebook with a terminal and chat sidebar](https://raw.githubusercontent.com/alexliu072903-bit/obsidian-ai-starter/main/docs/assets/cover.webp)](https://github.com/alexliu072903-bit/obsidian-ai-starter) | [![Selected folders connected to a GitHub archive](https://raw.githubusercontent.com/alexliu072903-bit/obsidian-git-sync-skill/main/docs/assets/cover.webp)](https://github.com/alexliu072903-bit/obsidian-git-sync-skill) |
+| Install the Pi coding agent in an existing Obsidian vault on Windows or macOS, preserving custom settings. | Sync selected folders or a full vault to GitHub, with checks for scope, reachable history, and existing Git state. |
+
+[Project details and current status](https://alexliu072903-bit.github.io/alexliu.readme/projects/?lang=en#open-source)
 
 ## Local development
 
