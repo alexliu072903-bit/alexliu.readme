@@ -22,8 +22,8 @@ productEntry:
   roleEn: Independent design and development
   ownership: 个人项目
   ownershipEn: Personal project
-  state: 2026.04–2026.08 · 已停止公开运行
-  stateEn: Apr–Aug 2026 · No longer publicly running
+  state: 2026.04–2026.08
+  stateEn: Apr–Aug 2026
 illustration: project-assets/resume-ai-mechanism.zh.svg
 illustrationEn: project-assets/resume-ai-mechanism.en.svg
 illustrationAlt: Resume.AI 机制说明图：简历、JD 和经历笔记先由用户选择进入 Context，再经过改写、Diff 审阅和文档导出

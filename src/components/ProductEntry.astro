@@ -10,19 +10,23 @@ const href = `${base}projects/${project.id}/`;
 const sourceZh = { 'Private source': '源码私有', 'Open source': '开源', 'Public repository': '公开仓库' };
 ---
 {entry && <article class="product-entry" aria-labelledby={`product-${project.id}-title`}>
+  <div class="product-entry__media">
+    <a class="media-link" href={href} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectCover project={project} eager={eager} /></a>
+    <p class="product-entry__status"><span data-i18n-en={entry.ownershipEn}>{entry.ownership}</span><span aria-hidden="true"> · </span><span data-i18n-en={project.data.source}>{sourceZh[project.data.source]}</span><span aria-hidden="true"> · </span><span data-i18n-en={entry.stateEn}>{entry.state}</span></p>
+  </div>
   <header class="product-entry__heading">
     <Heading id={`product-${project.id}-title`}><a href={href}>{project.data.title}</a></Heading>
     <p class="product-entry__definition" data-i18n-en={entry.definitionEn}>{entry.definition}</p>
     <p class="product-entry__role" data-i18n-en={entry.roleEn}>{entry.role}</p>
   </header>
-  <div class="product-entry__media">
-    <a class="media-link" href={href} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectCover project={project} eager={eager} /></a>
-    <p class="product-entry__status"><span data-i18n-en={entry.ownershipEn}>{entry.ownership}</span><span aria-hidden="true"> · </span><span data-i18n-en={project.data.source}>{sourceZh[project.data.source]}</span><span aria-hidden="true"> · </span><span data-i18n-en={entry.stateEn}>{entry.state}</span></p>
-  </div>
   <div class="product-entry__work">
     {project.id === 'airjelly' ? <div class="product-scope">
       <p data-i18n-en="Core work">核心工作</p>
-      <span class="product-scope__brace" aria-hidden="true"></span>
+      <span class="product-scope__brace" aria-hidden="true">
+        <svg viewBox="0 0 36 100" preserveAspectRatio="none" focusable="false">
+          <path d="M29 25H21C15 25 13 29 13 36V39C13 45 10 49 4 50C10 51 13 55 13 61V64C13 71 15 75 21 75H29M25 22L29 25L25 28M25 72L29 75L25 78" vector-effect="non-scaling-stroke" />
+        </svg>
+      </span>
       <ul aria-label="核心工作" data-i18n-aria-en="Core work">
         <li><a href={`${href}#context-consumption`} data-i18n-en="Context Consumption">上下文消费</a></li>
         <li><a href={`${href}#monetization`} data-i18n-en="Monetization">商业化</a></li>
