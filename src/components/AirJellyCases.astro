@@ -28,7 +28,7 @@ const base = import.meta.env.BASE_URL;
 
       <figure class="case-media">
         <a href={`${base}${item.media.image.zh}`} data-i18n-href-en={`${base}${item.media.image.en}`} target="_blank" rel="noreferrer" aria-label="打开完整尺寸的界面图片" data-i18n-aria-en="Open the full-size interface image">
-          <img src={`${base}${item.media.image.zh}`} data-i18n-src-en={`${base}${item.media.image.en}`} alt={item.media.alt.zh} data-i18n-alt-en={item.media.alt.en} loading={index === 0 ? 'eager' : 'lazy'} />
+          <img width={item.media.width} height={item.media.height} src={`${base}${item.media.image.zh}`} data-i18n-src-en={`${base}${item.media.image.en}`} alt={item.media.alt.zh} data-i18n-alt-en={item.media.alt.en} loading={index === 0 ? 'eager' : 'lazy'} />
         </a>
         <figcaption>
           <span data-i18n-en={item.media.caption.en}>{item.media.caption.zh}</span>

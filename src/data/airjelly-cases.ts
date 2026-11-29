@@ -16,6 +16,8 @@ export interface AirJellyCase {
   role: CaseText;
   media: {
     image: CaseText;
+    width: number;
+    height: number;
     alt: CaseText;
     caption: CaseText;
     source: CaseText;
@@ -44,6 +46,8 @@ export const airjellyCases: AirJellyCase[] = [
       en: 'As one of the core product managers of AirJelly 2.0, I proposed and advanced the direction of bringing Context together for external Agents, and helped shape the 2.0 product system and feature plan. I translated situations into consumption rules and interactions, then worked with engineering on the paths for integration, source inspection, and user visibility.',
     },
     media: {
+      width: 1512,
+      height: 947,
       image: {
         zh: 'project-assets/airjelly-recall-demo.zh.webp',
         en: 'project-assets/airjelly-recall-demo.en.webp',
@@ -90,8 +94,8 @@ export const airjellyCases: AirJellyCase[] = [
       {
         title: { zh: '让用户能从消费记录回到来源', en: 'Let users trace consumption back to its source' },
         text: {
-          zh: '我把“用户知道哪些内容被消费”放进交互定义：可以查看召回记录、打开原始来源，并回到原对话继续核对。Agent 带回来的背景因此有可追溯的路径；用户判断是否相关时，也能直接查看原文。',
-          en: 'I included visibility of consumed Context in the interaction definition: inspect a recall record, open its original source, and return to the original conversation. That gives the background a traceable path and lets users read the source when judging relevance.',
+          zh: '我把“用户知道哪些内容被消费”作为产品定义的一部分。官网当前呈现了查看召回记录、检查来源和回到原对话的路径；沿记录核对原文，是我在消费可见性上关注的重点。',
+          en: 'I made visibility of consumed Context part of the product definition. The current website presents a path for viewing recall records, inspecting sources, and returning to the original conversation. Following a record back to the original text is a focus of my work on consumption visibility.',
         },
       },
     ],
@@ -145,6 +149,8 @@ export const airjellyCases: AirJellyCase[] = [
       en: 'I own monetization planning and delivery across plan entitlements, pricing and trials, credit rules, payments and subscriptions, and existing-user migration. The work runs from comparing options and coordinating reviews to cross-team implementation and release acceptance, including pricing-page communication and post-release entitlement checks.',
     },
     media: {
+      width: 1160,
+      height: 1210,
       image: { zh: 'project-assets/airjelly-pricing.zh.jpg', en: 'project-assets/airjelly-pricing.en.jpg' },
       alt: {
         zh: '2026 年 11 月 29 日的 AirJelly 官网定价页，选中年付，完整展示 Free、Plus、Pro、Max 四档套餐',
