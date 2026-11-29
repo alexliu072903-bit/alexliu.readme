@@ -1,61 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const highlights = {
-  "airjelly": [
-    {
-      "label": "产品体系设计",
-      "labelEn": "AirJelly 2.0 Product Architecture",
-      "text": "作为 AirJelly 2.0 核心产品经理之一，参与搭建以 Agent Context 与 Context Consumption 为核心的产品体系，将活动、任务、项目、关系与 Agent Session 组织为模块化体验，通过功能规划与优先级排序推动版本收敛。",
-      "textEn": "As one of the core PMs of AirJelly 2.0, helped shape its product system around Agent Context and Context Consumption; led feature planning and release prioritization."
-    },
-    {
-      "label": "为 Agent 整合 Context",
-      "labelEn": "Context for Agents",
-      "text": "提出并主导为外部 Agent 整合 Context 的方向，让 Codex、Claude Code 用上散落在不同应用与 Session 的工作背景；推进 Context 组装、相关性排序、范围与 Token Budget、访问控制、多实例选择和召回可见性的产品定义与底层链路，该方向已成为 AirJelly 产品定位的核心组成部分。",
-      "textEn": "Proposed and led Context integration for external Agents such as Codex and Claude Code. Drove product rules and workflows for composition, relevance ranking, budgeting, access control, instance selection, and recall visibility; this direction has become central to AirJelly's positioning."
-    },
-    {
-      "label": "商业化方案与交付",
-      "labelEn": "Monetization Design & Delivery",
-      "text": "负责定价、套餐权益、试用、积分、支付订阅与存量用户迁移，核实存量付费情况后确定迁移范围；按支付、试用、积分、权益和迁移拆分实施与验收条件，协调产品、设计、研发和运营推进定价页与应用内升级路径上线，并在发版后走查 Free 与付费身份的权益、跟进问题修复。",
-      "textEn": "Owned plan entitlements, pricing and trials, credits, payments/subscriptions, and existing-user migration. Verified existing payments before defining migration scope; coordinated implementation and acceptance across five workstreams, aligned pricing and in-app upgrade paths, and followed through on post-release entitlement checks and fixes."
-    },
-    {
-      "label": "跨职能产品规划",
-      "labelEn": "Cross-Functional Release Planning",
-      "text": "主持 Founder、Product、Design、Engineering 和 GTM 共 11 名成员参与的功能评议，结合用户反馈与可行性分析收敛约 20 个候选方向，为 Founder 最终决策提供依据，并推动团队对齐 2.0 发布范围。",
-      "textEn": "Led an 11-member cross-functional review of approximately 20 proposals, incorporating user feedback and feasibility assessment; supported the Founder's final decision and aligned the team on the 2.0 release scope."
-    }
-  ],
-  "emotional": [
-    {
-      "label": "Agent 体验研究",
-      "labelEn": "Agent Experience Research",
-      "text": "独立分析 35 款国内外 AI Agent 产品，梳理对话流程与交互链路；提出非技术用户的付费动机更可能来自身份认同而非单纯功能比较，并识别微信原生生成场景的潜在市场机会。",
-      "textEn": "Independently analyzed 35 AI Agent products, mapping conversation flows and interaction patterns; identified identity affiliation as a potential willingness-to-pay driver among non-technical users and surfaced WeChat-native generation as an underserved opportunity."
-    },
-    {
-      "label": "Blink Vibe Test - 海外消费产品 0→1",
-      "labelEn": "Blink Vibe Test",
-      "text": "独立完成 PRD、全栈开发及 Railway 三服务部署，上线俄语与英语双语版本，面向俄罗斯及英语用户进行早期产品验证。",
-      "textEn": "Independently delivered a bilingual Russian/English product from PRD through full-stack development and Railway deployment, enabling early validation with users in Russia and English-speaking communities."
-    }
-  ],
-  "resume": [
-    {
-      "label": "用户洞察与产品闭环",
-      "labelEn": "User Insight & Product Loop",
-      "text": "识别用户自行使用 AI 修改简历时缺少结构化 JD 匹配的问题，独立设计 JD 图片 OCR、简历结构解析、修改前后 Diff 对比及中英文 Word 导出的完整产品流程。",
-      "textEn": "Identified the gap between self-service AI resume editing and structured JD-resume alignment; independently designed a complete workflow covering JD image OCR, resume structure parsing, Diff comparison, and bilingual Word export."
-    },
-    {
-      "label": "GTM 冷启动验证",
-      "labelEn": "GTM Cold-Start Validation",
-      "text": "两篇小红书内容累计获得约 5 万浏览、5,000 点赞和 2,500 收藏，并为产品网站带来 519 名独立访客，平均停留约 3 分钟。",
-      "textEn": "Two Xiaohongshu posts generated approximately 50,000 views, 5,000 likes, and 2,500 saves, driving 519 unique visitors to the product website with an average session duration of approximately three minutes."
-    }
-  ]
-};
+
 ---
 
 <BaseLayout title="About — Alex Liu" description="柳锦鸿（Alex Liu）的经历、教育、技能与联系方式。" descriptionEn="Experience, education, skills, and contact information for Jinhong (Alex) Liu." pageClass="about-page">
@@ -77,27 +22,43 @@ const highlights = {
 
   </section>
 
-  <section class="about-resume" aria-labelledby="experience-heading">
+  <section class="about-resume about-resume--visual" aria-labelledby="experience-heading">
     <header class="about-resume__head"><h2 id="experience-heading" data-i18n-en="Experience">实习经历</h2></header>
-    <div class="about-resume__list">
-      <article class="about-entry">
-        <div class="about-entry__top"><div><h3>Low Entropy AI · AirJelly</h3><p data-i18n-en="5Y Capital-backed Beijing AI startup · AI Product Manager Intern · One of the core product managers of AirJelly 2.0">五源资本投资的北京 AI 初创 · AI 产品经理实习生 · AirJelly 2.0 核心产品经理之一</p></div><time datetime="2026-05" data-i18n-en="May 2026 - Present">2026.05 - 至今</time></div>
-        {highlights.airjelly.map(item => <p class="about-entry__highlight"><strong data-i18n-en={`${item.labelEn}: `}>{item.label}：</strong><span data-i18n-en={item.textEn}>{item.text}</span></p>)}
-        <div class="project-links"><a class="text-link" href={`${import.meta.env.BASE_URL}projects/airjelly/#context-consumption`}><span>Context Consumption</span><span aria-hidden="true">→</span></a><a class="text-link" href={`${import.meta.env.BASE_URL}projects/airjelly/#monetization`}><span data-i18n-en="Monetization case">商业化案例</span><span aria-hidden="true">→</span></a></div>
+    <div class="about-visual-grid">
+      <article class="about-visual-entry">
+        <a class="about-visual-entry__image" href={`${import.meta.env.BASE_URL}projects/airjelly/`} aria-label="查看 AirJelly 项目" data-i18n-aria-en="Explore the AirJelly project">
+          <img src={`${import.meta.env.BASE_URL}project-assets/about-airjelly-editorial-jellyfish.webp`} width="1670" height="941" alt="蓝色水母用触须选择中间的套餐并拿起支付卡，左侧工作材料进入 Agent 终端，底部是一体的蓝色纸面结构" data-i18n-alt-en="A cyan paper jellyfish selects the middle plan and holds a payment card with its tentacles, beside work materials entering an Agent terminal on one shared cyan surface" loading="eager" />
+        </a>
+        <div class="about-visual-entry__meta">
+          <h3><a href={`${import.meta.env.BASE_URL}projects/airjelly/`}>Low Entropy AI · AirJelly <span aria-hidden="true">→</span></a></h3>
+          <p data-i18n-en="AI Product Manager Intern">AI 产品经理实习生</p>
+          <time datetime="2026-05" data-i18n-en="May 2026 - Present">2026.05 - 至今</time>
+        </div>
       </article>
-      <article class="about-entry">
-        <div class="about-entry__top"><div><h3>Emotional Byte AI Inc.</h3><p data-i18n-en="U.S. AI startup · AI Research Intern">美国 AI 初创 · AI 研究实习生</p></div><time datetime="2026-02" data-i18n-en="Feb 2026 - Apr 2026">2026.02 - 2026.04</time></div>
-        {highlights.emotional.map(item => <p class="about-entry__highlight"><strong data-i18n-en={`${item.labelEn}: `}>{item.label}：</strong><span data-i18n-en={item.textEn}>{item.text}</span></p>)}
+      <article class="about-visual-entry">
+        <a class="about-visual-entry__image" href={`${import.meta.env.BASE_URL}projects/tg-miniapp-fastbuild/`} aria-label="查看 Emotional Byte 的 Telegram 项目" data-i18n-aria-en="Explore the Telegram project from Emotional Byte">
+          <img src={`${import.meta.env.BASE_URL}project-assets/about-emotional-byte-editorial.webp`} width="1672" height="941" alt="研究册中的纸页折成蓝色纸飞机，抵达带有对话纸片的手机" data-i18n-alt-en="A sheet from a research folio folds into a cyan paper airplane and reaches a phone with paper speech bubbles" loading="eager" />
+        </a>
+        <div class="about-visual-entry__meta">
+          <h3><a href={`${import.meta.env.BASE_URL}projects/tg-miniapp-fastbuild/`}>Emotional Byte AI <span aria-hidden="true">→</span></a></h3>
+          <p data-i18n-en="AI Research Intern">AI 研究实习生</p>
+          <time datetime="2026-02" data-i18n-en="Feb 2026 - Apr 2026">2026.02 - 2026.04</time>
+        </div>
       </article>
     </div>
   </section>
 
-  <section class="about-resume" aria-labelledby="projects-heading">
+  <section class="about-resume about-resume--visual" aria-labelledby="projects-heading">
     <header class="about-resume__head"><h2 id="projects-heading" data-i18n-en="Projects">项目经历</h2></header>
-    <article class="about-entry about-entry--single">
-      <div class="about-entry__top"><div><h3>Resume.AI</h3><p data-i18n-en="AI-Powered Resume Rewriting Tool · Independent Design &amp; Development">AI 简历重写工具 · 独立设计与开发</p></div><time datetime="2026-04" data-i18n-en="Apr 2026 - Aug 2026">2026.04 - 2026.08</time></div>
-      {highlights.resume.map(item => <p class="about-entry__highlight"><strong data-i18n-en={`${item.labelEn}: `}>{item.label}：</strong><span data-i18n-en={item.textEn}>{item.text}</span></p>)}
-      <div class="project-links"><a class="text-link" href={`${import.meta.env.BASE_URL}projects/resume-ai/`}><span data-i18n-en="View project">查看项目</span><span aria-hidden="true">→</span></a></div>
+    <article class="about-visual-entry about-visual-entry--project">
+      <a class="about-visual-entry__image" href={`${import.meta.env.BASE_URL}projects/resume-ai/`} aria-label="查看 Resume.AI 项目" data-i18n-aria-en="Explore the Resume.AI project">
+        <img src={`${import.meta.env.BASE_URL}project-assets/about-resume-ai-editorial-woman.webp`} width="1672" height="941" alt="一位女性把经历册中选出的材料放进蓝框简历，并掀开对照纸检查修改，旁边有岗位说明" data-i18n-alt-en="A woman selects material from an experience folio for a cyan-framed resume and lifts a comparison sheet to review changes beside a job brief" loading="lazy" />
+      </a>
+      <div class="about-visual-entry__meta">
+        <h3><a href={`${import.meta.env.BASE_URL}projects/resume-ai/`}>Resume.AI <span aria-hidden="true">→</span></a></h3>
+        <p data-i18n-en="Independent Design &amp; Development">独立设计与开发</p>
+        <time datetime="2026-04" data-i18n-en="Apr 2026 - Aug 2026">2026.04 - 2026.08</time>
+      </div>
     </article>
   </section>
 
@@ -146,6 +107,21 @@ const highlights = {
 </BaseLayout>
 
 <style>
-  .about-entry__highlight + .about-entry__highlight { margin-top: .75rem; }
-  .about-entry__highlight strong { color: var(--ink); font-weight: 550; }
+  .about-visual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .about-visual-entry { min-width: 0; }
+  .about-visual-entry__image { display: block; overflow: hidden; border-radius: 8px; background: var(--soft); }
+  .about-visual-entry__image img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .about-visual-entry__meta { padding-top: 1rem; }
+  .about-visual-entry h3 { margin: 0 0 .3rem; font-size: 1.05rem; line-height: 1.45; }
+  .about-visual-entry h3 a { text-decoration: none; }
+  .about-visual-entry h3 a:hover { color: var(--accent); }
+  .about-visual-entry h3 span { margin-left: .35rem; }
+  .about-visual-entry p { margin: 0 0 .25rem; color: var(--muted); font-size: .9rem; }
+  .about-visual-entry time { color: var(--muted); font-size: .83rem; }
+  .about-visual-entry--project { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 2rem; }
+  .about-visual-entry--project .about-visual-entry__meta { padding-top: 0; }
+  @media (max-width: 760px) {
+    .about-visual-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-visual-entry--project { grid-template-columns: 1fr; gap: 1rem; }
+  }
 </style>
