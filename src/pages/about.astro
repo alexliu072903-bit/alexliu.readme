@@ -1,5 +1,10 @@
 ---
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectFeedback from '../components/ProjectFeedback.astro';
+
+const resume = await getEntry('projects', 'resume-ai');
+const feedback = resume && !resume.data.draft ? resume.data.xiaohongshu : undefined;
 
 ---
 
@@ -34,6 +39,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </a>
         <div class="about-visual-entry__meta">
           <h3><a href={`${import.meta.env.BASE_URL}projects/airjelly/`}>Low Entropy AI · AirJelly <span aria-hidden="true">→</span></a></h3>
+          <p class="about-outcome" data-i18n-en="I led work on context sharing with external agents and oversaw the design and launch of AirJelly’s subscription plans.">我推动 AirJelly 向外部 Agent 提供工作背景，并负责订阅套餐的设计与上线。</p>
           <p data-i18n-en="AI Product Manager Intern">AI 产品经理实习生</p>
           <time datetime="2026-05" data-i18n-en="May 2026 - Present">2026.05 - 至今</time>
         </div>
@@ -44,6 +50,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </a>
         <div class="about-visual-entry__meta">
           <h3><a href={`${import.meta.env.BASE_URL}projects/tg-miniapp-fastbuild/`}>Emotional Byte AI <span aria-hidden="true">→</span></a></h3>
+          <p class="about-outcome" data-i18n-en="I shipped Blink Vibe Test in English and Russian on Telegram and later turned the deployment steps into an open-source Skill.">我独立交付了英俄双语 Telegram 小程序 Blink Vibe Test，后来把部署经验整理成开源 Skill。</p>
           <p data-i18n-en="AI Research Intern">AI 研究实习生</p>
           <time datetime="2026-02" data-i18n-en="Feb 2026 - Apr 2026">2026.02 - 2026.04</time>
         </div>
@@ -59,7 +66,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </a>
       <div class="about-visual-entry__meta">
         <h3><a href={`${import.meta.env.BASE_URL}projects/resume-ai/`}>Resume.AI <span aria-hidden="true">→</span></a></h3>
-        <p data-i18n-en="Independent Design &amp; Development">独立设计与开发</p>
+        <p class="about-outcome" data-i18n-en="I designed and built a resume editor that tailors a resume to a job using only the experience the applicant selects.">我独立设计并开发了简历编辑器，让 AI 根据求职者选定的真实经历，针对岗位改写简历。</p>
+        {feedback && <ProjectFeedback feedback={feedback} compact />}
         <time datetime="2026-04" data-i18n-en="Apr 2026 - Aug 2026">2026.04 - 2026.08</time>
       </div>
     </article>
@@ -120,6 +128,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .about-visual-entry h3 a:hover { color: var(--accent); }
   .about-visual-entry h3 span { margin-left: .35rem; }
   .about-visual-entry p { margin: 0 0 .25rem; color: var(--muted); font-size: .9rem; }
+  .about-visual-entry .about-outcome { color: var(--ink); font-size: 1rem; margin: .55rem 0 .75rem; }
   .about-visual-entry time { color: var(--muted); font-size: .83rem; }
   .about-visual-entry--project { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 2rem; }
   .about-visual-entry--project .about-visual-entry__meta { padding-top: 0; }

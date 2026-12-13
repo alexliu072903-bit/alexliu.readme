@@ -109,6 +109,11 @@ const projects = defineCollection({
       })).min(1).optional(),
       readmeSteps: z.array(z.string()).optional(),
     }).optional(),
+    example: z.object({
+      title: z.string(),
+      titleEn: z.string(),
+      source: z.url(),
+    }).optional(),
     problem: z.string(),
     contribution: z.string(),
     current: z.string(),

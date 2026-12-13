@@ -11,7 +11,6 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 const selected = ['airjelly', 'resume-ai', 'cairn-context'].map(id => projects.find(p => p.id === id)!);
 const tools = ['tg-miniapp-fastbuild', 'obsidian-ai-starter', 'obsidian-git-sync'].map(id => projects.find(project => project.id === id)!).filter(Boolean);
 const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort((a,b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()).slice(0,2);
-const cairnSummary = { zh: '项目决定留在自己的仓库。先用已有 Context，不足时浏览索引，再打开相关原文；需要限定主题时才使用可校验的 brief。', en: 'Project decisions stay in your own repository. Use existing Context first; when it is insufficient, browse the index and open relevant originals. Verifiable briefs are available for focused topics.' };
 ---
 <BaseLayout title="Alex Liu — AI Product Manager" description="Alex Liu 做 AI 产品，关注 Agent Context、产品架构与 0→1 交付。" descriptionEn="AI product work by Alex Liu, focused on Agent Context, product architecture, and building from zero." pageClass="home-page">
   <section class="home-intro">
@@ -35,7 +34,7 @@ const cairnSummary = { zh: '项目决定留在自己的仓库。先用已有 Con
       : <article class="work-feature work-feature--cairn-context">
         <header class="work-feature__heading"><ProjectStatus project={project} /><h2><a href={`${base}projects/${project.id}/`}>{project.data.title}</a></h2><p class="work-feature__role" data-i18n-en="Open-source protocol · Claude Code, Codex, and other Agents">开源协议 · Claude Code、Codex 与其他 Agent</p></header>
         <div class="work-feature__evidence"><a class="media-link" href={`${base}projects/${project.id}/`} aria-label={`查看 ${project.data.title}`} data-i18n-aria-en={`Explore ${project.data.title}`}><ProjectCover project={project} /></a></div>
-        <div class="work-feature__summary"><p data-i18n-en={cairnSummary.en}>{cairnSummary.zh}</p><a class="text-link" href={`${base}projects/${project.id}/`}><span data-i18n-en="Explore the project">查看项目</span><span aria-hidden="true">→</span></a></div>
+        <div class="work-feature__summary"><p data-i18n-en={project.data.en?.description}>{project.data.description}</p><a class="text-link" href={`${base}projects/${project.id}/`}><span data-i18n-en="Explore the project">查看项目</span><span aria-hidden="true">→</span></a></div>
       </article>)}
   </section>
   <section class="home-tools section-space">

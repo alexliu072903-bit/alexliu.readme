@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL;
     {products.map((project, index) => <ProductEntry project={project} eager={index === 0} />)}
   </section>
   <section id="open-source" class="catalogue-open-source section-space">
-    <header class="section-head"><div><h2 data-i18n-en="Open source">开源项目与 Skills</h2><p data-i18n-en="Decision memory, deployment, and tools for a local knowledge base.">决定记忆、部署经验，以及围绕本地知识库的工具。</p></div><span class="meta" data-i18n-en={`${openSource.length} projects`}>{openSource.length} 项</span></header>
+    <header class="section-head"><div><h2 data-i18n-en="Open source">开源项目与 Skills</h2><p data-i18n-en="Tools for recalling decisions, deploying mini apps and working with local notes.">找回项目决定、部署小程序，以及管理本地笔记的工具。</p></div><span class="meta" data-i18n-en={`${openSource.length} projects`}>{openSource.length} 项</span></header>
     {featured && <article class="open-source-feature">
       <a class="media-link" href={`${base}projects/${featured.id}/`} aria-label={`查看 ${featured.data.title}`} data-i18n-aria-en={`Explore ${featured.data.title}`}><ProjectCover project={featured} /></a>
       <div class="open-source-feature__copy">

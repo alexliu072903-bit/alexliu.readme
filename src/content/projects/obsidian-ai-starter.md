@@ -1,6 +1,6 @@
 ---
 title: Obsidian AI Starter
-description: 一套可重复的安装脚本，把 Pi coding agent 接进已有的 Obsidian vault，支持 Windows 和 macOS。
+description: "在已有的 Obsidian 笔记库里打开 Pi 对话面板，查找笔记、整理内容，把对话存回 Markdown。"
 year: 2026
 category: 开源工具
 type: Setup
@@ -19,24 +19,28 @@ evidenceCaption: 公开 GitHub 仓库：安装脚本、固定版本、跨平台 
 problem: 本地 Agent 的集成常常卡在依赖、插件构建和跨平台差异上。
 contribution: 把 Pi Agent 接入 Obsidian 的过程做成可重复、失败时会停止的安装脚本。
 current: "MIT 开源，支持 Windows 10/11 和 macOS；插件和设置完整准备后再发布，保留自定义设置与现有 Git 分支/ref。Linux 与移动端不在支持范围。"
+example:
+  title: "找回上周的访谈笔记"
+  titleEn: "Find last week’s interview notes"
+  source: https://github.com/alexliu072903-bit/obsidian-ai-starter#finish-in-obsidian
 brief:
-  - label: 场景
-    text: 想在自己的 Obsidian vault 里和 Pi agent 对话，但不想自己处理 Node、插件构建和平台差异。
-  - label: 做法
-    text: 检查环境并安装固定版本的 Pi 与插件；补丁、构建和设置合并全部完成后，再把完整候选发布到 vault，保留原有自定义设置。
-  - label: 现状
-    text: "MIT 开源；模型账号或 API key 由你自己提供。普通发布失败保留恢复路径，可选备份保留现有分支与 ref，并在 Git 写入前预览和确认。"
+  - label: "准备"
+    text: "在 macOS 或 Windows 10/11 上安装，需自备模型账号或 API 密钥。脚本保留自定义设置。"
+  - label: "第一次提问"
+    text: "完成安装、启用插件并登录后，从命令面板运行 Pi: Open chat，输入「找出上周的访谈笔记，总结反复出现的问题」。"
+  - label: "回看对话"
+    text: "在笔记库的 Pi-Sessions/ 文件夹里打开这次对话的 Markdown 副本。"
 en:
-  description: A repeatable installer that brings the Pi coding agent into an existing Obsidian vault on Windows and macOS.
+  description: "Chat with Pi inside your existing Obsidian vault. Find and summarize notes, then keep the conversation in Markdown."
   imageAlt: The public Obsidian AI Starter GitHub repository, with cross-platform installers, patches, tests, and setup docs
   evidenceCaption: The public repository. Installers, pinned versions, cross-platform patches, and setup notes can all be inspected.
   brief:
-    - label: Situation
-      text: You want to chat with the Pi agent inside your own Obsidian vault without handling Node, plugin builds, and platform differences yourself.
-    - label: What it does
-      text: The installer checks the environment and pinned components, then completes patching, building, and settings merge before publishing the full candidate into the vault, preserving custom settings.
-    - label: Status
-      text: "MIT licensed; you provide your own model account or API key. Ordinary publication failures have a recovery path. Optional backup preserves existing branches and refs, with preview and confirmation before Git writes."
+    - label: "Setup"
+      text: "Use Obsidian Desktop on macOS or Windows 10/11 with your own model account or API key. The installer preserves custom settings."
+    - label: "First prompt"
+      text: "After setup and sign-in, run “Pi: Open chat” from the command palette. Ask “Find last week’s interview notes and summarize the recurring issues.”"
+    - label: "Find the chat"
+      text: "Open Pi-Sessions/ in your vault to read the Markdown copy of the conversation."
   sections:
     - heading: The problem
       paragraphs:
@@ -77,11 +81,11 @@ readme:
     - 在 Obsidian 中启用 Pi plugin，并在 Command line interface 里选择 Register for PATH。
     - 运行 pi 完成登录，再从 Command Palette 打开 Pi chat。
 links:
-  - label: 查看源码仓库
-    labelEn: View source repository
+  - label: 源码
+    labelEn: GitHub
     url: https://github.com/alexliu072903-bit/obsidian-ai-starter
-  - label: "本次更新 PR #2"
-    labelEn: "View update PR #2"
+  - label: "PR #2"
+    labelEn: "PR #2"
     url: https://github.com/alexliu072903-bit/obsidian-ai-starter/pull/2
 ---
 ## 问题

@@ -1,6 +1,6 @@
 ---
 title: Cairn Context
-description: 把已确认的项目决定留在自己的仓库；先用已有 Context，不足时从索引找到相关原文。
+description: "换了 Agent，仍能找回项目里已确认的决定，核对原文和适用范围。决定保存在你自己的仓库里。"
 year: 2026
 category: 开源工具
 type: Protocol
@@ -24,26 +24,30 @@ evidenceCaption: "公开 GitHub 仓库截图。当前读取流程和安装方式
 problem: 新的 Agent session 不知道项目已经决定过什么，容易重复解释，或沿用已经变化的判断。
 contribution: 设计决定记忆与按需读取的合同、修订和纠错路径，以及公开 Skill 与私人决定仓库的边界。
 current: "MIT 开源，普通召回以索引到原文为默认路径，主题 brief 按需使用；保留快照校验、Writer、revision 与恢复合同。"
+example:
+  title: "企业合同也要按年付费吗？"
+  titleEn: "Does annual billing apply to enterprise contracts?"
+  source: https://github.com/alexliu072903-bit/cairn-context#durable-decision-contract
 brief:
-  - label: 场景
-    text: 切换 Agent 或开新 session 后，要找回当前任务需要的已确认决定，并核对原文的适用范围与历史。
-  - label: 做法
-    text: 已有 Context 足够就直接使用；否则检查索引状态，浏览当前索引或 list，再 get 相关原文。L2 主题 brief 只在有用或明确要求时使用，复用前仍需校验新鲜度。
-  - label: 现状与边界
-    text: "索引缺失或过期时只读回退，不自动重建、恢复或升级；空索引或空 brief 不代表没有相关决定。不提供语义检索或自动学习。"
+  - label: "结论"
+    text: "示例记录要求付费套餐按年计费，但明确排除了企业合同。"
+  - label: "核对原文"
+    text: "新会话里如果缺少这段背景，Agent 可以从决定索引找到定价记录，核对适用范围和例外。"
+  - label: "索引过期时"
+    text: "改为只读查找原始记录。查不到时保留疑问，不自动重建索引。"
 en:
-  description: Keep confirmed project decisions in your own repository. Use existing Context first; when it is insufficient, follow the index to relevant originals.
+  description: "Switch agents without losing past decisions. Check the original record and its scope in your own repository."
   imageAlt: A screenshot of the public Cairn Context GitHub repository, showing the Skill, installer, template, and bilingual README
   evidenceCaption: "Public repository screenshot. The README describes current recall and installation; identity, project state, and decisions stay in the user's own repository."
   illustrationAlt: High-level Cairn Context diagram showing project decisions in a repository, relevant Context entering a session, and corrections retained in revision history
   illustrationCaption: High-level relationships. Decisions and revisions stay in the user's repository, and tasks follow the index to relevant originals. L2 briefs are optional; the image does not mean every task traverses three layers.
   brief:
-    - label: Situation
-      text: After switching Agents or opening a session, recover the confirmed decisions needed for the task and check their original scope and history.
-    - label: Approach
-      text: Reuse sufficient current Context; otherwise check index status, browse the current index or list, then get relevant originals. A focused L2 brief is used only when useful or requested, and still needs a freshness check before reuse.
-    - label: Status and limits
-      text: "Missing or stale indexes use read-only fallback, without automatic reindexing, recovery, or upgrades. An empty index or brief does not prove that no relevant decision exists. There is no semantic retrieval or automatic learning."
+    - label: "Answer"
+      text: "The sample decision requires annual billing for paid plans and explicitly excludes enterprise contracts."
+    - label: "Source"
+      text: "If a new session lacks this context, the agent can follow the decision index to the pricing record and check its scope and exclusions."
+    - label: "Stale index"
+      text: "Fall back to a read-only lookup. Leave the question open if the record is missing. The index is not rebuilt automatically."
   sections:
     - heading: Why keep decision memory
       paragraphs:
@@ -80,11 +84,11 @@ readme:
     - 当前 Context 足够就直接使用，否则检查索引状态，经索引或 list 找到相关原文并 get。
     - 主题 brief 只在需要时使用，复用前校验新鲜度；写入仍遵守明确确认与 revision 合同。
 links:
-  - label: 查看源码仓库
-    labelEn: View source repository
+  - label: 源码
+    labelEn: GitHub
     url: https://github.com/alexliu072903-bit/cairn-context
-  - label: "本次更新 PR #6"
-    labelEn: "View update PR #6"
+  - label: "PR #6"
+    labelEn: "PR #6"
     url: https://github.com/alexliu072903-bit/cairn-context/pull/6
 ---
 ## 为什么要保留决定记忆

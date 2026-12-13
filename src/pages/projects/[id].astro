@@ -20,13 +20,26 @@ const brief = d.brief ?? [{ label: '解决什么', text: d.problem }, { label: '
 const linkEn = (url: string) => new URL(url).hostname === 'github.com' ? 'View on GitHub' : project.id === 'airjelly' ? 'Visit the AirJelly website' : 'Visit project';
 ---
 <BaseLayout title={`${d.title} — Alex Liu`} description={d.description} descriptionEn={en?.description} pageClass="project-page">
-  <article class:list={['project-detail', { 'project-detail--evidence': d.xiaohongshu || project.id === 'airjelly' }]}>
+  <article class:list={['project-detail', { 'project-detail--evidence': d.example || d.xiaohongshu || project.id === 'airjelly' }]}>
     <a class="back-link" href={`${base}projects/`} data-i18n-en="← All projects">← 全部项目</a>
     <header class="project-header">
       <div class="project-header__meta"><span data-i18n-en={categoryEn[d.category]}>{d.category}</span><span>{d.year}</span><ProjectStatus project={project} /></div>
       <h1>{d.title}</h1>
       <p class="lede" data-i18n-en={en?.description}>{d.description}</p>
-      {d.links.length > 0 && <div class="project-links">{d.links.map(link => <a class="text-link" href={link.url} target="_blank" rel="noreferrer"><span data-i18n-en={link.labelEn ?? linkEn(link.url)}>{link.label}</span><span aria-hidden="true">↗</span></a>)}</div>}
+      {d.links.length > 0 && (
+        <div class="project-links">
+          {d.example && d.readme && (
+            <a class="text-link" href={d.readme.url} target="_blank" rel="noreferrer">
+              <span data-i18n-en="Install">安装指南</span><span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {d.links.map(link => (
+            <a class="text-link" href={link.url} target="_blank" rel="noreferrer">
+              <span data-i18n-en={link.labelEn ?? linkEn(link.url)}>{link.label}</span><span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      )}
     </header>
     {project.id === 'airjelly' ? <>
       <AirJellyCases />
@@ -34,9 +47,29 @@ const linkEn = (url: string) => new URL(url).hostname === 'github.com' ? 'View o
     </> : <>
     {d.xiaohongshu && <ProjectFeedback feedback={d.xiaohongshu} />}
     {d.xiaohongshu && d.image && <ProjectMedia project={project} fullSize />}
-    <section class="project-brief" aria-label="项目概览" data-i18n-aria-en="Project overview">
-      {brief.map((row, i) => <div class="project-brief__row"><h2 data-i18n-en={en?.brief[i]?.label}>{row.label}</h2><p data-i18n-en={en?.brief[i]?.text}>{row.text}</p></div>)}
-    </section>
+    {d.example ? (
+      <section class="project-example" aria-labelledby="example-title">
+        <header>
+          <p class="eyeline" data-i18n-en="Usage example">使用示例</p>
+          <h2 id="example-title" data-i18n-en={d.example.titleEn}>{d.example.title}</h2>
+          <a class="text-link" href={d.example.source} target="_blank" rel="noreferrer">
+            <span data-i18n-en="See the README example">查看 README 示例</span><span aria-hidden="true">↗</span>
+          </a>
+        </header>
+        <dl>
+          {brief.map((row, i) => (
+            <div>
+              <dt data-i18n-en={en?.brief[i]?.label}>{row.label}</dt>
+              <dd data-i18n-en={en?.brief[i]?.text}>{row.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ) : (
+      <section class="project-brief" aria-label="项目概览" data-i18n-aria-en="Project overview">
+        {brief.map((row, i) => <div class="project-brief__row"><h2 data-i18n-en={en?.brief[i]?.label}>{row.label}</h2><p data-i18n-en={en?.brief[i]?.text}>{row.text}</p></div>)}
+      </section>
+    )}
     {!d.xiaohongshu && d.image && <ProjectMedia project={project} eager fullSize />}
     {!d.image && <aside class="source-evidence"><p data-i18n-en="Public source">公开源码</p>{d.links.map(link => <a class="text-link" href={link.url} target="_blank" rel="noreferrer"><span data-i18n-en={link.labelEn ?? linkEn(link.url)}>{link.label}</span><span aria-hidden="true">↗</span></a>)}</aside>}
     {d.illustration && <section class="mechanism-section"><h2 data-i18n-en="How it works">机制说明</h2><ProjectMedia project={project} diagram fullSize /></section>}

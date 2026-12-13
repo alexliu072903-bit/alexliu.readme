@@ -1,6 +1,6 @@
 ---
 title: Obsidian Git Sync
-description: 由 Claude Code、Codex 等 Agent 调用的 Obsidian 同步 Skill；先决定哪些文件夹可以离开本地，再同步到 GitHub。
+description: "让 Agent 只同步你选定的 Obsidian 文件夹，推送到 GitHub 前先预览范围。"
 year: 2026
 category: Skill
 type: Skill
@@ -19,24 +19,28 @@ evidenceCaption: 公开 GitHub 仓库：Skill 文件、双平台脚本和 allowl
 problem: 自动同步整个 vault 很方便，也可能把私人内容一起传上去。
 contribution: 把 Git 初始化和同步封装成支持预览、备份和 allowlist 的 Agent Skill。
 current: "MIT 开源，提供 Windows/macOS 全量与指定文件夹模式；写入前先核对范围与可达历史，保护现有分支、staging、origin 和 ignore 规则。"
+example:
+  title: "只同步 SKILL 和 daily 两个文件夹"
+  titleEn: "Sync only the SKILL and daily folders"
+  source: https://github.com/alexliu072903-bit/obsidian-git-sync-skill#run-it-yourself
 brief:
-  - label: 场景
-    text: 想把 Obsidian vault 同步到 GitHub，又需要先决定哪些内容可以上传。
-  - label: 做法
-    text: 先只读检查 Git 根、分支、staging、origin、所选路径与可达历史，再展示计划；执行时保留用户 ignore 规则，并核对实际 staged 集合。
-  - label: 现状
-    text: "MIT 开源，Claude Code、Codex 等 Agent 可调用；支持 macOS 与 Windows。push 失败保留本地 commit 供重试，已有历史不会被自动清洗。"
+  - label: "目标仓库"
+    text: "you/obsidian-notes（示例空仓库）。先运行只读预览，确认前不写入、不推送。"
+  - label: "同步范围"
+    text: "仅选中 SKILL/ 和 daily/，提交时还会包含 .gitignore。其他笔记目录、.obsidian/ 和 .trash/ 都排除在外。"
+  - label: "何时中止"
+    text: "如果待推送分支的历史中包含范围外的笔记，同步会中止。修改忽略规则无法清除历史记录。"
 en:
-  description: An Obsidian sync Skill for Claude Code, Codex, and other Agents. Choose which folders may leave your machine before syncing to GitHub.
+  description: "Ask your agent to sync selected Obsidian folders to GitHub. Preview what will leave your device first."
   imageAlt: The public Obsidian Git Sync Skill repository, with Windows and macOS scripts, bilingual docs, and the Skill file
   evidenceCaption: The public repository. The Skill file, the two platform scripts, and the allowlist approach can all be inspected.
   brief:
-    - label: Situation
-      text: You want to sync an Obsidian vault to GitHub but need to decide first what may be uploaded.
-    - label: What it does
-      text: Read-only preflight checks the Git root, branch, staging, origin, selected paths, and reachable history before presenting the plan. Execution preserves user ignore rules and checks the actual staged set.
-    - label: Status
-      text: "MIT licensed, for Claude Code, Codex, and other Agents on macOS and Windows. Failed pushes retain the local commit for retry; existing history is never automatically cleaned."
+    - label: "Destination"
+      text: "you/obsidian-notes is an example empty repository. A dry run makes no changes and pushes nothing."
+    - label: "Included"
+      text: "SKILL/ and daily/ are selected. The commit also includes .gitignore. Other note folders, .obsidian/ and .trash/ are excluded."
+    - label: "When it stops"
+      text: "Sync stops if the branch history contains notes outside the selection. Ignore rules cannot erase prior commits."
   sections:
     - heading: The problem
       paragraphs:
@@ -61,17 +65,17 @@ en:
     - Ask the Agent to sync the vault, supplying the intended remote and full or selected-folder scope; review the plan before execution.
     - Inspect preflight results, scope, and reachable history before approving execution; a failed push retains the local commit for retry.
 readme:
-  url: https://github.com/alexliu072903-bit/obsidian-git-sync-skill#usage
+  url: https://github.com/alexliu072903-bit/obsidian-git-sync-skill#install
   steps:
     - "按 main README 安装到 Claude Code、Codex 或其他 host 的 skills 目录。"
     - 向 Agent 提供 vault、目标仓库与全量或指定文件夹范围，执行前先查看计划。
     - 批准执行前检查 preflight 结果、范围与可达历史；push 失败时保留本地 commit 供重试。
 links:
-  - label: 查看源码仓库
-    labelEn: View source repository
+  - label: 源码
+    labelEn: GitHub
     url: https://github.com/alexliu072903-bit/obsidian-git-sync-skill
-  - label: "本次更新 PR #2"
-    labelEn: "View update PR #2"
+  - label: "PR #2"
+    labelEn: "PR #2"
     url: https://github.com/alexliu072903-bit/obsidian-git-sync-skill/pull/2
 ---
 ## 问题
