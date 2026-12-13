@@ -2,15 +2,16 @@
 import { Play } from '@lucide/astro';
 
 const media = `${import.meta.env.BASE_URL}film/`;
-const title = ['那场雨，', '落进了我的曲子里'];
+const title = '那场雨，落进了我的曲子里';
 const titleEn = 'The Rain in My Song';
 ---
 
-<section class="short-film section-space" id="film" aria-labelledby="film-title">
+<section class="short-film" id="film" aria-labelledby="philosophy-title">
   <div>
-    <p class="meta"><span data-i18n-en="Short film">短片</span> · <time datetime="PT1M2S">01:02</time></p>
-    <h2 id="film-title"><span data-i18n-en={titleEn}>{title[0]}</span><span data-language-hidden="en">{title[1]}</span></h2>
-    <p class="film-intro" data-i18n-en="I want to know more and have less to remember. What could I create with that space?">我想知道得越多越好，又想少记一点。腾出来的心思，能拿来创造什么？</p>
+    <p class="eyeline" data-i18n-en="My product philosophy">我的产品哲学</p>
+    <h2 id="philosophy-title" data-i18n-en="Make room to create.">把心思留给创造。</h2>
+    <p class="film-intro" data-i18n-en="I want people to draw on more knowledge without having to keep it all in their heads.">我希望人能够调动更多的知识，同时拥有更轻盈的大脑。</p>
+    <p class="meta"><span id="film-title" data-i18n-en={titleEn}>{title}</span> · <time datetime="PT1M2S">01:02</time></p>
   </div>
   <div class="film-player">
     <video
@@ -22,7 +23,7 @@ const titleEn = 'The Rain in My Song';
       <track kind="captions" src={`${media}rain-zh.vtt`} srclang="zh-CN" label="中文" />
       <track kind="captions" src={`${media}rain-en.vtt`} srclang="en" label="English" />
     </video>
-    <button type="button" hidden aria-label={`播放短片《${title.join('')}》`} data-i18n-aria-en={`Play ${titleEn}`}>
+    <button type="button" hidden aria-label={`播放短片《${title}》`} data-i18n-aria-en={`Play ${titleEn}`}>
       <Play aria-hidden="true" fill="currentColor" size={28} />
     </button>
   </div>
@@ -57,11 +58,11 @@ const titleEn = 'The Rain in My Song';
     align-items: center;
     gap: 1.5rem clamp(2rem, 5vw, 4rem);
     border-top: 1px solid var(--line);
-    padding-top: clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(2rem, 4vw, 3rem);
   }
-  .meta { margin-bottom: .8rem; }
+  .eyeline { margin-bottom: .8rem; color: var(--accent); font-weight: 600; }
+  .meta { margin: 1.5rem 0 0; }
   h2 { font-size: clamp(1.75rem, 2.65vw, 2.3rem); margin-bottom: 1rem; }
-  h2:lang(zh) span { display: inline-block; }
   .film-intro { margin: 0; max-width: 36ch; }
   .film-player { position: relative; }
   video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #090b0e; border-radius: 8px; }
