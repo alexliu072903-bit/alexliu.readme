@@ -45,12 +45,12 @@ const feedback = resume && !resume.data.draft ? resume.data.xiaohongshu : undefi
         </div>
       </article>
       <article class="about-visual-entry">
-        <a class="about-visual-entry__image" href={`${import.meta.env.BASE_URL}projects/tg-miniapp-fastbuild/`} aria-label="查看 Emotional Byte 的 Telegram 项目" data-i18n-aria-en="Explore the Telegram project from Emotional Byte">
+        <div class="about-visual-entry__image">
           <img src={`${import.meta.env.BASE_URL}project-assets/about-emotional-byte-editorial.webp`} width="1672" height="941" alt="研究册中的纸页折成蓝色纸飞机，抵达带有对话纸片的手机" data-i18n-alt-en="A sheet from a research folio folds into a cyan paper airplane and reaches a phone with paper speech bubbles" loading="eager" />
-        </a>
+        </div>
         <div class="about-visual-entry__meta">
-          <h3><a href={`${import.meta.env.BASE_URL}projects/tg-miniapp-fastbuild/`}>Emotional Byte AI <span aria-hidden="true">→</span></a></h3>
-          <p class="about-outcome" data-i18n-en="I shipped Blink Vibe Test in English and Russian on Telegram and later turned the deployment steps into an open-source Skill.">我独立交付了英俄双语 Telegram 小程序 Blink Vibe Test，后来把部署经验整理成开源 Skill。</p>
+          <h3>Emotional Byte AI</h3>
+          <p class="about-outcome" data-i18n-en="I worked on social products for international audiences and studied how people use AI agents. For one of those products, Blink Vibe Test, I defined requirements, tested the English and Russian versions of the Telegram personality quiz and managed the launch.">我参与海外社交产品设计和 AI Agent 体验研究。代表项目之一是 Blink Vibe Test，一款英俄双语 Telegram 人格测试。我负责产品需求定义、测试与上线。</p>
           <p data-i18n-en="AI Research Intern">AI 研究实习生</p>
           <time datetime="2026-02" data-i18n-en="Feb 2026 - Apr 2026">2026.02 - 2026.04</time>
         </div>
@@ -120,6 +120,9 @@ const feedback = resume && !resume.data.draft ? resume.data.xiaohongshu : undefi
 <style>
   .about-visual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
   .about-visual-entry { min-width: 0; }
+  .about-visual-grid .about-visual-entry { display: flex; flex-direction: column; }
+  .about-visual-grid .about-visual-entry__meta { display: flex; flex: 1; flex-direction: column; }
+  .about-visual-grid .about-outcome { flex: 1; }
   .about-visual-entry__image { display: block; overflow: hidden; border-radius: 8px; background: var(--soft); }
   .about-visual-entry__image img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .about-visual-entry__meta { padding-top: 1rem; }

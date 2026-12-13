@@ -11,14 +11,14 @@ order: 2
 specimen: vibe
 problem: 固定分类加直译题目的人格测试，在 Telegram 的跨文化社群里很难引起共鸣。
 contribution: 把产品迭代成英俄双语的分享型测试，两个版本分别重写内容，并完成 Telegram 生产部署。
-current: 我已不再参与；没有保留公开入口，运行状态无法确认。部署经验已整理成开源 Skill。
+current: 我已不再参与；没有保留公开入口，运行状态无法确认。
 brief:
   - label: 场景
     text: 在 Telegram 里做跨文化的人格测试，并希望结果能被分享给朋友和社群。
   - label: 做法
     text: English 和 Russian 两个版本各自重写题目、人格名称和分享文案，不做直译。
   - label: 现状
-    text: 我已不再参与，源码私有，没有公开入口，运行状态无法确认；部署经验整理成了开源 Skill。
+    text: 我已不再参与，源码私有，没有公开入口，运行状态无法确认。
 en:
   description: A bilingual English and Russian personality test for Telegram. Questions, personality names, and tone were rewritten for each culture, and the result page can be shared directly.
   brief:
@@ -27,10 +27,8 @@ en:
     - label: What I did
       text: Rewrote the questions, personality names, and share copy separately for the English and Russian versions instead of translating them.
     - label: Status
-      text: I am no longer involved. The source is private, no public entry point was kept, and its running state is unconfirmed. The deployment lessons became an open-source Skill.
-links:
-  - label: 查看由它提炼的开源 Skill
-    url: https://github.com/alexliu072903-bit/tg-miniapp-fastbuild
+      text: I am no longer involved. The source is private, no public entry point was kept, and its running state is unconfirmed.
+links: []
 ---
 
 ## 在 Telegram 里，性格测试首先是一种社交内容
@@ -45,6 +43,6 @@ Blink Vibe Test 是我在 Emotional Byte AI 实习期间推进的产品，现在
 
 结果页同时是分享入口，一次测试可以直接进入 Telegram 里的朋友和社群关系。
 
-## 产品已经结束，留下一份公开的部署 Skill
+## 项目状态
 
-我已不再参与这个项目，源码保持私有，也不提供旧 Bot 的入口，当前运行状态无法确认。交付过程中遇到的 BotFather、Railway、Webhook、双语状态和分享链接问题，后来整理成开源的 `tg-miniapp-fastbuild`，可以单独使用，详见页首的链接。
+我已不再参与这个项目，源码保持私有，也不提供旧 Bot 的入口，当前运行状态无法确认。

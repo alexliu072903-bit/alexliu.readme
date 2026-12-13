@@ -1,6 +1,6 @@
 ---
 title: Telegram Mini App Fastbuild
-description: 我独立交付了英俄双语小程序 Blink Vibe Test，并把部署经验整理成开源 Skill 和可运行的示例。
+description: 我把 Telegram 小程序部署中的常见问题整理成个人开源 Skill，附可运行的前后端示例。
 year: 2026
 category: Skill
 type: Skill
@@ -17,9 +17,9 @@ cover:
 illustration: project-assets/tg-miniapp-fastbuild-mechanism.zh.svg
 illustrationEn: project-assets/tg-miniapp-fastbuild-mechanism.en.svg
 illustrationAlt: Telegram Mini App Fastbuild 部署机制图：从 Bot、代码、三个 Railway 服务到 Webhook 和公开链接，每一步都有失败点与验证检查
-illustrationCaption: 原部署路径的机制说明：Bot、代码、三个服务、Webhook 与公开链接逐步验证。三个服务是 Blink Vibe Test 的结构，不是所有 Mini App 的强制要求。
+illustrationCaption: 图中以三个服务为例，逐步检查 Bot、代码、Webhook 和启动链接。实际部署可按需选择服务。
 image: project-assets/tg-miniapp-fastbuild.png
-imageAlt: Telegram Mini App Fastbuild 的公开 GitHub 仓库，包含 Skill、双语说明和生产部署经验
+imageAlt: Telegram Mini App Fastbuild 的公开 GitHub 仓库，包含 Skill、双语说明和部署指南
 evidenceCaption: GitHub 仓库在 2026 年 10 月 1 日有 4 颗星。最新示例和部署步骤见 README。
 problem: Telegram Mini App 的部署要经过 BotFather、Railway、Webhook 和分享链接，每一处都有难以发现的陷阱。
 contribution: 把一次生产部署中遇到的问题，整理成覆盖技术栈、失败点和验证步骤的 Agent Skill。
@@ -38,20 +38,20 @@ brief:
   - label: 场景
     text: 新建、接手或排查 Telegram Mini App，把本地构建、Webhook 和用户打开应用的路径分别检查。
   - label: 来源
-    text: 基于 Blink Vibe Test 的英俄双语部署；这是我在 Emotional Byte AI 实习时独立交付的人格测试，原小程序已停运，部署指南与示例仍可使用。
+    text: 一次小程序上线后，我以个人身份复盘了部署时遇到的问题，把通用的检查步骤写成这份指南。
   - label: 做法
     text: "backend、frontend 与可选 quiz 分开；独立 Webhook secret 在处理更新前校验，监听、注册与 ready 分别检查，主 Mini App 与具名应用使用各自的官方入口。"
 en:
-  description: I shipped Blink Vibe Test in English and Russian, then open-sourced the deployment guide and a working example.
-  imageAlt: The public Telegram Mini App Fastbuild GitHub repository, with the Skill, bilingual README, and production deployment notes
+  description: I created this personal open-source Skill to help developers deploy Telegram Mini Apps. It includes a working frontend and backend.
+  imageAlt: The public Telegram Mini App Fastbuild GitHub repository, with the Skill, bilingual README and deployment guide
   evidenceCaption: The repository had 4 GitHub stars on October 1, 2026. See the README for the latest examples and deployment steps.
   illustrationAlt: Telegram Mini App Fastbuild deployment diagram showing bot setup, source code, three services, webhook registration, and public-link verification with failure checkpoints
-  illustrationCaption: Mechanism illustration of the original deployment through bot, source, three services, webhook, and public-link checks. Three services describe Blink Vibe Test, not a required architecture for every Mini App.
+  illustrationCaption: This example uses three services to illustrate checks for the bot, code, webhook and launch link. Choose the services your own app needs.
   brief:
     - label: Situation
       text: Create, inherit, or debug a Telegram Mini App, checking the local build, webhook, and app-opening path as separate boundaries.
     - label: Origin
-      text: Extracted from the English/Russian deployment of Blink Vibe Test, the personality test I independently delivered during my Emotional Byte AI internship. The original app has closed. The guide and examples are still available.
+      text: After a Mini App launch, I reviewed the deployment issues on my own and wrote a guide to the checks that apply across projects.
     - label: Approach
       text: "Backend, frontend, and optional quiz are separate. An independent webhook secret is checked before dispatch; listening, registration, and readiness are checked separately. Main and named Mini Apps use their respective official entry points."
   sections:
@@ -62,7 +62,7 @@ en:
     - heading: Where it came from
       paragraphs:
         - >-
-          This Skill grew out of Blink Vibe Test, an English/Russian Telegram personality test for which I independently delivered the PRD, full-stack implementation, and three-service Railway deployment during my Emotional Byte AI internship. The product is no longer running.
+          After a Mini App launch, I wrote down the questions I would ask on my next deployment. I turned those checks into a personal open-source guide that developers and agents can follow.
         - >-
           Starting from an Empty Project and replacing npm ci with npm install were troubleshooting steps in that deployment, including an EBUSY cache conflict. They are historical experience rather than universal rules for current Railway builds. A launch path ending in /app also depends on that actual named app being configured.
     - heading: Runnable examples and deployment checks
@@ -99,7 +99,7 @@ Telegram Mini App 经过 Bot 设置、代码、部署、Webhook 注册和启动�
 
 ## 来源
 
-这份 Skill 基于 Blink Vibe Test 的英俄双语部署。Blink Vibe Test 是我在 Emotional Byte AI 实习期间独立完成 PRD、全栈开发和 Railway 三服务部署的人格测试，现已不再运行。
+一次小程序上线后，我重新梳理了下次部署时最值得先检查的问题。例如，服务已经启动，为什么点击分享链接还是打不开？我把这类问题按排查顺序写成了个人开源指南，方便开发者和 Agent 逐项核对。
 
 当时从 Empty Project 建服务、用 `npm install` 绕过 `npm ci` 的 `EBUSY` 缓存问题，属于那次部署的排错经验，不能作为今天所有 Railway 构建的硬规则。`/app` 结尾的链接也取决于实际配置了这个名字的应用。
 
