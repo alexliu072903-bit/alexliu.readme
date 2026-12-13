@@ -1,6 +1,6 @@
 ---
 title: Telegram Mini App Fastbuild
-description: 从 Blink Vibe Test 部署提炼的 Telegram Mini App 指南，配有可运行的前后端示例、Webhook 校验和可选 quiz。
+description: 我独立交付了英俄双语小程序 Blink Vibe Test，并把部署经验整理成开源 Skill 和可运行的示例。
 year: 2026
 category: Skill
 type: Skill
@@ -20,38 +20,38 @@ illustrationAlt: Telegram Mini App Fastbuild 部署机制图：从 Bot、代码�
 illustrationCaption: 原部署路径的机制说明：Bot、代码、三个服务、Webhook 与公开链接逐步验证。三个服务是 Blink Vibe Test 的结构，不是所有 Mini App 的强制要求。
 image: project-assets/tg-miniapp-fastbuild.png
 imageAlt: Telegram Mini App Fastbuild 的公开 GitHub 仓库，包含 Skill、双语说明和生产部署经验
-evidenceCaption: "公开 GitHub 仓库截图，保留 Blink Vibe Test 英俄双语部署的来源；当前指南与可运行示例见 README。"
+evidenceCaption: GitHub 仓库在 2026 年 10 月 1 日有 4 颗星。最新示例和部署步骤见 README。
 problem: Telegram Mini App 的部署要经过 BotFather、Railway、Webhook 和分享链接，每一处都有难以发现的陷阱。
 contribution: 把一次生产部署中遇到的问题，整理成覆盖技术栈、失败点和验证步骤的 Agent Skill。
 current: "MIT 开源，提供独立 backend/frontend、可选 quiz、Webhook secret 与 ready 校验，以及当前 Railway 和 Mini App 链接指南。"
-facts:
-  - value: '4'
-    label: GitHub stars
-  - value: '157'
-    label: 小红书介绍笔记的收藏（另有 105 个赞）
-reactions:
-  - image: project-assets/tg-miniapp-fastbuild-xhs.jpg
-    alt: 小红书笔记《没有 AI 项目经历，我开源我的 Skill 给你》的截图，标题、正文以及点赞、收藏、评论数
-    caption: 介绍这份 Skill 的小红书笔记，写给想转 AI 产品岗位、但简历上没有 AI 项目的人。截图于 2026 年 10 月 1 日。
-factsNote: 数据截至 2026 年 10 月 1 日，来自 GitHub 仓库页和我自己的小红书笔记后台。
+xiaohongshu:
+  capturedOn: '2026-10-01'
+  posts:
+    - image: project-assets/tg-miniapp-fastbuild-xhs.jpg
+      likes: 105
+      saves: 157
+      alt: 小红书笔记《没有 AI 项目经历，我开源我的 Skill 给你》，105 赞、157 收藏。
+      altEn: My post introducing the Skill, with 105 likes and 157 saves.
+      caption: 我把这份部署指南分享给想做第一个 AI 项目的人。
+      captionEn: I shared the guide with people starting their first AI project.
 brief:
   - label: 场景
     text: 新建、接手或排查 Telegram Mini App，把本地构建、Webhook 和用户打开应用的路径分别检查。
   - label: 来源
-    text: 基于 Blink Vibe Test 的英俄双语部署；这是我在 Emotional Byte AI 实习时独立交付的人格测试，原有截图与反馈作为历史记录保留。
+    text: 基于 Blink Vibe Test 的英俄双语部署；这是我在 Emotional Byte AI 实习时独立交付的人格测试，原小程序已停运，部署指南与示例仍可使用。
   - label: 做法
     text: "backend、frontend 与可选 quiz 分开；独立 Webhook secret 在处理更新前校验，监听、注册与 ready 分别检查，主 Mini App 与具名应用使用各自的官方入口。"
 en:
-  description: A Telegram Mini App guide extracted from Blink Vibe Test, with runnable backend/frontend examples, webhook checks, and an optional quiz.
+  description: I shipped Blink Vibe Test in English and Russian, then open-sourced the deployment guide and a working example.
   imageAlt: The public Telegram Mini App Fastbuild GitHub repository, with the Skill, bilingual README, and production deployment notes
-  evidenceCaption: "Public repository screenshot, preserving the English/Russian Blink Vibe Test deployment provenance. The README contains the current guide and runnable examples."
+  evidenceCaption: The repository had 4 GitHub stars on October 1, 2026. See the README for the latest examples and deployment steps.
   illustrationAlt: Telegram Mini App Fastbuild deployment diagram showing bot setup, source code, three services, webhook registration, and public-link verification with failure checkpoints
   illustrationCaption: Mechanism illustration of the original deployment through bot, source, three services, webhook, and public-link checks. Three services describe Blink Vibe Test, not a required architecture for every Mini App.
   brief:
     - label: Situation
       text: Create, inherit, or debug a Telegram Mini App, checking the local build, webhook, and app-opening path as separate boundaries.
     - label: Origin
-      text: Extracted from the English/Russian deployment of Blink Vibe Test, the personality test I independently delivered during my Emotional Byte AI internship. The original screenshots and reactions remain historical records.
+      text: Extracted from the English/Russian deployment of Blink Vibe Test, the personality test I independently delivered during my Emotional Byte AI internship. The original app has closed. The guide and examples are still available.
     - label: Approach
       text: "Backend, frontend, and optional quiz are separate. An independent webhook secret is checked before dispatch; listening, registration, and readiness are checked separately. Main and named Mini Apps use their respective official entry points."
   sections:
@@ -75,15 +75,6 @@ en:
       paragraphs:
         - >-
           The MIT-licensed update is merged into main and supports Claude Code, Codex, Cursor, and other Agents that read SKILL.md. Node tests and the frontend production build pass in CI. HTTP tests use an injected Telegram client; real BotFather configuration, Telegram delivery, Railway deployment, and client compatibility have not been verified by this update.
-  facts:
-    - value: '4'
-      label: GitHub stars
-    - value: '157'
-      label: saves on my Xiaohongshu introduction post (plus 105 likes)
-  reactions:
-    - alt: Screenshot of the Xiaohongshu post "No AI project experience? I open-sourced my Skill for you", showing the text and the like, save, and comment counts
-      caption: The Xiaohongshu post introducing this Skill, written for people who want to move into AI product roles but have no AI project on their resume. Screenshot taken on October 1, 2026.
-  factsNote: Figures as of October 1, 2026, from the GitHub repository page and my own Xiaohongshu post.
   readmeSteps:
     - "Read the main guide and inspect whether the task concerns a fresh, existing, or failing deployment before changing configuration."
     - Install the locked backend/frontend dependencies, run the HTTP/pure tests, and build the frontend. Add a database or quiz only when the product needs it.
@@ -95,11 +86,11 @@ readme:
     - 安装锁定的前后端依赖，运行 HTTP/纯函数测试与前端构建；数据库和 quiz 按产品需要添加。
     - 获授权部署时，分别检查注册与鉴权后的投递，并使用 BotFather 已配置的主应用或具名应用链接。
 links:
-  - label: 查看源码仓库
-    labelEn: View source repository
-    url: https://github.com/alexliu072903-bit/tg-miniapp-fastbuild
-  - label: "本次更新 PR #1"
-    labelEn: "View update PR #1"
+  - label: 源码与运行示例
+    labelEn: Code and example
+    url: https://github.com/alexliu072903-bit/tg-miniapp-fastbuild#run-and-verify-locally
+  - label: "更新 PR #1"
+    labelEn: "PR #1"
     url: https://github.com/alexliu072903-bit/tg-miniapp-fastbuild/pull/1
 ---
 ## 问题

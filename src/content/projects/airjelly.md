@@ -1,6 +1,6 @@
 ---
 title: AirJelly 2.0
-description: 感知上下文的主动式桌面 Agent。我是 2.0 的核心产品经理之一，负责 Context Consumption（上下文消费）方向与商业化方案。
+description: 我是 AirJelly 2.0 的核心产品经理之一，负责外部 Agent 的上下文接入和商业化，参与上线验收。
 year: 2026
 category: 产品
 type: Product
@@ -48,7 +48,7 @@ brief:
   - label: 项目状态
     text: 公司产品，源码不公开；2.0 已发布并持续迭代。案例配图来自官网公开页面。
 en:
-  description: A context-aware proactive desktop agent. I am one of the core product managers of 2.0, responsible for Context Consumption and monetization.
+  description: As one of the core product managers for AirJelly 2.0, I led context integration for external agents and monetization, from product definition through release checks.
   imageAlt: The AirJelly website's first screen, headlined "Context-Aware Proactive Agent", with a Codex window using AirJelly below it
   evidenceCaption: The first screen of the AirJelly website. Screenshot taken on October 4, 2026.
   brief:

@@ -1,0 +1,80 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { mediaDimensions } from '../data/media-dimensions';
+
+interface Props {
+  feedback: NonNullable<CollectionEntry<'projects'>['data']['xiaohongshu']>;
+  compact?: boolean;
+}
+const { feedback: { posts, capturedOn }, compact } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const total = (key: 'likes' | 'saves') =>
+  posts.reduce((sum, post) => sum + post[key], 0).toLocaleString('en-US');
+const likes = total('likes');
+const saves = total('saves');
+const date = new Date(capturedOn);
+const dateLabel = (locale: string) => date.toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' });
+const summary = posts.length === 1 ? '小红书介绍笔记' : `小红书 · ${posts.length} 篇笔记合计`;
+const summaryEn = posts.length === 1 ? 'Xiaohongshu post' : `${posts.length} Xiaohongshu posts`;
+---
+{compact ? (
+  <p class="feedback-line" data-i18n-en={`${summaryEn} · ${likes} likes · ${saves} saves`}>
+    {summary} · {likes} 赞 · {saves} 收藏
+  </p>
+) : (
+  <section class:list={['project-feedback', { 'single-post': posts.length === 1 }]} aria-labelledby="response-title">
+    <div class="response-heading">
+      <header>
+        <h2 id="response-title" data-i18n-en={summaryEn}>{summary}</h2>
+        <time datetime={capturedOn} data-i18n-en={`Captured ${dateLabel('en-US')}`}>截图于 {dateLabel('zh-CN')}</time>
+      </header>
+      <dl>
+        <div><dt data-i18n-en="Likes">点赞</dt><dd>{likes}</dd></div>
+        <div><dt data-i18n-en="Saves">收藏</dt><dd>{saves}</dd></div>
+      </dl>
+    </div>
+    <div class="response-images">
+      {posts.map(post => (
+        <figure>
+          <a href={`${base}${post.image}`} target="_blank" rel="noreferrer">
+            <img src={`${base}${post.image}`} alt={post.alt} data-i18n-alt-en={post.altEn}
+              width={mediaDimensions[post.image].width} height={mediaDimensions[post.image].height} />
+          </a>
+          <figcaption>
+            <span data-i18n-en={post.captionEn}>{post.caption}</span>
+            <a class="original-image-link" href={`${base}${post.image}`} target="_blank" rel="noreferrer" data-i18n-en="Full size ↗">查看原图 ↗</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .feedback-line { margin: 0 0 .6rem; font-size: var(--text-note); text-wrap: balance; font-variant-numeric: tabular-nums; }
+  .project-feedback { padding-block: 1.75rem 2rem; border-block: 1px solid var(--line); margin-bottom: 2.25rem; }
+  .response-heading, .response-images, dl, .single-post { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; }
+  .response-heading { align-items: center; margin-bottom: 1.5rem; }
+  h2 { margin: 0 0 .25rem; font-size: 1.38rem; }
+  time, dt, figcaption { font-size: var(--text-note); color: var(--muted); }
+  dl, dd { margin: 0; }
+  dl > div { display: grid; align-content: start; gap: .25rem; }
+  dd { grid-row: 1; font-size: clamp(2rem, 3.3vw, 2.75rem); line-height: 1.12; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .response-images img { width: 100%; aspect-ratio: 922 / 440; object-fit: contain; object-position: top; border-radius: 8px; border: 1px solid var(--line); }
+  .response-images a { color: var(--ink); }
+  .original-image-link { margin-inline-start: .45rem; }
+  figure > a { display: block; }
+  figcaption { margin-top: .65rem; }
+  .single-post { align-items: center; }
+  .single-post .response-images, .single-post .response-heading { grid-template-columns: 1fr; }
+  @media (max-width: 760px) {
+    .project-feedback { padding-block: 1.25rem; margin-bottom: 1.5rem; }
+    .response-images, .response-heading, .single-post { grid-template-columns: 1fr; gap: 1.25rem; }
+    .response-heading, .single-post .response-heading { margin: 0; gap: .85rem; }
+    .response-heading header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem .75rem; }
+    h2 { margin: 0; font-size: 1.14rem; }
+    time, figcaption { font-size: var(--text-meta); }
+    .response-images { margin-top: 1rem; }
+    .single-post .response-images { margin-top: 0; }
+  }
+</style>

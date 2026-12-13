@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import ProjectFeedback from './ProjectFeedback.astro';
 import ProjectCover from './ProjectCover.astro';
 import ProjectStatus from './ProjectStatus.astro';
 interface Props { project: CollectionEntry<'projects'>; }
@@ -12,6 +13,7 @@ const base = import.meta.env.BASE_URL;
     <ProjectStatus project={project} />
     <h3>{project.data.title}</h3>
     <p data-i18n-en={project.data.en?.description}>{project.data.description}</p>
+    {project.data.xiaohongshu && <ProjectFeedback feedback={project.data.xiaohongshu} compact />}
     <span class="text-link"><span data-i18n-en="View project & source">查看项目与源码</span><span aria-hidden="true">→</span></span>
   </a>
 </article>

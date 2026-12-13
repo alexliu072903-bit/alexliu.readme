@@ -1,6 +1,6 @@
 ---
 title: Resume.AI
-description: 把简历、岗位 JD 和你的经历笔记放进同一个编辑器；AI 只用你有过的经历改写简历。
+description: 我独立设计并开发了这款简历编辑器。你选出真实经历，AI 对照岗位要求改写，你逐处确认修改。
 year: 2026
 category: 产品
 type: Product
@@ -22,8 +22,8 @@ productEntry:
   roleEn: Independent design and development
   ownership: 个人项目
   ownershipEn: Personal project
-  state: 2026.04–2026.08
-  stateEn: Apr–Aug 2026
+  state: 2026.04–2026.08 · 已停运
+  stateEn: Apr–Aug 2026 · Discontinued
 illustration: project-assets/resume-ai-mechanism.zh.svg
 illustrationEn: project-assets/resume-ai-mechanism.en.svg
 illustrationAlt: Resume.AI 机制说明图：简历、JD 和经历笔记先由用户选择进入 Context，再经过改写、Diff 审阅和文档导出
@@ -37,25 +37,21 @@ problem: 每个岗位的 JD 都不同，需要重新判断哪些经历值得写�
 contribution: 独立设计并开发完整流程：JD 图片 OCR、简历结构解析、对话改写、修改前后 Diff 对比、中英文 Word 导出；并用两篇小红书笔记做冷启动验证。
 current: 已停止公开运行，没有可访问的入口；保留最后版本的截图，源码私有。
 brief:
-  - label: 场景
-    text: 手上有一份岗位 JD，又不想让通用 AI 替你编造经历。
-  - label: 做法
-    text: 导入简历、JD 和经历材料，先选定哪些材料进入 Context，再在编辑器里逐轮改写；支持 JD 截图 OCR、改前改后 Diff 对比和中英文 Word 导出。
-  - label: 现状
-    text: 已停止公开运行，只保留最后版本的截图；源码私有。
+  - label: 选材
+    text: 针对同一份岗位描述，我让用户先选出能支撑岗位要求的项目经历和笔记，限定 AI 可以引用的内容。
+  - label: 审阅
+    text: 导入岗位截图后，编辑器识别其中的文字。每轮改写都能对照原文逐项检查，确认后再导出中文或英文 Word 文档。
 en:
-  description: A resume editor that puts your resume, the job description, and your experience notes in one workspace. The AI rewrites only from what you have actually done.
+  description: I designed and built a resume editor that tailors a resume to a job using only the experience you select. You review each change.
   imageAlt: The Resume.AI online editor, with the resume, JD, and knowledge base imported on the left, the editor in the middle, and the AI chat on the right
   evidenceCaption: The last version of the editor, with imports on the left, the resume in the middle, and the rewrite chat on the right.
   illustrationAlt: Resume.AI mechanism diagram showing a resume, job description, and notes moving through user-controlled context selection, rewriting, diff review, and document export
   illustrationCaption: Mechanism diagram. The user chooses which material counts as evidence before the AI rewrites; the user still reviews the final changes.
   brief:
-    - label: Situation
-      text: You have a job description and do not want a general-purpose AI to invent experience for you.
-    - label: What it does
-      text: Import the resume, the JD, and your experience notes, choose what goes into the Context, then rewrite round by round in the editor. It supports JD screenshot OCR, before-and-after diffs, and Chinese and English Word export.
-    - label: Status
-      text: No longer publicly running; only a screenshot of the last version remains. The source is private.
+    - label: Evidence
+      text: I let users choose which projects and notes support the job requirements before the AI drafts a revision.
+    - label: Review
+      text: The editor reads a job description from a screenshot. Users can compare each draft with the original before exporting a Word document in Chinese or English.
   sections:
     - heading: The problem
       paragraphs:
@@ -72,45 +68,28 @@ en:
     - heading: Cold start
       paragraphs:
         - >-
-          The project began after I saw a Xiaohongshu post about fraud in paid job-search coaching and decided to build a tool myself. I made the first version over a weekend with Claude Code, then published two Xiaohongshu posts that reached about 50,000 views, 5,000 likes, and 2,500 saves. They brought 519 unique visitors to the product site, with an average session of about three minutes.
-        - >-
-          These figures describe the cold-start period. They are not evidence of long-term retention.
+          After reading about fraud in paid job coaching, I built the first version over a weekend with Claude Code. My two launch posts on Xiaohongshu received about 50,000 views in total, according to my CV.
     - heading: Current state
       paragraphs:
         - >-
           Resume.AI is no longer publicly available. The source is private, there is no live entry point, and the screenshot on this page comes from the final version.
-  facts:
-    - value: ~50,000
-      label: views across two Xiaohongshu posts
-    - value: ~5,000
-      label: likes
-    - value: ~2,500
-      label: saves
-    - value: '519'
-      label: unique visitors to the product site, about 3 minutes average session
-  reactions:
-    - alt: Screenshot of the Xiaohongshu post "I will use AI to put this kind of scammer out of business", showing the text and the like, save, and comment counts
-      caption: The first post, published the day before launch. Screenshot taken on October 1, 2026.
-    - alt: Screenshot of the Xiaohongshu follow-up post, showing the text and the like, save, and comment counts
-      caption: The second post. The "back online" it mentions was the state at the time; the product has since stopped running publicly. Screenshot taken on October 1, 2026.
-  factsNote: Cold-start figures, from my resume.
-facts:
-  - value: 约 5 万
-    label: 两篇小红书笔记累计浏览
-  - value: 约 5,000
-    label: 点赞
-  - value: 约 2,500
-    label: 收藏
-  - value: '519'
-    label: 产品网站独立访客，平均停留约 3 分钟
-reactions:
-  - image: project-assets/resume-ai-xhs-1.jpg
-    alt: 小红书笔记《我将用 AI 使这种骗子失业》的截图，标题、正文以及点赞、收藏、评论数
-    caption: 第一篇笔记，产品上线前一天发布。截图于 2026 年 10 月 1 日。
-  - image: project-assets/resume-ai-xhs-2.jpg
-    alt: 小红书笔记《后续来了》的截图，标题、正文以及点赞、收藏、评论数
-    caption: 第二篇笔记。笔记里的“再次上线”是当时的状态，产品现在已停止公开运行。截图于 2026 年 10 月 1 日。
-factsNote: 冷启动期数据，来自我的简历。
+xiaohongshu:
+  capturedOn: '2026-10-01'
+  posts:
+    - image: project-assets/resume-ai-xhs-1.jpg
+      likes: 3072
+      saves: 1198
+      alt: 小红书笔记《我将用 AI 使这种骗子失业》，3,072 赞、1,198 收藏。
+      altEn: The first Xiaohongshu post introducing the editor, with 3,072 likes and 1,198 saves.
+      caption: 上线前一天，我发布了第一版预告。
+      captionEn: I shared a preview the day before launch.
+    - image: project-assets/resume-ai-xhs-2.jpg
+      likes: 1511
+      saves: 1198
+      alt: 小红书笔记《后续来了》，1,511 赞、1,198 收藏。
+      altEn: The follow-up post, with 1,511 likes and 1,198 saves.
+      caption: 更新笔记中提到的「再次上线」是当时的状态，产品现已停运。
+      captionEn: This update announced a relaunch. The product has since been discontinued.
 links: []
 ---
 ## 问题
@@ -127,7 +106,7 @@ Resume.AI 把现有简历、目标岗位 JD 和个人经历知识库放进同一
 
 ## 冷启动
 
-起因是我在小红书上刷到一条求职辅导消费欺诈的帖子，决定自己做一个工具。第一版用一个周末加 Claude Code 完成，之后在小红书发了两篇笔记，累计约 5 万浏览、5,000 点赞和 2,500 收藏，带来 519 名产品网站的独立访客，平均停留约 3 分钟。这是冷启动阶段的数据，不代表长期留存。
+看到一篇关于求职辅导消费欺诈的小红书笔记后，我用一个周末和 Claude Code 做出第一版。按我的简历记录，冷启动时发布的两篇小红书笔记累计约 5 万次浏览。
 
 ## 现状
 

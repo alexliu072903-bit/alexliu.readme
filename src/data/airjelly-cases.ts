@@ -12,7 +12,7 @@ export interface AirJellyCase {
   id: 'context-consumption' | 'monetization';
   label: CaseText;
   title: CaseText;
-  judgment: CaseText;
+  outcome: CaseText;
   role: CaseText;
   media: {
     image: CaseText;
@@ -26,7 +26,6 @@ export interface AirJellyCase {
   problem: CaseText[];
   decisions: [CasePoint, CasePoint, CasePoint];
   delivery: CasePoint[];
-  publicState: CaseText[];
 }
 
 export const airjellyCases: AirJellyCase[] = [
@@ -37,13 +36,13 @@ export const airjellyCases: AirJellyCase[] = [
       zh: '让外部 Agent 用上已有的工作背景',
       en: 'Bring existing work context into external Agents',
     },
-    judgment: {
-      zh: '让 Context 进入用户已经在用的 Agent，并让用户看见它取用了什么、来自哪里。',
-      en: 'Bring Context into the Agents people already use, and make what was consumed and where it came from visible to the user.',
+    outcome: {
+      zh: '用户可以在 Codex 或 Claude Code 中调用已有的工作背景，查看召回记录，沿来源回到原对话。',
+      en: 'People can use prior work in Codex or Claude Code, see what was recalled and follow the source back to the original conversation.',
     },
     role: {
-      zh: '我是 AirJelly 2.0 的核心产品经理之一，提出并推进为外部 Agent 整合 Context 的方向，参与 2.0 产品体系与功能规划。我把场景转成消费规则和交互定义，并与研发对齐接入、来源查看和用户可见性的实现路径。',
-      en: 'As one of the core product managers of AirJelly 2.0, I proposed and advanced the direction of bringing Context together for external Agents, and helped shape the 2.0 product system and feature plan. I translated situations into consumption rules and interactions, then worked with engineering on the paths for integration, source inspection, and user visibility.',
+      zh: '我提出并推动外部 Agent 接入，定义哪些信息可以交给当前任务、如何排序，以及用户如何核对来源。',
+      en: 'I proposed the integration and defined which context a task could use, how to rank it and how users could check its sources.',
     },
     media: {
       width: 1512,
@@ -57,8 +56,8 @@ export const airjellyCases: AirJellyCase[] = [
         en: 'The AirJelly website Recall demo, with an example activity heatmap, Claude Code and Codex connections, and recall history',
       },
       caption: {
-        zh: '官网公开演示，使用示例数据；查看于 2026 年 11 月 29 日。官网当前仍使用 Recall（召回）介绍此能力，本文以 Context Consumption 描述我负责的产品方向。',
-        en: 'Public website demo using example data, viewed on November 29, 2026. The website still introduces this capability as Recall; this case uses Context Consumption for the product direction I work on.',
+        zh: '官网 Recall 演示使用示例数据，展示 Agent 连接状态和召回历史。截图于 2026 年 11 月 29 日。',
+        en: 'The Recall demo shows agent connections and recall history using sample data. Captured November 29, 2026.',
       },
       source: {
         zh: 'https://www.airjelly.ai/zh-hans/blog/guides/main-feature-agent-context',
@@ -129,24 +128,18 @@ export const airjellyCases: AirJellyCase[] = [
         },
       },
     ],
-    publicState: [
-      {
-        zh: 'AirJelly 2.0 已发布并持续迭代。公开材料呈现了连接外部 Agent、查看召回记录与来源、回到原对话的路径。组装、排序、预算、权限和多实例等规则，属于我负责的产品定义与研发协作范围。',
-        en: 'AirJelly 2.0 has shipped and continues to evolve. Public material presents the path from connecting an external Agent to inspecting recall records and sources and returning to the original conversation. Composition, ranking, budget, permissions, and instance rules belong to my product-definition and engineering-coordination scope.',
-      },
-    ],
   },
   {
     id: 'monetization',
     label: { zh: '商业化', en: 'Monetization' },
-    title: { zh: '把套餐方案推进到付费路径', en: 'Carry the plan design into the payment journey' },
-    judgment: {
-      zh: '先确认用户和存量付费的实际情况，再把套餐、试用、积分与迁移收敛成一套规则，沿选择、支付和使用的路径推进落地。',
-      en: 'Establish the actual user and existing-payment situation first, then bring plans, trials, credits, and migration into one set of rules across choosing, paying, and using the product.',
+    title: { zh: '从选择套餐到试用和升级', en: 'From choosing a plan to starting a trial or upgrading' },
+    outcome: {
+      zh: '用户可以对比 Free、Plus、Pro 和 Max 四档套餐。定价页只推荐 Plus，用户可以继续试用或升级。',
+      en: 'The pricing page compares Free, Plus, Pro and Max. It highlights Plus as the only recommended plan and offers paths to a trial or upgrade.',
     },
     role: {
-      zh: '我负责商业化方案与落地，覆盖套餐权益、定价与试用、积分规则、支付订阅和存量用户迁移。工作从比较方案、组织评审延伸到跨团队实施与上线验收，也包括官网定价页表达和发版后的权益走查。',
-      en: 'I own monetization planning and delivery across plan entitlements, pricing and trials, credit rules, payments and subscriptions, and existing-user migration. The work runs from comparing options and coordinating reviews to cross-team implementation and release acceptance, including pricing-page communication and post-release entitlement checks.',
+      zh: '我负责套餐定价、试用和积分规则，协调支付订阅与存量用户迁移，并在上线后核对不同账号的实际权益。',
+      en: 'I defined pricing, trials and credit rules, coordinated subscriptions and account migration, and checked entitlements after launch.',
     },
     media: {
       width: 1160,
@@ -157,8 +150,8 @@ export const airjellyCases: AirJellyCase[] = [
         en: 'The AirJelly pricing page on November 29, 2026, with annual billing selected and the Free, Plus, Pro, and Max plans visible',
       },
       caption: {
-        zh: '当前官网定价页，截图于 2026 年 11 月 29 日，选中年付并按月均展示。此图记录当前公开呈现，不代表最初方案；实际价格和权益以官网为准。可打开原图查看细节。',
-        en: 'Current public pricing page, captured on November 29, 2026, with annual billing selected and monthly averages displayed. This records the current presentation rather than the initial proposal; current prices and entitlements are defined by the website. Open the full image for detail.',
+        zh: '官网定价页，2026 年 11 月 29 日。图中为年付套餐的月均价格，最新价格与权益见官网。',
+        en: 'Pricing page on November 29, 2026. Prices shown are monthly averages for annual billing. See the website for current terms.',
       },
       source: {
         zh: 'https://www.airjelly.ai/zh-hans/pricing?entry=website',
@@ -234,12 +227,6 @@ export const airjellyCases: AirJellyCase[] = [
           zh: '发版后按 Free 与付费身份走查功能权益，协调修复发现的问题，并跟进到验收收口。',
           en: 'After release, check feature entitlements as Free and paid users, coordinate fixes for issues found, and follow through on acceptance.',
         },
-      },
-    ],
-    publicState: [
-      {
-        zh: '当前官网公开展示 Free、Plus、Pro、Max 四档，Plus 为推荐档。截图记录官网当前呈现；前文记录我当时的判断与推进过程。',
-        en: 'The current website presents Free, Plus, Pro, and Max, with Plus recommended. The capture records the current public presentation; the account above describes my decisions and delivery process at the time.',
       },
     ],
   },
